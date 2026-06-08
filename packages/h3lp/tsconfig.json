@@ -1,11 +1,13 @@
 {
 	"compilerOptions": {
+		"composite": true,
 		"experimentalDecorators": true,
 		"emitDecoratorMetadata": true,
 		"resolveJsonModule": true,
 		"esModuleInterop": true,
 		"strict": true,
 		"declaration": true,
+		"declarationMap": true,
 		"noImplicitAny": false,
 		"moduleResolution": "node",
 		"sourceMap": true,

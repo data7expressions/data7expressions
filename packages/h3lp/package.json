@@ -1,9 +1,11 @@
 {
-	"name": "@data7expressions/h3lp",
+	"name": "h3lp",
+	"version": "1.14.9",
 	"description": "Helper for nodeJs",
 	"author": "Flavio Lionel Rita <flaviolrita@hotmail.com>",
 	"license": "Apache-2.0 License",
-	"main": "src/index.js",
+	"main": "./build/lib/index.js",
+	"types": "./build/lib/index.d.ts",
 	"homepage": "https://github.com/data7expressions/h3lp#readme",
 	"repository": {
 		"type": "git",
