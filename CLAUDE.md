@@ -49,14 +49,14 @@ npm run doc          # grunt doc (typedoc)
 
 Note: `h3lp` uses Python Fabric for its scripts (`fab build`, `fab test`, etc.) instead of npm scripts directly.
 
-### Running a single test file (3xpr example)
+### Running a single test file
 
 ```bash
 cd packages/3xpr
-npx jest --config jest-unit-config.json src/dev/__tests__/array.test.ts
+npx jest --config ../../jest-unit-config.json --rootDir . src/dev/__tests__/array.test.ts
 ```
 
-Jest config (`jest-unit-config.json`) matches `**/__tests__/*.test.ts` and `**/__tests__/auto/*.test.ts`. `h3lp` uses `jest-config.json` instead.
+The shared `jest-unit-config.json` lives at root. All packages reference it as `../../jest-unit-config.json --rootDir .` so test discovery stays scoped to each package.
 
 ## Architecture
 

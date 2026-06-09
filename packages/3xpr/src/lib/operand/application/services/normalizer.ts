@@ -26,10 +26,6 @@ export class ExpressionNormalizer {
 				if (i + 1 < length && i - 1 >= 0 && h3lp.val.isAlphanumeric(buffer[i - 1]) && h3lp.val.isAlphanumeric(buffer[i + 1])) {
 					result.push([p, line, col])
 				}
-			// when there is a block that ends with "}" and then there is an enter , replace the enter with ";"
-			// TODO: si estamos dentro de un objecto NO debería agregar ; luego de } sino rompe el obj
-			// } else if (p === '\n' && result.length > 0 && result[result.length - 1] === '}') {
-			// result.push(';')
 			} else if (p === '\n') {
 				line++
 				col = 0

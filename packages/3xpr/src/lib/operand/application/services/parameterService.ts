@@ -1,4 +1,3 @@
-// import { Const, Var, Template, Operator, CallFunc, Arrow, List, Obj, Property } from './operands'
 import { Operand, Parameter, OperandType } from '../../../shared/domain'
 import { ParameterService } from '../../domain'
 import { Type } from 'typ3s'

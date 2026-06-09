@@ -1,4 +1,3 @@
-// import { Const, Var, Template, Operator, CallFunc, Arrow, List, Obj, Property } from './operands'
 import { TypeService, OperatorMetadata } from '../../domain'
 import { Operand, OperandType } from '../../../shared/domain'
 import { ModelService } from '../../../model/domain'
