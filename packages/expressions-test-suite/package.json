@@ -19,7 +19,7 @@
 	},
 	"scripts": {
 		"lint": "npx eslint src",
-		"test": "npx jest --config jest-unit-config.json",
+		"test": "npx jest --config ../../jest-unit-config.json --rootDir .",
 		"build": "npx tsc",
 		"dist": "grunt dist",
 		"doc": "grunt doc",
