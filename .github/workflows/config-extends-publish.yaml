@@ -1,7 +1,7 @@
 name: config-extends Publish
 on:
   push:
-    branches: [release/*]
+    branches: [main]
     paths: [packages/config-extends/**]
   workflow_dispatch:
 jobs:

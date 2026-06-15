@@ -1,7 +1,7 @@
 name: typ3s Publish
 on:
   push:
-    branches: [release/*]
+    branches: [main]
     paths: [packages/typ3s/**]
   workflow_dispatch:
 jobs:

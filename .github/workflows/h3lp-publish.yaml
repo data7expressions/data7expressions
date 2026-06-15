@@ -1,7 +1,7 @@
 name: h3lp Publish
 on:
   push:
-    branches: [release/*]
+    branches: [main]
     paths: [packages/h3lp/**]
   workflow_dispatch:
 jobs:
@@ -17,12 +17,12 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-      - name: Install Python dependencies
-        run: pip install fabric
+      - name: Install global dependencies
+        run: npm install -g grunt-cli
       - name: Install dependencies
         run: pnpm install
       - name: Build dist
-        run: fab dist
+        run: npm run dist
         working-directory: packages/h3lp
       - name: Config
         run: npm config set '//registry.npmjs.org/:_authToken' "${{ secrets.NPM_TOKEN }}"

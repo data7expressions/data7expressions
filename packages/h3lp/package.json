@@ -18,10 +18,12 @@
 		"undici-types": "^6.19.2"
 	},
 	"scripts": {
-		"build": "fab build 2>/dev/null || true",
-		"test": "fab test",
-		"doc": "fab doc",
-		"dist": "fab dist"
+		"lint": "npx eslint src",
+		"test": "npx jest --config ../../jest-unit-config.json --rootDir .",
+		"build": "npx tsc",
+		"dist": "grunt dist",
+		"doc": "grunt doc",
+		"publish": "grunt publish"
 	},
 	"keywords": [
 		"helper",

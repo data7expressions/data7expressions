@@ -1,7 +1,7 @@
 name: json-light Publish
 on:
   push:
-    branches: [release/*]
+    branches: [main]
     paths: [packages/json-light/**]
   workflow_dispatch:
 jobs:

@@ -23,6 +23,18 @@ module.exports = function (grunt) {
 			standardVersion: {
 				cmd: 'standard-version'
 			},
+			bumpVersion: {
+				cmd: 'standard-version --no-verify'
+			},
+			createReleaseBranch: {
+				cmd: 'git checkout -b release/<%= pkgName %>-<%= version %>'
+			},
+			pushReleaseBranch: {
+				cmd: 'git push -u origin release/<%= pkgName %>-<%= version %>'
+			},
+			checkoutOriginalBranch: {
+				cmd: 'git checkout <%= originalBranch %>'
+			},
 			gitFlowRelease: {
 				cmd: `git add . && git commit -m "chore(release): <%= version %>" && git push && git push --tags
 				  &&  git checkout -b release/<%= version %> && git push --set-upstream origin release/<%= version %>
@@ -48,6 +60,10 @@ module.exports = function (grunt) {
 		const version = grunt.file.readJSON('./package.json').version
 		grunt.config.set('version', version)
 	})
+	grunt.registerTask('get-package-name', 'get package name from package.json', function () {
+		const name = grunt.file.readJSON('./package.json').name
+		grunt.config.set('pkgName', name)
+	})
 	grunt.registerTask('create-package', 'create package.json for dist', function () {
 		const data = require('./package.json')
 		delete data.devDependencies
@@ -70,6 +86,7 @@ module.exports = function (grunt) {
 	})
 	grunt.registerTask('dist', ['clean:dist', 'clean:build', 'exec:tsc', 'exec:lint', 'exec:test', 'copy:lib', 'copy:jest', 'copy:readme', 'copy:license', 'create-package'])
 	grunt.registerTask('doc', ['exec:doc'])
+	grunt.registerTask('publish', ['exec:getOriginalBranch', 'dist', 'exec:bumpVersion', 'get-version', 'get-package-name', 'exec:createReleaseBranch', 'exec:pushReleaseBranch', 'exec:checkoutOriginalBranch'])
 	grunt.registerTask('release', ['dist', 'doc', 'exec:getOriginalBranch', 'run-release-if-applicable'])
 	grunt.registerTask('default', [])
 }

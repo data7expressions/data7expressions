@@ -1,7 +1,7 @@
 name: 3xpr Publish
 on:
   push:
-    branches: [release/*]
+    branches: [main]
     paths: [packages/3xpr/**]
   workflow_dispatch:
 jobs:

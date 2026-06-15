@@ -20,8 +20,6 @@ jobs:
           cache: pnpm
       - name: Install global dependencies
         run: npm install -g grunt-cli
-      - name: Install Python dependencies
-        run: pip install fabric
       - name: Install dependencies
         run: pnpm install
       - name: Unit test
