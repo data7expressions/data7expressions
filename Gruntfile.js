@@ -20,9 +20,6 @@ module.exports = function (grunt) {
 					}
 				}
 			},
-			standardVersion: {
-				cmd: 'standard-version'
-			},
 			bumpVersion: {
 				cmd: 'standard-version --no-verify'
 			},
@@ -34,14 +31,6 @@ module.exports = function (grunt) {
 			},
 			checkoutOriginalBranch: {
 				cmd: 'git checkout <%= originalBranch %>'
-			},
-			gitFlowRelease: {
-				cmd: `git add . && git commit -m "chore(release): <%= version %>" && git push && git push --tags
-				  &&  git checkout -b release/<%= version %> && git push --set-upstream origin release/<%= version %>
-				  &&  git checkout main && git merge release/<%= version %> -m "chore(release): release <%= version %>" && git push
-				  &&  git checkout <%= originalBranch %> && git merge release/<%= version %> -m "chore(release): release <%= version %>" && git push
-				  &&  git branch -D release/<%= version %>
-				`
 			}
 		},
 		clean: {
@@ -75,18 +64,8 @@ module.exports = function (grunt) {
 		data.types = 'index.d.ts'
 		fs.writeFileSync('dist/package.json', JSON.stringify(data, null, 2), 'utf8')
 	})
-	grunt.registerTask('exec-release', ['exec:standardVersion', 'copy:changeLog', 'create-package', 'get-version', 'exec:gitFlowRelease'])
-	grunt.registerTask('run-release-if-applicable', 'run release if applicable', function () {
-		const originalBranch = grunt.config.get('originalBranch')
-		if (originalBranch === 'develop' || originalBranch.startsWith('hotfix')) {
-			grunt.task.run('exec-release')
-		} else {
-			grunt.log.writeln('Current branch ' + originalBranch + ', cannot release from branch different from develop or hotfix.')
-		}
-	})
 	grunt.registerTask('dist', ['clean:dist', 'clean:build', 'exec:tsc', 'exec:lint', 'exec:test', 'copy:lib', 'copy:jest', 'copy:readme', 'copy:license', 'create-package'])
 	grunt.registerTask('doc', ['exec:doc'])
 	grunt.registerTask('publish', ['exec:getOriginalBranch', 'dist', 'exec:bumpVersion', 'get-version', 'get-package-name', 'exec:createReleaseBranch', 'exec:pushReleaseBranch', 'exec:checkoutOriginalBranch'])
-	grunt.registerTask('release', ['dist', 'doc', 'exec:getOriginalBranch', 'run-release-if-applicable'])
 	grunt.registerTask('default', [])
 }

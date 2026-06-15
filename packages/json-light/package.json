@@ -8,8 +8,7 @@
 		"build": "npx tsc",
 		"dist": "grunt dist",
 		"publish": "grunt publish",
-		"doc": "grunt doc",
-		"release": "grunt release"
+		"doc": "grunt doc"
 	},
 	"repository": {
 		"type": "git",
