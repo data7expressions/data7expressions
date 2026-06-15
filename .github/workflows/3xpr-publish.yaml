@@ -29,6 +29,7 @@ jobs:
         working-directory: packages/3xpr
       - name: Move Files
         run: |
+          rsync -av --include='*/' --include='*.d.ts' --include='*.js.map' --exclude='*' dist/ dist-obf/
           cd dist
           cp package.json README.md LICENSE jest-unit-config.json index.d.ts index.js.map ../dist-obf/
         working-directory: packages/3xpr
