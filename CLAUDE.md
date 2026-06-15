@@ -15,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `h3lp` | Utility helpers (array, string, object, cache, fs, http, validation). Used by other packages. |
 | `json-light` | Lightweight JSON/YAML config loader with CLI. |
 | `config-extends` | Extends YAML/JSON config files (supports `$extends`). |
+| `expressions-test-suite` | Private package of test-case builders (one per expression category) that define the expected inputs/outputs for `3xpr`. The builders are consumed to generate the `auto/` tests in `3xpr`. |
 
 Package dependency order: `h3lp` → `typ3s` → `3xpr` (config-extends and json-light are independent).
 
@@ -58,6 +59,11 @@ npx jest --config ../../jest-unit-config.json --rootDir . src/dev/__tests__/arra
 
 The shared `jest-unit-config.json` lives at root. All packages reference it as `../../jest-unit-config.json --rootDir .` so test discovery stays scoped to each package.
 
+### Test organization in `3xpr`
+
+- `src/dev/__tests__/*.test.ts` — handwritten tests
+- `src/dev/__tests__/auto/*.test.ts` — generated tests whose cases are defined by the corresponding builder in `expressions-test-suite/src/builders/` (e.g. `DateTimeBuildTest` → `auto/dateTime.test.ts`). When updating or adding expression functions, update the builder in `expressions-test-suite` first, then regenerate/update the matching `auto/` test file.
+
 ## Architecture
 
 ### `3xpr` internal layers
@@ -71,6 +77,8 @@ src/lib/
 ```
 
 The public API is exported from `src/lib/index.ts` and exposes a singleton `expressions` instance plus shorthand functions (`evaluate`, `parameters`, `evalAsync`, `subscribe`).
+
+See `packages/3xpr/CLAUDE.md` for deep detail on the expression pipeline, key data structures (`Operand`, `Context`, `ModelService`), caching strategy, extension points, and the object graph wiring in `ExpressionsBuilder`.
 
 ### Pattern across all packages
 

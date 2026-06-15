@@ -132,7 +132,7 @@ export class ModelServiceImpl implements ModelService {
 	public addFunction (sing:string, source:any, additionalInfo:FunctionAdditionalInfo):void {
 		const singInfo = this.getSing(sing)
 		const metadata:OperatorMetadata = {
-			deterministic: additionalInfo && additionalInfo.deterministic ? additionalInfo.deterministic : true,
+			deterministic: additionalInfo?.deterministic !== false,
 			operands: singInfo.params.length,
 			params: singInfo.params,
 			returnType: singInfo.returnType,

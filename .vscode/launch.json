@@ -6,7 +6,9 @@
 			"name": "3xpr/test",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
 			"program": "${workspaceFolder}/packages/3xpr/src/dev/test.js",
 			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
@@ -14,8 +16,13 @@
 			"name": "3xpr/lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/3xpr/src/dev/lab/lab.ts",
 			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
@@ -23,8 +30,13 @@
 			"name": "3xpr/build test",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/3xpr/src/dev/task/buildTest.ts",
 			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
@@ -33,8 +45,13 @@
 			"name": "config-extends/lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/config-extends/src/dev/lab.ts",
 			"cwd": "${workspaceFolder}/packages/config-extends"
 		},
@@ -43,8 +60,13 @@
 			"name": "h3lp/lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/h3lp/src/dev/lab.ts",
 			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
@@ -52,8 +74,13 @@
 			"name": "h3lp/build test suite",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/h3lp/src/dev/tasks/buildTestSuite.ts",
 			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
@@ -61,8 +88,13 @@
 			"name": "h3lp/build test",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/h3lp/src/dev/tasks/buildTest.ts",
 			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
@@ -71,8 +103,13 @@
 			"name": "json-light/order lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/dev/labs/order.ts",
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
@@ -80,8 +117,13 @@
 			"name": "json-light/country lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/dev/labs/country.ts",
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
@@ -89,40 +131,79 @@
 			"name": "json-light/cli help",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
-			"args": ["help"],
+			"args": [
+				"help"
+			],
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
 			"name": "json-light/cli schema",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
-			"args": ["schema", "-i", "src/dev/sources/northwind.json"],
+			"args": [
+				"schema",
+				"-i",
+				"src/dev/sources/northwind.json"
+			],
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
 			"name": "json-light/cli compress",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
-			"args": ["compress", "-i", "src/dev/sources/northwind.json", "-o", "src/dev/results/northwind.json", "-m"],
+			"args": [
+				"compress",
+				"-i",
+				"src/dev/sources/northwind.json",
+				"-o",
+				"src/dev/results/northwind.json",
+				"-m"
+			],
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
 			"name": "json-light/cli decompress",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
-			"args": ["decompress", "-i", "src/dev/results/northwind.json", "-o", "src/dev/results/northwind_original.json"],
+			"args": [
+				"decompress",
+				"-i",
+				"src/dev/results/northwind.json",
+				"-o",
+				"src/dev/results/northwind_original.json"
+			],
 			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		// typ3s ----------------------------------------------------------------------
@@ -130,8 +211,13 @@
 			"name": "typ3s/simple lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/simple.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -139,8 +225,13 @@
 			"name": "typ3s/order lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/order.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -148,8 +239,13 @@
 			"name": "typ3s/country lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/country.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -157,8 +253,13 @@
 			"name": "typ3s/function lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/function.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -166,8 +267,13 @@
 			"name": "typ3s/list lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/list.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -175,8 +281,13 @@
 			"name": "typ3s/info lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/info.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -184,8 +295,13 @@
 			"name": "typ3s/describe lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/describe.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -193,8 +309,13 @@
 			"name": "typ3s/enums lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/enums.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
@@ -202,10 +323,25 @@
 			"name": "typ3s/validate lab",
 			"type": "node",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"runtimeArgs": ["-r", "ts-node/register"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
 			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/validate.ts",
 			"cwd": "${workspaceFolder}/packages/typ3s"
+		},
+		// expressions-test-suite -----------------------------------------------------
+		{
+			"name": "expressions test suite",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"program": "${workspaceFolder}/packages/expressions-test-suite/src/index.ts"
 		}
 	]
 }

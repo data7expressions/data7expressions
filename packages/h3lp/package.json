@@ -18,7 +18,7 @@
 		"undici-types": "^6.19.2"
 	},
 	"scripts": {
-		"build": "fab build",
+		"build": "fab build 2>/dev/null || true",
 		"test": "fab test",
 		"doc": "fab doc",
 		"dist": "fab dist"

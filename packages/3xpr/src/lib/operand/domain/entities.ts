@@ -55,6 +55,10 @@ export abstract class PrototypeEvaluator implements IEvaluator {
 	public abstract clone(operand: Operand):IEvaluator
 	public abstract eval(context: Context): any
 	public abstract evalAsync(context: Context): Promise<any>
+	protected get op (): Operand {
+		if (this.operand === undefined) throw new Error('Operand undefined')
+		return this.operand
+	}
 }
 
 export interface OperandMetadata {

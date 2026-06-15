@@ -5,7 +5,7 @@ describe('dateTime', () => {
 	const context = JSON.parse('{}')
 	test('lab', () => {
 		// expect(exp.eval('time("2021-09-06T14:39:11.444Z")', context)).toStrictEqual('16:40:11')
-		expect(exp.eval('date("2021-09-06T14:39:11.444Z")', context)).toStrictEqual('2021-9-6')
+		expect(exp.eval('date("2021-09-06T14:39:11.444Z")', context)).toStrictEqual('2021-09-06')
 		expect(exp.eval('dateTime("2021-09-06T14:39:11.444Z")', context)).toStrictEqual('2021-09-06T14:39:11.444Z')
 		expect(exp.eval('year("2021-09-06T14:39:11.444Z")', context)).toStrictEqual(2021)
 		expect(exp.eval('month("2021-09-06T14:39:11.444Z")', context)).toStrictEqual(9)
@@ -23,7 +23,7 @@ describe('dateTime', () => {
 		// expect(exp.eval('addSecond("2021-09-06T14:39:11.444Z",2)', context)).toStrictEqual('2021-09-06T14:39:13.444Z')
 		// expect(exp.eval('addMillisecond("2021-09-06T14:39:11.444Z",2)', context)).toStrictEqual('2021-09-06T14:39:11.446Z')
 		// expect(exp.eval('addTime("2021-09-06T14:39:11.444Z","08:22:12")', context)).toStrictEqual('2021-09-06T23:01:23.023Z')
-		expect(exp.eval('subtractTime("2021-09-06T14:39:11.444Z","08:22:12")', context)).toStrictEqual('2021-09-06T06:16:59.059Z')
+		expect(exp.eval('subtractTime("2021-09-06T14:39:11.444Z","08:22:12")', context)).toStrictEqual('2021-09-06T06:16:59.444Z')
 		expect(exp.eval('dayDiff("2021-09-06T14:39:11","2021-09-02T12:30:10")', context)).toStrictEqual(4)
 		expect(exp.eval('hourDiff("2021-09-06T14:39:11","2021-09-02T12:30:10")', context)).toStrictEqual(98)
 		expect(exp.eval('secondDiff("2021-09-06T14:39:11","2021-09-02T12:30:10")', context)).toStrictEqual(353341)
