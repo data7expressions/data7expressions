@@ -1,4 +1,5 @@
 const fs = require('fs')
+const path = require('path')
 
 module.exports = function (grunt) {
 	require('load-grunt-tasks')(grunt)
@@ -34,7 +35,7 @@ module.exports = function (grunt) {
 			}
 		},
 		clean: {
-			build: ['build'],
+			build: ['build', 'tsconfig.tsbuildinfo'],
 			dist: ['dist']
 		},
 		copy: {
@@ -54,7 +55,21 @@ module.exports = function (grunt) {
 		grunt.config.set('pkgName', name)
 	})
 	grunt.registerTask('create-package', 'create package.json for dist', function () {
-		const data = require('./package.json')
+		const data = grunt.file.readJSON('./package.json')
+		// Resolve workspace:* references to the actual version in the monorepo
+		if (data.dependencies) {
+			for (const dep of Object.keys(data.dependencies)) {
+				if (data.dependencies[dep].startsWith('workspace:')) {
+					const depPkgPath = path.join(process.cwd(), '..', dep, 'package.json')
+					if (fs.existsSync(depPkgPath)) {
+						const depData = JSON.parse(fs.readFileSync(depPkgPath, 'utf8'))
+						data.dependencies[dep] = `^${depData.version}`
+					} else {
+						grunt.fail.warn(`Cannot resolve workspace dependency: ${dep}`)
+					}
+				}
+			}
+		}
 		delete data.devDependencies
 		delete data.private
 		data.scripts = {

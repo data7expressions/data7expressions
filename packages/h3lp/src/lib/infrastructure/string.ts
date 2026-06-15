@@ -49,7 +49,7 @@ export class StringHelper implements IStringHelper {
 	public initCap (str: string): string {
 		const newStr = str.split(' ')
 		let i
-		const arr = []
+		const arr: string[] = []
 		for (i = 0; i < newStr.length; i++) {
 			arr.push(this.capitalize(newStr[i]))
 		}
@@ -78,7 +78,7 @@ export class StringHelper implements IStringHelper {
 
 	public notation (source: string, type: 'camel'|'pascal' = 'camel'): string {
 		const buffer = Array.from(source)
-		const result = []
+		const result: string[] = []
 		let nextUpper = type === 'pascal'
 		let previousIsUpper = false
 		const length = buffer.length

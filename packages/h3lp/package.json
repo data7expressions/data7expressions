@@ -17,6 +17,32 @@
 	"dependencies": {
 		"undici-types": "^6.19.2"
 	},
+	"devDependencies": {
+		"@babel/eslint-parser": "^7.27.1",
+		"@types/jest": "^29.5.14",
+		"@types/node": "^22.15.26",
+		"@typescript-eslint/eslint-plugin": "^7.18.0",
+		"@typescript-eslint/parser": "^7.18.0",
+		"eslint": "^8.57.0",
+		"eslint-config-standard": "^17.1.0",
+		"eslint-plugin-import": "^2.27.5",
+		"eslint-plugin-n": "^16.6.0",
+		"eslint-plugin-node": "^11.1.0",
+		"eslint-plugin-promise": "^6.2.0",
+		"grunt": "^1.5.3",
+		"grunt-contrib-clean": "^2.0.1",
+		"grunt-contrib-concat": "^2.1.0",
+		"grunt-contrib-copy": "^1.0.0",
+		"grunt-contrib-uglify": "^5.0.1",
+		"grunt-exec": "^3.0.0",
+		"jest": "^29.7.0",
+		"load-grunt-tasks": "^5.1.0",
+		"ts-jest": "^29.1.4",
+		"ts-node": "^10.9.2",
+		"typedoc": "^0.28.5",
+		"typedoc-plugin-markdown": "4.6.3",
+		"typescript": "^5.8.3"
+	},
 	"scripts": {
 		"lint": "npx eslint src",
 		"test": "npx jest --config ../../jest-unit-config.json --rootDir .",

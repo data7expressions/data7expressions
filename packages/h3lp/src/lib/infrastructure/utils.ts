@@ -157,7 +157,7 @@ export class Utils implements IUtils {
 		const buffer = Array.from(template)
 		const length = buffer.length
 		const result: string[] = []
-		let chars = []
+		let chars: string[] = []
 		let isVar = false
 		let close = ''
 		for (let index = 0; index < length; index++) {

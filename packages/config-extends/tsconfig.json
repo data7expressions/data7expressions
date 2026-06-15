@@ -12,6 +12,7 @@
 		"sourceMap": true,
 		"target": "ES6",
 		"module": "commonjs",
+		"rootDir": "./src",
 		"outDir": "./build",
 		"baseUrl": "./src",
 		"typeRoots": [
@@ -19,8 +20,7 @@
 		]
 	},
 	"include": [
-		"src/**/*",
-		"Gruntfile.js"
+		"src/**/*"
 	],
 	"exclude": [
 		"node_modules",
