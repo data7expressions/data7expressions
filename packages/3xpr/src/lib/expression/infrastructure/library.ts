@@ -278,7 +278,7 @@ export class CoreLibrary implements Library {
 		}, { description: 'Replace individual characters' })
 		model.addFunction('ascii(value:string):integer', (value:string):number => value ? value.charCodeAt(0) : 0, { description: 'ASCII code of first character' })
 		model.addFunction('soundex(value:string):string', (value:string):string => {
-			const map: Record<string, string> = { B:'1',F:'1',P:'1',V:'1',C:'2',G:'2',J:'2',K:'2',Q:'2',S:'2',X:'2',Z:'2',D:'3',T:'3',L:'4',M:'5',N:'5',R:'6' }
+			const map: Record<string, string> = { B: '1', F: '1', P: '1', V: '1', C: '2', G: '2', J: '2', K: '2', Q: '2', S: '2', X: '2', Z: '2', D: '3', T: '3', L: '4', M: '5', N: '5', R: '6' }
 			const s = value.toUpperCase().replace(/[^A-Z]/g, '')
 			if (!s) return '0000'
 			let code = s[0]; let prev = map[s[0]] || '0'
@@ -453,17 +453,17 @@ export class CoreLibrary implements Library {
 		model.addFunction('extract(part:string,date:dateTime):integer', (part:string, date:string):number => {
 			const d = new Date(date)
 			switch (part.toLowerCase()) {
-				case 'year': return d.getFullYear()
-				case 'month': return d.getMonth() + 1
-				case 'day': return d.getDate()
-				case 'hour': return d.getHours()
-				case 'minute': return d.getMinutes()
-				case 'second': return d.getSeconds()
-				case 'millisecond': return d.getMilliseconds()
-				case 'weekday': return d.getDay()
-				case 'week': return Math.ceil(((d.getTime() - new Date(d.getFullYear(), 0, 1).getTime()) / 86400000 + new Date(d.getFullYear(), 0, 1).getDay() + 1) / 7)
-				case 'quarter': return Math.floor(d.getMonth() / 3) + 1
-				default: return 0
+			case 'year': return d.getFullYear()
+			case 'month': return d.getMonth() + 1
+			case 'day': return d.getDate()
+			case 'hour': return d.getHours()
+			case 'minute': return d.getMinutes()
+			case 'second': return d.getSeconds()
+			case 'millisecond': return d.getMilliseconds()
+			case 'weekday': return d.getDay()
+			case 'week': return Math.ceil(((d.getTime() - new Date(d.getFullYear(), 0, 1).getTime()) / 86400000 + new Date(d.getFullYear(), 0, 1).getDay() + 1) / 7)
+			case 'quarter': return Math.floor(d.getMonth() / 3) + 1
+			default: return 0
 			}
 		}, { description: 'Extract date part by name' })
 		model.addFunction('dateFormat(date:dateTime,format:string):string', (date:string, format:string):string => {
@@ -492,8 +492,8 @@ export class CoreLibrary implements Library {
 			d.setDate(d.getDate() + daysUntil)
 			return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 		}, { description: 'Next occurrence of weekday (0=Sun,6=Sat)' })
-		model.addFunction('dayName(date:dateTime):string', (date:string):string => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(date).getDay()], { description: 'Name of weekday' })
-		model.addFunction('monthName(date:dateTime):string', (date:string):string => ['January','February','March','April','May','June','July','August','September','October','November','December'][new Date(date).getMonth()], { description: 'Name of month' })
+		model.addFunction('dayName(date:dateTime):string', (date:string):string => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(date).getDay()], { description: 'Name of weekday' })
+		model.addFunction('monthName(date:dateTime):string', (date:string):string => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][new Date(date).getMonth()], { description: 'Name of month' })
 		model.addFunction('week(date:dateTime):integer', (date:string):number => {
 			const d = new Date(date)
 			const start = new Date(d.getFullYear(), 0, 1)
@@ -503,12 +503,12 @@ export class CoreLibrary implements Library {
 		model.addFunction('dateTrunc(date:dateTime,precision:string):dateTime', (date:string, precision:string):string => {
 			const d = new Date(date)
 			switch (precision.toLowerCase()) {
-				case 'year': return new Date(Date.UTC(d.getUTCFullYear(), 0, 1)).toISOString()
-				case 'month': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()
-				case 'day': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString()
-				case 'hour': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours())).toISOString()
-				case 'minute': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes())).toISOString()
-				default: return d.toISOString()
+			case 'year': return new Date(Date.UTC(d.getUTCFullYear(), 0, 1)).toISOString()
+			case 'month': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()
+			case 'day': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString()
+			case 'hour': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours())).toISOString()
+			case 'minute': return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes())).toISOString()
+			default: return d.toISOString()
 			}
 		}, { description: 'Truncate date to precision (year/month/day/hour/minute), UTC-based' })
 		model.addFunction('makeDate(year:integer,dayOfYear:integer):date', (year:number, dayOfYear:number):string => {
@@ -680,7 +680,7 @@ export class CoreLibrary implements Library {
 			if (n === 0) return 0
 			const mx = x.slice(0, n).reduce((s, v) => s + v, 0) / n
 			const my = y.slice(0, n).reduce((s, v) => s + v, 0) / n
-			let num = 0, dx = 0, dy = 0
+			let num = 0; let dx = 0; let dy = 0
 			for (let i = 0; i < n; i++) { num += (x[i] - mx) * (y[i] - my); dx += (x[i] - mx) ** 2; dy += (y[i] - my) ** 2 }
 			return dx === 0 || dy === 0 ? 0 : num / Math.sqrt(dx * dy)
 		}, { description: 'Pearson correlation coefficient' })
@@ -1831,4 +1831,3 @@ class RankEval extends PrototypeEvaluator {
 		return values.map(v => rankMap.get(v)!)
 	}
 }
-
