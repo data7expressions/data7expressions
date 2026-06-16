@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Versions
 
+### [2.0.19](https://github.com/data7expressions/config-extends/compare/v1.16.2...v2.0.19) (2026-06-16)
+
 ### [2.0.17](https://github.com/data7expressions/config-extends/compare/v1.16.0...v2.0.17) (2026-06-16)
 
 ### [2.0.16](https://github.com/data7expressions/config-extends/compare/v1.15.2...v2.0.16) (2026-06-16)
