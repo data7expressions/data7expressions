@@ -1,0 +1,7 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## Versions
+
+### [2.0.15](https://github.com/data7expressions/config-extends/compare/v1.15.1...v2.0.15) (2026-06-16)
