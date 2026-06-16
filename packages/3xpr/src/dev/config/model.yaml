@@ -610,12 +610,77 @@ functions:
   isTimeFormat:
     description: Evaluates if it has time format
     category: comparison
-    deterministic: true 
-    return: boolean 
+    deterministic: true
+    return: boolean
     params:
-    - name: value 
-      type: any                                      
-# numeric:---------------------------------------------------------       
+    - name: value
+      type: any
+  contains:
+    description: Determines if an array includes a element or string includes substring
+    category: comparison
+    return: boolean
+    params:
+    - name: source
+      type: T[]
+    - name: value
+      type: T
+  coalesce:
+    description: Returns the first non-null value in the list
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: values
+      type: T
+  nullIf:
+    description: Returns null if two values are equal, otherwise returns the first value
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: a
+      type: T
+    - name: b
+      type: T
+  greatest:
+    description: Returns the greatest value from a list of values
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: values
+      type: T
+  least:
+    description: Returns the least value from a list of values
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: values
+      type: T
+  iif:
+    description: Returns trueValue if condition is true, falseValue otherwise
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: condition
+      type: boolean
+    - name: trueValue
+      type: T
+    - name: falseValue
+      type: T
+  choose:
+    description: Returns the value at the given 1-based index from the list
+    category: comparison
+    deterministic: true
+    return: T
+    params:
+    - name: index
+      type: integer
+    - name: values
+      type: T
+# numeric:---------------------------------------------------------
   abs:
     description: Get the absolute value     
     category: numeric
@@ -785,13 +850,75 @@ functions:
     - name: value
       type: number  
   trunc:
-    description: Truncate num 
+    description: Truncate num
     category: numeric
-    deterministic: true 
+    deterministic: true
     return: number
     params:
     - name: value
-      type: number                   
+      type: number
+  power:
+    description: Raises x to the power of y
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: x
+      type: number
+    - name: y
+      type: number
+  sqrt:
+    description: Get the square root
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: number
+  rand:
+    description: Returns a random number between 0 and 1
+    category: numeric
+    deterministic: false
+    return: number
+  cot:
+    description: Get the cotangent
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: number
+  degrees:
+    description: Convert radians to degrees
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: number
+  radians:
+    description: Convert degrees to radians
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: number
+  pi:
+    description: Returns the value of pi
+    category: numeric
+    deterministic: true
+    return: number
+  mod:
+    description: Get remainder (alias for remainder)
+    category: numeric
+    deterministic: true
+    return: number
+    params:
+    - name: n1
+      type: number
+    - name: n2
+      type: number
 # string:---------------------------------------------------------
   chr:
     description: Get character from ASCII code 
@@ -1018,11 +1145,327 @@ functions:
   isNotEmpty:
     description: Evaluate if it is not empty
     category: string
-    deterministic: true 
-    return: boolean 
+    deterministic: true
+    return: boolean
     params:
-    - name: value 
-      type: string   
+    - name: value
+      type: string
+  endsWith:
+    description: Indicates whether a text string ends with the characters of a given string
+    category: string
+    deterministic: true
+    return: boolean
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  indexOf:
+    description: Returns the position of the first occurrence of a substring
+    category: string
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  join:
+    description: Joins all elements of an array into a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: values
+      type: string[]
+    - name: separator
+      type: string
+  split:
+    description: Splits a string into an array of substrings
+    category: string
+    deterministic: true
+    return: string[]
+    params:
+    - name: value
+      type: string
+    - name: separator
+      type: string
+  left:
+    description: Returns the leftmost N characters of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: n
+      type: integer
+  right:
+    description: Returns the rightmost N characters of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: n
+      type: integer
+  concatWs:
+    description: Concatenate values with a separator, ignoring nulls
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: separator
+      type: string
+    - name: values
+      type: any
+  inStr:
+    description: Returns the position of a substring within a string
+    category: string
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  locate:
+    description: Returns the position of a substring within a string (alias for inStr)
+    category: string
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  charIndex:
+    description: Returns the position of a substring within a string (alias for inStr)
+    category: string
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  position:
+    description: Returns the position of a substring within a string (alias for inStr)
+    category: string
+    deterministic: true
+    return: number
+    params:
+    - name: value
+      type: string
+    - name: sub
+      type: string
+    - name: start
+      type: number
+  initCap:
+    description: Capitalize words (alias for title)
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+  char:
+    description: Get character from ASCII code (alias for chr)
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: ascii
+      type: number
+  repeat:
+    description: Repeats a string N times
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: n
+      type: integer
+  space:
+    description: Returns a string of N space characters
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: n
+      type: integer
+  splitPart:
+    description: Returns the Nth part (1-based) of a string split by a delimiter
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: delimiter
+      type: string
+    - name: n
+      type: integer
+  translate:
+    description: Replaces individual characters in a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: from
+      type: string
+    - name: to
+      type: string
+  ascii:
+    description: Returns the ASCII code of the first character of a string
+    category: string
+    deterministic: true
+    return: integer
+    params:
+    - name: value
+      type: string
+  soundex:
+    description: Returns the Soundex phonetic code of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+  md5:
+    description: Returns the MD5 hash of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+  sha1:
+    description: Returns the SHA1 hash of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+  sha2:
+    description: Returns the SHA2 hash of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: bits
+      type: number
+  regexpReplace:
+    description: Replaces all regex matches in a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: pattern
+      type: string
+    - name: replacement
+      type: string
+  regexpLike:
+    description: Tests if a string matches a regular expression (alias for test)
+    category: string
+    deterministic: true
+    return: boolean
+    params:
+    - name: value
+      type: string
+    - name: regexp
+      type: string
+  regexpSubstr:
+    description: Extracts the Nth regex match from a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+    - name: pattern
+      type: string
+    - name: n
+      type: integer
+  regexpInstr:
+    description: Returns the position of the Nth regex match (1-based, 0 if not found)
+    category: string
+    deterministic: true
+    return: integer
+    params:
+    - name: value
+      type: string
+    - name: pattern
+      type: string
+    - name: n
+      type: integer
+  regexpCount:
+    description: Counts the number of regex matches in a string
+    category: string
+    deterministic: true
+    return: integer
+    params:
+    - name: value
+      type: string
+    - name: pattern
+      type: string
+  reverseStr:
+    description: Reverses the characters of a string
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: value
+      type: string
+  groupConcat:
+    description: Joins all elements of an array into a string (alias for join)
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: values
+      type: string[]
+    - name: separator
+      type: string
+  stringAgg:
+    description: Joins all elements of an array into a string (alias for join)
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: values
+      type: string[]
+    - name: separator
+      type: string
+  listAgg:
+    description: Joins all elements of an array into a string (alias for join)
+    category: string
+    deterministic: true
+    return: string
+    params:
+    - name: values
+      type: string[]
+    - name: separator
+      type: string
 # dateTime :---------------------------------------------------------
   curTime:
     description: Get the current time 
@@ -1291,11 +1734,199 @@ functions:
   millisecondToDate:
     description: milliseconds to Date
     category: dateTime
-    deterministic: true 
-    return: Date 
+    deterministic: true
+    return: Date
     params:
     - name: value
       type: number
+  timeDiff:
+    description: Difference between two times
+    category: dateTime
+    deterministic: true
+    return: time
+    params:
+    - name: time1
+      type: time
+    - name: time2
+      type: time
+  monthsBetween:
+    description: Months between two dates
+    category: dateTime
+    deterministic: true
+    return: number
+    params:
+    - name: date1
+      type: Date
+    - name: date2
+      type: Date
+  extract:
+    description: Extracts a date part by name (year/month/day/hour/minute/second/millisecond/weekday/week/quarter)
+    category: dateTime
+    deterministic: true
+    return: integer
+    params:
+    - name: part
+      type: string
+    - name: date
+      type: Date
+  dateFormat:
+    description: Format date with pattern (%Y %m %d %H %i %s)
+    category: dateTime
+    deterministic: true
+    return: string
+    params:
+    - name: date
+      type: Date
+    - name: format
+      type: string
+  toChar:
+    description: Format date with pattern (alias for dateFormat)
+    category: dateTime
+    deterministic: true
+    return: string
+    params:
+    - name: date
+      type: Date
+    - name: format
+      type: string
+  lastDay:
+    description: Returns the last day of the month for a given date
+    category: dateTime
+    deterministic: true
+    return: date
+    params:
+    - name: date
+      type: Date
+  nextDay:
+    description: Returns the next occurrence of a weekday after a given date (0=Sun, 6=Sat)
+    category: dateTime
+    deterministic: true
+    return: date
+    params:
+    - name: date
+      type: Date
+    - name: weekday
+      type: integer
+  dayName:
+    description: Returns the name of the weekday for a given date
+    category: dateTime
+    deterministic: true
+    return: string
+    params:
+    - name: date
+      type: Date
+  monthName:
+    description: Returns the name of the month for a given date
+    category: dateTime
+    deterministic: true
+    return: string
+    params:
+    - name: date
+      type: Date
+  week:
+    description: Returns the week number of the year for a given date
+    category: dateTime
+    deterministic: true
+    return: integer
+    params:
+    - name: date
+      type: Date
+  quarter:
+    description: Returns the quarter of the year (1-4) for a given date
+    category: dateTime
+    deterministic: true
+    return: integer
+    params:
+    - name: date
+      type: Date
+  dateTrunc:
+    description: Truncates a date to the given precision (year/month/day/hour/minute), UTC-based
+    category: dateTime
+    deterministic: true
+    return: dateTime
+    params:
+    - name: date
+      type: Date
+    - name: precision
+      type: string
+  makeDate:
+    description: Creates a date from a year and day-of-year
+    category: dateTime
+    deterministic: true
+    return: date
+    params:
+    - name: year
+      type: integer
+    - name: dayOfYear
+      type: integer
+  unixTimestamp:
+    description: Returns the Unix timestamp in seconds for a date, or now if omitted
+    category: dateTime
+    return: integer
+    params:
+    - name: date
+      type: Date
+  fromUnixTime:
+    description: Converts a Unix timestamp in seconds to a dateTime
+    category: dateTime
+    deterministic: true
+    return: dateTime
+    params:
+    - name: ts
+      type: integer
+  age:
+    description: Returns the age between two dates as a text string
+    category: dateTime
+    return: string
+    params:
+    - name: date1
+      type: Date
+    - name: date2
+      type: Date
+  currentTimestamp:
+    description: Get the current dateTime (alias for now)
+    category: dateTime
+    return: Date
+  curDate:
+    description: Get the current date (alias for today)
+    category: dateTime
+    return: Date
+  currentDate:
+    description: Get the current date (alias for today)
+    category: dateTime
+    return: Date
+  currentTime:
+    description: Get the current time (alias for curTime)
+    category: dateTime
+    return: Date
+  addMonths:
+    description: Add months to a date (alias for addMonth)
+    category: dateTime
+    deterministic: true
+    return: Date
+    params:
+    - name: date
+      type: Date
+    - name: value
+      type: number
+  toDate:
+    description: Convert string to date (alias for date)
+    category: dateTime
+    deterministic: true
+    return: Date
+    params:
+    - name: value
+      type: string
+  dateDiff:
+    description: Difference between two dates in days (alias for dayDiff)
+    category: dateTime
+    deterministic: true
+    return: integer
+    params:
+    - name: date
+      type: Date
+    - name: date2
+      type: Date
 # null: ---------------------------------------------------------
   nvl:
     description: Allows you to replace null values with a default value. 
@@ -1310,15 +1941,25 @@ functions:
   nvl2:
     description: It lets you substitutes a value when a null value is encountered as well as when a non-null value is encountered.
     category: nullable
-    deterministic: true 
-    return: T 
+    deterministic: true
+    return: T
     params:
-    - name: value 
-      type: T 
-    - name: a 
-      type: T  
-    - name: b 
-      type: T         
+    - name: value
+      type: T
+    - name: a
+      type: T
+    - name: b
+      type: T
+  ifNull:
+    description: Allows you to replace null values with a default value (alias for nvl)
+    category: nullable
+    deterministic: true
+    return: T
+    params:
+    - name: value
+      type: T
+    - name: _default
+      type: T
 # array: ---------------------------------------------------------
   foreach:
     description: Calls a function for each element in an array.
@@ -1489,15 +2130,25 @@ functions:
   page:
     description: Returns a portion of the records.
     type: child
-    category: array 
-    return: T[]  
+    category: array
+    return: T[]
     params:
-    - name: array 
-      type: T[]   
-    - name: page 
+    - name: array
+      type: T[]
+    - name: page
       type: integer
-    - name: records 
-      type: integer             
+    - name: records
+      type: integer
+  bulkInsert:
+    description: Adds multiple items to the end of an array
+    type: child
+    category: array
+    return: T[]
+    params:
+    - name: array
+      type: T[]
+    - name: values
+      type: T[]
 # group: ---------------------------------------------------------
   distinct:
     description: Is used to retrieve unique values from a array
@@ -1687,14 +2338,499 @@ functions:
   symmetricDifference:
     description: Is the set containing the elements of A and B that are not common
     type: child
-    category: sets 
-    deterministic: true 
-    return: T[] 
+    category: sets
+    deterministic: true
+    return: T[]
     params:
     - name: a
       type: T[]
     - name: b
       type: T[]
+# extAggregation: ---------------------------------------------------------
+  countDistinct:
+    description: Count distinct values
+    type: arrow
+    category: extAggregation
+    return: integer
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: any
+  sumDistinct:
+    description: Sum of distinct values
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  avgDistinct:
+    description: Average of distinct values
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  median:
+    description: Median value
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  percentileCont:
+    description: Continuous percentile interpolation
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: number[]
+    - name: p
+      type: number
+  percentileDisc:
+    description: Discrete percentile
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: number[]
+    - name: p
+      type: number
+  stdDev:
+    description: Sample standard deviation
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  stdDevSamp:
+    description: Sample standard deviation (alias for stdDev)
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  stdDevPop:
+    description: Population standard deviation
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  variance:
+    description: Sample variance
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  varSamp:
+    description: Sample variance (alias for variance)
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  varPop:
+    description: Population variance
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  boolAnd:
+    description: True if all values are truthy
+    type: arrow
+    category: extAggregation
+    return: boolean
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: boolean
+  every:
+    description: True if all values are truthy (alias for boolAnd)
+    type: arrow
+    category: extAggregation
+    return: boolean
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: boolean
+  boolOr:
+    description: True if any value is truthy
+    type: arrow
+    category: extAggregation
+    return: boolean
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: boolean
+  bitAnd:
+    description: Bitwise AND of all values in the list
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+  bitOr:
+    description: Bitwise OR of all values in the list
+    type: arrow
+    category: extAggregation
+    return: number
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: number
+# window: ---------------------------------------------------------
+  rowNumber:
+    description: Row numbers 1..n for each element in the list
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+  rank:
+    description: Rank with gaps for ties
+    type: arrow
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: any
+  denseRank:
+    description: Dense rank without gaps for ties
+    type: arrow
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+    - name: predicate
+      type: any
+  lag:
+    description: Values shifted N positions back (null-padded)
+    category: window
+    return: T[]
+    params:
+    - name: list
+      type: T[]
+    - name: n
+      type: integer
+  lead:
+    description: Values shifted N positions forward (null-padded)
+    category: window
+    return: T[]
+    params:
+    - name: list
+      type: T[]
+    - name: n
+      type: integer
+  firstValue:
+    description: First value in the list
+    category: window
+    return: T
+    params:
+    - name: list
+      type: T[]
+  lastValue:
+    description: Last value in the list
+    category: window
+    return: T
+    params:
+    - name: list
+      type: T[]
+  nthValue:
+    description: Nth value in the list (1-based)
+    category: window
+    return: T
+    params:
+    - name: list
+      type: T[]
+    - name: n
+      type: integer
+  ntile:
+    description: NTile bucket numbers distributed across N buckets
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+    - name: n
+      type: integer
+  cumeDist:
+    description: Cumulative distribution values between 0 and 1
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+  percentRank:
+    description: Percent rank values between 0 and 1
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+  sumOver:
+    description: Running sum
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: number[]
+  avgOver:
+    description: Running average
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: number[]
+  countOver:
+    description: Running count
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: T[]
+  minOver:
+    description: Running minimum
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: number[]
+  maxOver:
+    description: Running maximum
+    category: window
+    return: number[]
+    params:
+    - name: list
+      type: number[]
+# json: ---------------------------------------------------------
+  jsonExtract:
+    description: Extract value from object by dot path ($. prefix optional)
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: obj
+      type: any
+    - name: path
+      type: string
+  jsonValue:
+    description: Extract value from object by dot path (alias for jsonExtract)
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: obj
+      type: any
+    - name: path
+      type: string
+  jsonQuery:
+    description: Extract value from object by dot path (alias for jsonExtract)
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: obj
+      type: any
+    - name: path
+      type: string
+  jsonUnquote:
+    description: Parse JSON string, return as-is if invalid
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: value
+      type: string
+  jsonArray:
+    description: Create a JSON array from the provided values
+    category: json
+    deterministic: true
+    return: any[]
+    params:
+    - name: values
+      type: any
+  jsonObject:
+    description: Create a JSON object from key-value pairs
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: entries
+      type: any
+  jsonContains:
+    description: Check if a JSON object contains a value
+    category: json
+    deterministic: true
+    return: boolean
+    params:
+    - name: obj
+      type: any
+    - name: value
+      type: any
+  jsonMerge:
+    description: Merge two JSON objects
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: a
+      type: any
+    - name: b
+      type: any
+  jsonRemove:
+    description: Remove a property from a JSON object
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: obj
+      type: any
+    - name: key
+      type: string
+  jsonValid:
+    description: Check if a string is valid JSON
+    category: json
+    deterministic: true
+    return: boolean
+    params:
+    - name: value
+      type: string
+  jsonKeys:
+    description: Returns the keys of a JSON object (alias for keys)
+    category: json
+    return: string[]
+    params:
+    - name: obj
+      type: any
+  jsonAgg:
+    description: Return a list as a JSON array
+    category: json
+    return: T[]
+    params:
+    - name: list
+      type: T[]
+  jsonArrayAgg:
+    description: Return a list as a JSON array (alias for jsonAgg)
+    category: json
+    return: T[]
+    params:
+    - name: list
+      type: T[]
+  jsonObjectAgg:
+    description: Aggregate a list to a JSON object using key and value property names
+    category: json
+    return: any
+    params:
+    - name: list
+      type: any[]
+    - name: keyProp
+      type: string
+    - name: valueProp
+      type: string
+  jsonModify:
+    description: Set a value at a JSON path
+    category: json
+    deterministic: true
+    return: any
+    params:
+    - name: obj
+      type: any
+    - name: path
+      type: string
+    - name: value
+      type: any
+# statistical: ---------------------------------------------------------
+  corr:
+    description: Pearson correlation coefficient between two numeric arrays
+    category: statistical
+    return: number
+    params:
+    - name: x
+      type: number[]
+    - name: y
+      type: number[]
+  covarPop:
+    description: Population covariance between two numeric arrays
+    category: statistical
+    return: number
+    params:
+    - name: x
+      type: number[]
+    - name: y
+      type: number[]
+  covarSamp:
+    description: Sample covariance between two numeric arrays
+    category: statistical
+    return: number
+    params:
+    - name: x
+      type: number[]
+    - name: y
+      type: number[]
+  regrSlope:
+    description: Slope of the linear regression line
+    category: statistical
+    return: number
+    params:
+    - name: y
+      type: number[]
+    - name: x
+      type: number[]
+  regrIntercept:
+    description: Intercept of the linear regression line
+    category: statistical
+    return: number
+    params:
+    - name: y
+      type: number[]
+    - name: x
+      type: number[]
+# system: ---------------------------------------------------------
+  uuid:
+    description: Generate a UUID v4
+    category: system
+    deterministic: false
+    return: string
 formats:
   email: ^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$
   integer: ^\d+$
