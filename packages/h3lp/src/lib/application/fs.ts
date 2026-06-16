@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import * as fs from 'fs'
 
 export interface IFsHelper {
 	exists (sourcePath:string):Promise<boolean>

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.16.2](https://github.com/data7expressions/data7expressions/compare/v1.15.30...v1.16.2) (2026-06-16)
+
+## [1.16.0](https://github.com/data7expressions/data7expressions/compare/v2.0.16...v1.16.0) (2026-06-16)
+
+
+### Features
+
+* complete functions config ([426181c](https://github.com/data7expressions/data7expressions/commit/426181cbabb7f758ea9478471b4cd673e34a2875))
+
+### [1.15.2](https://github.com/data7expressions/data7expressions/compare/v1.15.29...v1.15.2) (2026-06-16)
+
 ### [1.15.1](https://github.com/data7expressions/data7expressions/compare/v1.15.0...v1.15.1) (2026-06-16)
 
 ## 1.15.0 (2026-06-16)

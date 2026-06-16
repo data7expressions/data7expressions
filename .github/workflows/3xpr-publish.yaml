@@ -15,7 +15,7 @@ jobs:
           version: latest
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24.16.0
           cache: pnpm
       - name: Install global dependencies
         run: npm install -g grunt-cli
@@ -24,19 +24,19 @@ jobs:
       - name: Build dist
         run: npm run dist
         working-directory: packages/3xpr
-      - name: Obfuscate
-        run: npx javascript-obfuscator ./dist --output ./dist-obf --compact true --control-flow-flattening true
-        working-directory: packages/3xpr
-      - name: Move Files
-        run: |
-          rsync -av --include='*/' --include='*.d.ts' --include='*.js.map' --exclude='*' dist/ dist-obf/
-          cd dist
-          cp package.json README.md LICENSE jest-unit-config.json index.d.ts index.js.map ../dist-obf/
-        working-directory: packages/3xpr
+      # - name: Obfuscate
+      #   run: npx javascript-obfuscator ./dist --output ./dist-obf --compact true --control-flow-flattening true
+      #   working-directory: packages/3xpr
+      # - name: Move Files
+      #   run: |
+      #     rsync -av --include='*/' --include='*.d.ts' --include='*.js.map' --exclude='*' dist/ dist-obf/
+      #     cd dist
+      #     cp package.json README.md LICENSE jest-unit-config.json index.d.ts index.js.map ../dist-obf/
+      #   working-directory: packages/3xpr
       - name: Config
         run: npm config set '//registry.npmjs.org/:_authToken' "${{ secrets.NPM_TOKEN }}"
       - name: Publish
-        run: cd dist-obf && npm publish
+        run: cd dist && npm publish
         working-directory: packages/3xpr
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
