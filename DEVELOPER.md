@@ -1,195 +1,138 @@
 # Developer Guide
 
-## Shipping Guidelines
+## Overview
 
-According to the Git Flow workflow, feature branches and bug fixes will be merged into `develop` via pull requests.
+`data7expressions` is a **pnpm monorepo** of TypeScript libraries. Development follows Git Flow with conventional commits. All packages share build tooling via a root `Gruntfile.js` and TypeScript project references for correct dependency ordering.
 
-### Git Flow Start
+## Packages
 
-Install:
+| Package | Description | Depends on |
+|---|---|---|
+| `h3lp` | Utility helpers (string, object, array, fs, http) | — |
+| `typ3s` | Type system primitives | `h3lp` |
+| `3xpr` | Expression parser and evaluator | `h3lp`, `typ3s` |
+| `config-extends` | YAML/JSON config loader with `$extends` support | `h3lp` |
+| `json-light` | Lightweight JSON/YAML serializer | `typ3s` |
+| `expressions-test-suite` | Test case builders for `3xpr` (private) | `h3lp`, `3xpr` |
 
-```bash
-apt-get install git-flow
-```
-
-**Init:**
-
-Git Flow will ask us a series of questions from the terminal, we will answer by default (simply by pressing enter) each and every one of them. \
-If we want to avoid this step, using the -d flag all default configurations will be established.
-
-```bash
-git flow init
-```
-
-Example:
+## Setup
 
 ```bash
-Which branch should be used for bringing forth production releases?
-   - develop
-   - master
-Branch name for production releases: [master]
+# Install pnpm globally if needed
+npm install -g pnpm
 
-Which branch should be used for integration of the "next release"?
-   - develop
-Branch name for "next release" development: [develop]
+# Install all dependencies
+pnpm install
 
-How to name your supporting branch prefixes?
-Feature branches? [feature/]
-Bugfix branches? [bugfix/]
-Release branches? [release/]
-Hotfix branches? [hotfix/]
-Support branches? [support/]
-Version tag prefix? []
-Hooks and filters directory? [/Users/your-user/Sites/your-dirname]
+# Install global tooling
+npm install -g grunt-cli @commitlint/cli @commitlint/config-conventional branchlint
 ```
 
-By default, master will be our main branch, develop will be our development branch, new feature branches will be prefixed with feature/, branches to fix small bugs that have not reached production will be prefixed with bugfix/, branches to put Code in production will be prefixed with release/, bugfix branches in production will be prefixed with hotfix/, and support branches will be prefixed with support/.
+## Commands
 
-### Features
-
-When we are going to develop a new feature, or evolve/modify an existing one, we will use feature branches. \
-For this Git Flow offers us the git flow feature command.
-
-**feature:**
-
-List existing feature branches
+### From root (all packages)
 
 ```bash
-git flow feature
+pnpm build          # compile all packages in dependency order (tsc -b)
+pnpm test           # run tests across all packages (sequential)
+pnpm dist           # build + package each package into dist/
+pnpm run publish    # create release branches for all packages (see DEPLOY.md)
 ```
 
-**Start:**
-
-Create a feature branch. The name is mandatory (the prefix "feature/" will be automatically added), the base is optional and would allow us to create the feature from a specific branch. If it is not indicated, the default is developed
+### From a specific package
 
 ```bash
-git flow feature start <name> [<base>]
+cd packages/3xpr
+
+npm run build       # tsc compile
+npm run test        # jest
+npm run lint        # eslint src
+npm run dist        # grunt dist (build + package into dist/)
+npm run publish     # grunt publish (dist + version bump + release branch)
 ```
 
-**Publish:**
-
-Upload the branch to the remote repository
+### Run a single test file
 
 ```bash
-git flow feature publish <name>
+cd packages/3xpr
+npx jest --config ../../jest-unit-config.json --rootDir . src/dev/__tests__/array.test.ts
 ```
 
-**Finish and Delete:**
+## Git Flow
 
-They are replaced by merge request using GitLab
+Branches follow the prefixes: `feature/`, `bugfix/`, `hotfix/`, `release/`, `support/`.  
+Direct pushes to `main` and `develop` are blocked by branchlint.
 
-**Track:**
-
-Used to track a feature branch that was created by another user on the team. This is useful when you are collaborating on a feature and want to sync your local repository with the remote version of that feature branch.
+### Starting a feature
 
 ```bash
-git flow feature track <name>
+git checkout develop
+git checkout -b feature/<name>
+
+# work, commit...
+
+git push -u origin feature/<name>
+# open a Pull Request to develop on GitHub
 ```
 
-### Bugfix
-
-If a bug is detected that has not yet reached production, we will make a bugfix. \
-For this Git Flow offers us the git flow bugfix command. \
-Bugfixes will be merged against develop.
-
-**bugfix:**
-
-List existing bugfix branches
+### Starting a bugfix
 
 ```bash
-git flow bugfix
+git checkout develop
+git checkout -b bugfix/<name>
+git push -u origin bugfix/<name>
+# open a Pull Request to develop on GitHub
 ```
 
-**Start:**
-
-Create a bugfix branch. The name is required (the prefix "bugfix/" will be automatically added, \
-The base is optional and would allow us to create the bugfix from a specific branch. \
-If not indicated, the default is developed
+### Hotfix (production bug)
 
 ```bash
-git flow bugfix start <name>
+git checkout main
+git checkout -b hotfix/<name>
+git push -u origin hotfix/<name>
+# open a Pull Request to main AND develop on GitHub
 ```
 
-**Publish:**
+## Commit Conventions
 
-Upload the branch to the remote repository
+Commits must follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) with a **ticket number** in the body.
 
-```bash
-git flow bugfix publish <name>
+**Format:**
+
+```
+<type>: <short description>   ← max 72 chars
+
+#<ticket-number>
 ```
 
-**Finish and Delete:**
+**Allowed types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `revert`
 
-They are replaced by merge request using GitLab
+**Example:**
 
-## Guidelines for confirmation messages
+```
+feat: add ternary operator support
 
-We use commit messages to automatically generate the changelog and version, so it is important that you follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) guidelines.
-
-### Commitlint
-
-Commitlint is a tool that allows us to validate the commit messages, and thus be able to standardize them. \
-It is based on a configuration file, which is usually called commitlint.config.js, and in which we can define the rules that we want to apply to the commit messages.
-
-Install:
-
-```bash
-npm install -g @commitlint/cli @commitlint/config-conventional
+#235
 ```
 
-### Branch lint
+The hook (`commitlint`) validates format on every commit. The ticket number is required.
 
-Branch lint is a tool that allows us to validate the branch names, and thus be able to standardize them. \
-It is based on a configuration file, which is usually called .branchlintrc, and in which we can define the rules that we want to apply to the branch names.
+## TypeScript
 
-Install:
+All packages use TypeScript project references (`composite: true`). Running `tsc -b` from root compiles all packages in the correct dependency order.
 
-```bash
-npm install -g branchlint
-```
+Each package's `tsconfig.json` sets `rootDir: "./src"` so compiled output lands in `build/lib/` (exception: `h3lp` and `3xpr` output to `build/src/lib/` due to their tsconfig structure).
 
-### Husky
+## Test Organization
 
-What Husky is based on is Git Hooks, which are scripts that are executed at certain times, such as before a commit, push, etc... \
-Husky allows us to configure these hooks in a very simple way, and also allows us configure them in the package.json, which allows us to have a more portable project.
+- `src/dev/__tests__/*.test.ts` — handwritten tests
+- `src/dev/__tests__/auto/*.test.ts` — generated tests (defined by `expressions-test-suite`)
 
-Install:
-
-```bash
-npm install -g husky
-npx husky install
-```
-
-Add hook for commitlint:
-
-```bash
-npx husky add .husky/commit-msg  'commitlint --edit ${1}'
-npx husky add .husky/pre-push  'branchlint'
-```
-
-## Tasks
-
-Main Tasks:
-
-| task                  | Description                              |
-|:--------------------- |:-----------------------------------------|
-| `npm run test`        | Run all tests.                           |
-| `npm run release`     | Create a new release.                    |
-
-Subs Tasks:
-
-| task                  | Description                                               |
-|:--------------------- |:----------------------------------------------------------|
-| `npm run lint`        | Run the linter.                                           |
-| `npm run build`       | Build the project.                                        |
-| `npm run dist`        | Build the project and create a prepare nuw distribution.  |
-| `npm run docs`        | Generate the documentation.                               |
+When adding or modifying expression functions in `3xpr`, update the corresponding builder in `expressions-test-suite/src/builders/` first, then update the matching `auto/` test file.
 
 ## References
 
-- Git flow
-  - [Gitflow workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
-  - [tutorial](https://desarrollowp.com/blog/tutoriales/aprende-git-de-manera-sencilla-git-flow/)
--Conventional Commits
-  - [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/)
-  - [Conventional Commits in 6 steps](https://angrynerds.co/blog/master-your-git-log-with-conventional-commits-in-6-steps/)
+- [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- [pnpm Workspaces](https://pnpm.io/workspaces)
+- [TypeScript Project References](https://www.typescriptlang.org/docs/handbook/project-references.html)
