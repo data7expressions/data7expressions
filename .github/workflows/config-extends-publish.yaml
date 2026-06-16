@@ -1,6 +1,7 @@
 name: config-extends Publish
 on:
-  push:
+  pull_request:
+    types: [closed]
     branches: [main]
     paths: [packages/config-extends/**]
   workflow_dispatch:
@@ -8,6 +9,7 @@ jobs:
   publish:
     name: Publish
     runs-on: ubuntu-latest
+    if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

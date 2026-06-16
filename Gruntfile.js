@@ -21,14 +21,17 @@ module.exports = function (grunt) {
 					}
 				}
 			},
+			// Version bump runs on develop. The release branch is then forked
+			// from the bumped develop commit, so it carries the version change.
 			bumpVersion: {
 				cmd: 'standard-version --no-verify'
 			},
 			createReleaseBranch: {
 				cmd: 'git checkout -b release/<%= pkgName %>-<%= version %>'
 			},
+			// --follow-tags pushes the vX.Y.Z tag created by standard-version.
 			pushReleaseBranch: {
-				cmd: 'git push -u origin release/<%= pkgName %>-<%= version %>'
+				cmd: 'git push -u origin release/<%= pkgName %>-<%= version %> --follow-tags'
 			},
 			checkoutOriginalBranch: {
 				cmd: 'git checkout <%= originalBranch %>'
@@ -53,6 +56,12 @@ module.exports = function (grunt) {
 	grunt.registerTask('get-package-name', 'get package name from package.json', function () {
 		const name = grunt.file.readJSON('./package.json').name
 		grunt.config.set('pkgName', name)
+	})
+	grunt.registerTask('check-develop-branch', 'Abort if not on develop', function () {
+		const branch = grunt.config.get('originalBranch')
+		if (branch !== 'develop') {
+			grunt.fail.fatal(`publish must be run from the develop branch (current: "${branch}")`)
+		}
 	})
 	grunt.registerTask('create-package', 'create package.json for dist', function () {
 		const data = grunt.file.readJSON('./package.json')
@@ -81,6 +90,16 @@ module.exports = function (grunt) {
 	})
 	grunt.registerTask('dist', ['clean:dist', 'clean:build', 'exec:tsc', 'exec:lint', 'exec:test', 'copy:lib', 'copy:jest', 'copy:readme', 'copy:license', 'create-package'])
 	grunt.registerTask('doc', ['exec:doc'])
-	grunt.registerTask('publish', ['exec:getOriginalBranch', 'dist', 'exec:bumpVersion', 'get-version', 'get-package-name', 'exec:createReleaseBranch', 'exec:pushReleaseBranch', 'exec:checkoutOriginalBranch'])
+	// Gitflow publish (must run from develop):
+	// 1. Capture and verify current branch is develop
+	// 2. Build + test on develop
+	// 3. Bump version on develop (commit + vX.Y.Z tag land here)
+	// 4. Read bumped version and package name
+	// 5. Create release/<pkg>-<version> from the bumped develop commit
+	// 6. Push release branch + tags
+	// 7. Return to develop
+	// → Open PR: release/<pkg>-<version> → main
+	// → Merge triggers GitHub Actions → npm publish
+	grunt.registerTask('publish', ['exec:getOriginalBranch', 'check-develop-branch', 'dist', 'exec:bumpVersion', 'get-version', 'get-package-name', 'exec:createReleaseBranch', 'exec:pushReleaseBranch', 'exec:checkoutOriginalBranch'])
 	grunt.registerTask('default', [])
 }
