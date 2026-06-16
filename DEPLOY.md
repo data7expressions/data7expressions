@@ -4,7 +4,7 @@
 
 Publishing is handled per-package via `grunt publish`. The process creates a `release/<pkg>-<version>` branch. Merging that branch to `main` on GitHub triggers a GitHub Actions workflow that publishes the package to npm.
 
-```
+```sh
 grunt publish
   ├── grunt dist          (build + lint + test + copy to dist/)
   ├── standard-version    (bump version in package.json + CHANGELOG)
@@ -14,11 +14,22 @@ grunt publish
             └── GitHub Actions → npm publish
 ```
 
+## Quick Reference
+
+| Command            | Where   | What it does                                                        |
+| :----------------- | :------ | :------------------------------------------------------------------ |
+| `pnpm build`       | root    | Compile all packages in dependency order (`tsc -b`)                 |
+| `pnpm test`        | root    | Run tests across all packages (sequential)                          |
+| `pnpm run dist`    | root    | Build and package all packages into `dist/`                         |
+| `pnpm run publish` | root    | Run `grunt publish` in every package (all release branches at once) |
+| `npm run publish`  | package | Build, bump version, create `release/*` branch, push                |
+| `npm run dist`     | package | Build and package into `dist/` (no version bump)                    |
+
 ## Dependency Order
 
 Packages must be published in dependency order. Publishing a package higher in the graph automatically picks up the current version of its dependencies from the workspace.
 
-```
+```sh
 h3lp
  ├── typ3s
  │    ├── 3xpr
@@ -44,6 +55,7 @@ npm run publish
 ```
 
 This runs `grunt publish` which:
+
 1. Builds and tests the package
 2. Bumps the version (`standard-version --no-verify`)
 3. Creates branch `release/<name>-<version>`
@@ -67,7 +79,7 @@ This runs `grunt publish` in every package that has a `publish` script, in works
 
 In development, workspace dependencies are declared as `"h3lp": "workspace:*"` in `package.json`. During `grunt dist`, the `create-package` task reads the actual version from each workspace package's `package.json` and writes it to `dist/package.json`:
 
-```
+```sh
 "h3lp": "workspace:*"  →  "h3lp": "^1.15.0"
 ```
 
@@ -86,7 +98,7 @@ npm run publish
 
 **Step 2 — merge on GitHub:**
 
-Merge `release/h3lp-1.15.0` → `main`.  
+Merge `release/h3lp-1.15.0` → `main`.
 GitHub Actions publishes `h3lp@1.15.0` to npm.
 
 **Step 3 — publish 3xpr (to adopt the new h3lp):**
@@ -101,21 +113,21 @@ npm run publish
 
 **Step 4 — merge on GitHub:**
 
-Merge `release/3xpr-x.y.z` → `main`.  
+Merge `release/3xpr-x.y.z` → `main`.
 GitHub Actions publishes `3xpr@x.y.z` with the updated dependency.
 
 ## GitHub Actions Workflows
 
 Each publishable package has a workflow in `.github/workflows/`:
 
-| Workflow | Trigger | Action |
-|---|---|---|
-| `h3lp-publish.yaml` | push to `main`, path `packages/h3lp/**` | `npm run dist` → `npm publish` |
-| `typ3s-publish.yaml` | push to `main`, path `packages/typ3s/**` | `npm run dist` → `npm publish` |
-| `3xpr-publish.yaml` | push to `main`, path `packages/3xpr/**` | `npm run dist` → obfuscate → `npm publish` |
-| `config-extends-publish.yaml` | push to `main`, path `packages/config-extends/**` | `npm run dist` → `npm publish` |
-| `json-light-publish.yaml` | push to `main`, path `packages/json-light/**` | `npm run dist` → `npm publish` |
-| `unit-test.yml` | push to any branch | run tests across all packages |
+| Workflow                      | Trigger                                      | Action                                     |
+| :---------------------------- | :------------------------------------------- | :----------------------------------------- |
+| `h3lp-publish.yaml`           | push to `main`, `packages/h3lp/**`           | `npm run dist` → `npm publish`             |
+| `typ3s-publish.yaml`          | push to `main`, `packages/typ3s/**`          | `npm run dist` → `npm publish`             |
+| `3xpr-publish.yaml`           | push to `main`, `packages/3xpr/**`           | `npm run dist` → obfuscate → `npm publish` |
+| `config-extends-publish.yaml` | push to `main`, `packages/config-extends/**` | `npm run dist` → `npm publish`             |
+| `json-light-publish.yaml`     | push to `main`, `packages/json-light/**`     | `npm run dist` → `npm publish`             |
+| `unit-test.yml`               | push to any branch                           | run tests across all packages              |
 
 > `3xpr` and `typ3s` apply `javascript-obfuscator` before publishing to protect the source.
 
@@ -124,6 +136,9 @@ Each publishable package has a workflow in `.github/workflows/`:
 Versions are managed per-package by `standard-version`. Each package has its own `CHANGELOG.md`. The root `package.json` version is not published.
 
 Commit messages drive the version bump:
-- `fix:` → patch (`1.0.0` → `1.0.1`)
-- `feat:` → minor (`1.0.0` → `1.1.0`)
-- `feat!:` or `BREAKING CHANGE:` → major (`1.0.0` → `2.0.0`)
+
+| Commit type                   | Version bump              |
+| :---------------------------- | :------------------------ |
+| `fix:`                        | patch (`1.0.0` → `1.0.1`) |
+| `feat:`                       | minor (`1.0.0` → `1.1.0`) |
+| `feat!:` / `BREAKING CHANGE:` | major (`1.0.0` → `2.0.0`) |
