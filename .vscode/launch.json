@@ -1,15 +1,16 @@
 {
-	// Use IntelliSense to learn about possible attributes.
-	// Hover to view descriptions of existing attributes.
-	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
 	"version": "0.2.0",
 	"configurations": [
-		//  3xpr ----------------------------------------------------------------------------------------------------------
+		// 3xpr -----------------------------------------------------------------------
 		{
-			"type": "node",
 			"name": "3xpr/test",
+			"type": "node",
 			"request": "launch",
-			"program": "${workspaceFolder}/pakages/3xpr/src/dev/test.js"
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"program": "${workspaceFolder}/packages/3xpr/src/dev/test.js",
+			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
 		{
 			"name": "3xpr/lab",
@@ -18,37 +19,28 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/3xpr/src/dev/lab/lab.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/3xpr/src/dev/lab/lab.ts",
+			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
 		{
-			"name": "3xpr/build Test",
+			"name": "3xpr/build test",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/3xpr/src/dev/task/buildTest.ts"
-		},
-		
-		{
-			"name": "3xp/build wiki",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
 			],
-			"program": "${workspaceFolder}/pakages/3xpr/src/dev/task/buildWiki.ts"
+			"program": "${workspaceFolder}/packages/3xpr/src/dev/task/buildTest.ts",
+			"cwd": "${workspaceFolder}/packages/3xpr"
 		},
-		{
-			"name": "3xpr/build config",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/3xpr/src/dev/task/buildConfig.ts"
-		},
-		//	config-extends ----------------------------------------------------------------------------------------------------------
+		// config-extends -------------------------------------------------------------
 		{
 			"name": "config-extends/lab",
 			"type": "node",
@@ -56,299 +48,165 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/config-extends/src/dev/lab.ts"
-		},
-		// test suite	----------------------------------------------------------------------------------------------------------
-		{
-			"name": "test suite",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
 			],
-			"program": "${workspaceFolder}/pakages/test-suite/src/index.ts"
+			"program": "${workspaceFolder}/packages/config-extends/src/dev/lab.ts",
+			"cwd": "${workspaceFolder}/packages/config-extends"
 		},
-		// h3lp ----------------------------------------------------------------------------------------------------------
+		// h3lp -----------------------------------------------------------------------
 		{
-			"type": "node",
-			"request": "launch",
 			"name": "h3lp/lab",
-			"skipFiles": [
-					"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/h3lp/src/dev/lab.ts"            
-		},
-		{
-				"type": "node",
-				"request": "launch",
-				"name": "h3lp/builder test suite",
-				"skipFiles": [
-						"<node_internals>/**"
-				],
-				"program": "${workspaceFolder}/pakages/h3lp/src/dev/tasks/buildTestSuite.ts"            
-		},
-		{
-				"type": "node",
-				"request": "launch",
-				"name": "h3lp/builder test",
-				"skipFiles": [
-						"<node_internals>/**"
-				],
-				"program": "${workspaceFolder}/pakages/h3lp/src/dev/tasks/buildTest.ts"            
-		},
-		// jemv --------------------------------------------------------------------------------------------------------------------
-		{
-			"name": "jemv/lab ref",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jemv/src/dev/lab/lab-ref.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/h3lp/src/dev/lab.ts",
+			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
 		{
-			"name": "jemv/lab ref normalized",
+			"name": "h3lp/build test suite",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jemv/src/dev/lab/lab-ref-normalized.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/h3lp/src/dev/tasks/buildTestSuite.ts",
+			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
 		{
-			"name": "jemv/lab ref load",
+			"name": "h3lp/build test",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jemv/src/dev/lab/lab-ref-load.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/h3lp/src/dev/tasks/buildTest.ts",
+			"cwd": "${workspaceFolder}/packages/h3lp"
+		},
+		// json-light -----------------------------------------------------------------
+		{
+			"name": "json-light/order lab",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/json-light/src/dev/labs/order.ts",
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
-			"name": "jemv/lab avj",
+			"name": "json-light/country lab",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jemv/src/dev/lab/lab-avj.ts"
-		},		
-		{
-			"name": "jemv/task generate test",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
 			],
-			"program": "${workspaceFolder}/pakages/jemv/src/dev/task/generate-test.ts"
+			"program": "${workspaceFolder}/packages/json-light/src/dev/labs/country.ts",
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
-		// jexp --------------------------------------------------------------------------------------------------------------------
 		{
-			"name": "jexp/invalid parameters",
+			"name": "json-light/cli help",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jexp/src/lib/cli.ts",
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
 			"args": [
-				"test"
-			]
-		},
-        {
-			"name": "jexp/eval countries",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+				"help"
 			],
-			"program": "${workspaceFolder}/pakages/jexp/src/lib/cli.ts",
-			"args": [
-				"eval",
-				".[0]",
-                "~/develop/jexp/data/countries.json"
-			]
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
-			"name": "jexp/eval countries yaml",
+			"name": "json-light/cli schema",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/jexp/src/lib/cli.ts",
-			"args": [
-				"eval",
-				".[0]",
-                "~/develop/jexp/data/countries.json",
-				"-o",
-				"yaml"
-			]
-		},
-		{
-			"name": "jexp/eval countries -b",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
 			],
-			"program": "${workspaceFolder}/pakages/jexp/src/lib/cli.ts",
-			"args": [
-				"eval",	
-				".[0]",
-                "~/develop/jexp/data/countries.json",
-				"-b"
-			]
-		},
-		{
-			"name": "jexp/eval countries -d",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/jexp/src/lib/cli.ts",
-			"args": [
-				"eval",
-				".[0]",
-                "~/develop/jexp/data/countries.json",
-				"-d"
-			]
-		},
-		{
-			"name": "jexp/eval lab",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/jexp/src/dev/lab/eval/lab.ts"			
-		},
-		{
-			"name": "jexp/schema ref",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/jexp/src/dev/lab/schema/lab-ref.ts"
-		},  
-		// json ligth ------------------------------------------------------------------------------------------------------------
-		{
-			"name": "jexp/order lab",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/json-light/src/dev/labs/order.ts"
-		},
-		{
-			"name": "jexp/country lab",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/json-light/src/dev/labs/country.ts"
-		},
-		{
-			"name": "jexp/cli help",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/json-light/src/lib/infrastructure/cli/json-light.ts",
-			"args": [
-				"help"					
-			]
-		},
-		{
-			"name": "jexp/cli schema",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/pakages/json-light/src/lib/infrastructure/cli/json-light.ts",
+			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
 			"args": [
 				"schema",
 				"-i",
-				"src/dev/sources/northwind.json"			
-			]
+				"src/dev/sources/northwind.json"
+			],
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
-			"name": "jexp/cli compress",
+			"name": "json-light/cli compress",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/json-light/src/lib/infrastructure/cli/json-light.ts",
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
 			"args": [
 				"compress",
 				"-i",
 				"src/dev/sources/northwind.json",
 				"-o",
 				"src/dev/results/northwind.json",
-				"-m"			
-			]
+				"-m"
+			],
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
 		{
-			"name": "jexp/cli decompress",
+			"name": "json-light/cli decompress",
 			"type": "node",
 			"request": "launch",
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/pakages/json-light/src/lib/infrastructure/cli/json-light.ts",
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/json-light/src/lib/infrastructure/cli/json-light.ts",
 			"args": [
 				"decompress",
 				"-i",
-				"src/dev/results/northwind.json",	
+				"src/dev/results/northwind.json",
 				"-o",
-				"src/dev/results/northwind_original.json"			
-			]
-		},
-		// schema manager ----------------------------------------------------------------------------------------------------------------
-		{
-			"name": "schema-manager/lab load",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
+				"src/dev/results/northwind_original.json"
 			],
-			"program": "${workspaceFolder}/packages/schema-manager/src/dev/lab/lab-load.ts"
+			"cwd": "${workspaceFolder}/packages/json-light"
 		},
-		{
-			"name": "schema-manager/lab ref",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/packages/schema-manager/src/dev/lab/lab-ref.ts"
-		},
-		{
-			"name": "schema-manager/generate data test",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/packages/schema-manager/src/dev/task/generate-data-test.ts"
-		},
-		{
-			"name": "schema-manager/generate test",
-			"type": "node",
-			"request": "launch",
-			"skipFiles": [
-				"<node_internals>/**"
-			],
-			"program": "${workspaceFolder}/packages/schema-manager/src/dev/task/generate-test.ts"
-		},
-		// typ3s -----------------------------------------------------------------------------------------------------------------
+		// typ3s ----------------------------------------------------------------------
 		{
 			"name": "typ3s/simple lab",
 			"type": "node",
@@ -356,8 +214,13 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/simple.ts"
-		},						
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/simple.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
+		},
 		{
 			"name": "typ3s/order lab",
 			"type": "node",
@@ -365,7 +228,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/order.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/order.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/country lab",
@@ -374,7 +242,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/country.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/country.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/function lab",
@@ -383,7 +256,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/function.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/function.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/list lab",
@@ -392,7 +270,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/list.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/list.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/info lab",
@@ -401,7 +284,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/info.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/info.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/describe lab",
@@ -410,7 +298,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/describe.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/describe.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/enums lab",
@@ -419,7 +312,12 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/enums.ts"
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/enums.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
 		},
 		{
 			"name": "typ3s/validate lab",
@@ -428,7 +326,22 @@
 			"skipFiles": [
 				"<node_internals>/**"
 			],
-			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/validate.ts"
-		}			
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/typ3s/src/dev/labs/validate.ts",
+			"cwd": "${workspaceFolder}/packages/typ3s"
+		},
+		// expressions-test-suite -----------------------------------------------------
+		{
+			"name": "expressions test suite",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"program": "${workspaceFolder}/packages/expressions-test-suite/src/index.ts"
+		}
 	]
 }

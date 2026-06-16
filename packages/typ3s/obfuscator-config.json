@@ -1,0 +1,7 @@
+{
+  "identifierNamesGenerator": "mangled-shuffled",
+  "renameGlobals": false,
+  "keepFunctionNames": true,
+  "keepClassNames": true,
+  "reservedNames": ["^[A-Z]"]
+}

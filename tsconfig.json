@@ -1,23 +1,10 @@
 {
-	"compilerOptions": {
-
-    "module": "ESNext",
-    "target": "es2018",
-    "incremental": true,
-    "allowSyntheticDefaultImports": true,
-    "isolatedModules": true,
-
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "removeComments": true,
-
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "esModuleInterop": true,
-
-		"moduleResolution": "node"
-	} 
+	"files": [],
+	"references": [
+		{ "path": "./packages/h3lp" },
+		{ "path": "./packages/typ3s" },
+		{ "path": "./packages/config-extends" },
+		{ "path": "./packages/json-light" },
+		{ "path": "./packages/3xpr" }
+	]
 }

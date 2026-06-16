@@ -75,7 +75,7 @@ def test(ctx):
     """Run the tests."""
     build(ctx)
     print(nvl(run_command('npx eslint src'), "Lint passed"))
-    run_command('npx jest --config jest-config.json')
+    run_command('npx jest --config ../../jest-unit-config.json --rootDir .')
 
 @task
 def doc(ctx):
@@ -90,7 +90,7 @@ def dist(ctx):
         {'src': 'build/lib', 'dest': 'dist', 'is_dir': True},
         {'src': './README.md', 'dest': 'dist/README.md', 'is_dir': False},
         {'src': './LICENSE', 'dest': 'dist/LICENSE', 'is_dir': False},
-        {'src': './jest-config.json', 'dest': 'dist/jest-config.json', 'is_dir': False},        
+        {'src': '../../jest-unit-config.json', 'dest': 'dist/jest-unit-config.json', 'is_dir': False}
     ]
     copy(copy_operations)
     create_package()
