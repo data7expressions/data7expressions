@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [closed]
     branches: [main]
-    paths: [packages/json-light/**]
+    paths: [packages/json-light/package.json]
   workflow_dispatch:
 jobs:
   publish:

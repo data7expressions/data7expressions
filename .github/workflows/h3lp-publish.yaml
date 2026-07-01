@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [closed]
     branches: [main]
-    paths: [packages/h3lp/**]
+    paths: [packages/h3lp/package.json]
   workflow_dispatch:
 jobs:
   publish:
