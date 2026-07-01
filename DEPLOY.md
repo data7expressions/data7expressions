@@ -2,34 +2,52 @@
 
 ## Prerequisites
 
-The `NPM_TOKEN` secret must be configured in the GitHub repository:
+**GitHub secret** — add `NPM_TOKEN` in the repository:
 `Settings → Secrets and variables → Actions → New repository secret`
 
-## How to publish a package
+**GitHub CLI** — required to run the release script:
 
 ```bash
-cd packages/<name>
-npm run publish
+# Install
+brew install gh          # macOS
+sudo apt install gh      # Ubuntu
+
+# Authenticate
+gh auth login
 ```
 
-This runs `grunt publish`, which:
+## Release (automated)
 
-1. Builds, lints, and tests the package
-2. Bumps the version in `package.json` and updates `CHANGELOG.md`
-3. Creates branch `release/<name>-<version>` and pushes it to GitHub
+```bash
+# Release all packages in dependency order
+./scripts/release.sh
 
-Then open a Pull Request from `release/<name>-<version>` → `main` and merge it.
-GitHub Actions detects the `package.json` change and publishes to npm automatically.
+# Release specific packages only
+./scripts/release.sh h3lp typ3s
+```
+
+The script runs each package sequentially:
+
+1. `grunt publish` — build, test, bump version, push `release/<name>-<version>` branch
+2. Opens a PR from the release branch → `main` and merges it
+3. Waits for the GitHub Actions publish workflow to complete
+4. Moves to the next package
+
+> Must be run from the `develop` branch.
 
 ## Dependency order
 
-Publish in this order when multiple packages change:
+The script respects this order automatically:
 
-```sh
-h3lp → typ3s → 3xpr
-              → json-light
-     → config-extends
 ```
+h3lp
+├── typ3s
+│   ├── 3xpr
+│   └── json-light
+└── config-extends
+```
+
+When releasing specific packages, pass them in dependency order.
 
 ## Workflows
 
@@ -43,6 +61,18 @@ h3lp → typ3s → 3xpr
 | `unit-test.yml`               | Push or PR to `develop` or `main`                          |
 
 All publish workflows can also be triggered manually via `workflow_dispatch` in the GitHub Actions UI.
+
+## Manual release (single package)
+
+If you need to release one package without the script:
+
+```bash
+cd packages/<name>
+npm run publish
+# → pushes release/<name>-<version> to GitHub
+```
+
+Then open a PR from `release/<name>-<version>` → `main` on GitHub and merge it.
 
 ## workspace:* resolution
 
