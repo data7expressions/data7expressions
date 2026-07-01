@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Versions
 
+### [1.1.4](https://github.com/data7expressions/data7expressions/compare/v2.0.21...v1.1.4) (2026-07-01)
+
 ### [1.1.3](https://github.com/data7expressions/data7expressions/compare/v2.0.20...v1.1.3) (2026-07-01)
 
 ### [1.1.2](https://github.com/data7expressions/data7expressions/compare/v2.0.15...v1.1.2) (2026-06-16)
