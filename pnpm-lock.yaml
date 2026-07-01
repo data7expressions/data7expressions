@@ -97,10 +97,10 @@ importers:
     dependencies:
       h3lp:
         specifier: workspace:*
-        version: link:../h3lp
+        version: link:../h3lp/dist
       typ3s:
         specifier: workspace:*
-        version: link:../typ3s
+        version: link:../typ3s/dist
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.15.8
@@ -122,7 +122,7 @@ importers:
         version: 8.61.0(eslint@10.4.1)(typescript@5.9.3)
       config-extends:
         specifier: workspace:*
-        version: link:../config-extends
+        version: link:../config-extends/dist
       eslint:
         specifier: ^10.0.1
         version: 10.4.1
@@ -183,6 +183,7 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+    publishDirectory: dist
 
   packages/config-extends:
     dependencies:
@@ -191,7 +192,7 @@ importers:
         version: 4.0.9
       h3lp:
         specifier: workspace:*
-        version: link:../h3lp
+        version: link:../h3lp/dist
       js-yaml:
         specifier: ^4.1.0
         version: 4.1.0
@@ -283,15 +284,16 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+    publishDirectory: dist
 
   packages/expressions-test-suite:
     dependencies:
       3xpr:
         specifier: workspace:*
-        version: link:../3xpr
+        version: link:../3xpr/dist
       h3lp:
         specifier: workspace:*
-        version: link:../h3lp
+        version: link:../h3lp/dist
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.23.3
@@ -453,6 +455,7 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+    publishDirectory: dist
 
   packages/json-light:
     dependencies:
@@ -461,7 +464,7 @@ importers:
         version: 1.2.8
       typ3s:
         specifier: workspace:*
-        version: link:../typ3s
+        version: link:../typ3s/dist
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.27.1
@@ -541,12 +544,13 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+    publishDirectory: dist
 
   packages/typ3s:
     dependencies:
       h3lp:
         specifier: workspace:*
-        version: link:../h3lp
+        version: link:../h3lp/dist
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.27.1
@@ -623,6 +627,7 @@ importers:
       typescript:
         specifier: 5.4.5
         version: 5.4.5
+    publishDirectory: dist
 
 packages:
 
