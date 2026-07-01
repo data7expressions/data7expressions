@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["data7expressions", "expressions-test-suite"]
+  "ignore": []
 }
