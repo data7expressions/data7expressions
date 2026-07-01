@@ -30,8 +30,7 @@
 	},
 	"homepage": "https://github.com/data7expressions/json-light#readme",
 	"publishConfig": {
-		"access": "public",
-		"directory": "dist"
+		"access": "public"
 	},
 	"main": "./build/lib/index.js",
 	"types": "./build/lib/index.d.ts",

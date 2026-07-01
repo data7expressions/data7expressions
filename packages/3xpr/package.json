@@ -7,8 +7,7 @@
 	"main": "./build/src/lib/index.js",
 	"types": "./build/src/lib/index.d.ts",
 	"publishConfig": {
-		"access": "public",
-		"directory": "dist"
+		"access": "public"
 	},
 	"homepage": "https://data7expressions.github.com/wiki/3xpr",
 	"bugs": {

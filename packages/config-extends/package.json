@@ -33,8 +33,7 @@
 		"header": "# Changelog\n\nAll notable changes to this project will be documented in this file.\n\n## Versions\n"
 	},
 	"publishConfig": {
-		"access": "public",
-		"directory": "dist"
+		"access": "public"
 	},
 	"main": "./build/lib/index.js",
 	"types": "./build/lib/index.d.ts",

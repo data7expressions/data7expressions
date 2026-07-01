@@ -21,7 +21,7 @@
 		"build": "tsc -b",
 		"test": "pnpm -r --workspace-concurrency=1 test",
 		"dist": "pnpm -r --if-present run dist",
-		"release": "pnpm run dist && pnpm changeset publish"
+		"release": "node scripts/publish.mjs"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.23.3",
