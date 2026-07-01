@@ -21,10 +21,11 @@
 		"build": "tsc -b",
 		"test": "pnpm -r --workspace-concurrency=1 test",
 		"dist": "pnpm -r --if-present run dist",
-		"publish": "pnpm -r --if-present run publish"
+		"release": "pnpm run dist && pnpm changeset publish"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.23.3",
+		"@changesets/cli": "^2.31.0",
 		"@types/jest": "^29.5.2",
 		"@types/js-yaml": "^4.0.5",
 		"@types/node": "^20.9.2",
@@ -56,6 +57,8 @@
 		"header": "# Changelog\n\nAll notable changes to this project will be documented in this file.\n\n## Versions\n"
 	},
 	"pnpm": {
-		"ignoredBuiltDependencies": ["es5-ext"]
+		"ignoredBuiltDependencies": [
+			"es5-ext"
+		]
 	}
 }

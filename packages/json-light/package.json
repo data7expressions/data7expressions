@@ -29,6 +29,10 @@
 		"url": "https://github.com/data7expressions/json-light/issues"
 	},
 	"homepage": "https://github.com/data7expressions/json-light#readme",
+	"publishConfig": {
+		"access": "public",
+		"directory": "dist"
+	},
 	"main": "./build/lib/index.js",
 	"types": "./build/lib/index.d.ts",
 	"dependencies": {

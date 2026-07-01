@@ -6,7 +6,10 @@
 	"license": "Apache-2.0 License",
 	"main": "./build/src/lib/index.js",
 	"types": "./build/src/lib/index.d.ts",
-	"private": true,
+	"publishConfig": {
+		"access": "public",
+		"directory": "dist"
+	},
 	"homepage": "https://data7expressions.github.com/wiki/3xpr",
 	"bugs": {
 		"url": "https://github.com/data7expressions/wiki/issues"
