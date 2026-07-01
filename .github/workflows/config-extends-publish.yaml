@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [closed]
     branches: [main]
-    paths: [packages/config-extends/**]
+    paths: [packages/config-extends/package.json]
   workflow_dispatch:
 jobs:
   publish:

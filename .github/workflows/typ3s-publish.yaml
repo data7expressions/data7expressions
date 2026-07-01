@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [closed]
     branches: [main]
-    paths: [packages/typ3s/**]
+    paths: [packages/typ3s/package.json]
   workflow_dispatch:
 jobs:
   publish:
