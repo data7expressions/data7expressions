@@ -36,7 +36,7 @@ for (const pkg of packages) {
   }
 
   console.log(`\n→ Building ${name}@${version}`)
-  run('grunt dist', pkgDir)
+  run('npm run dist', pkgDir)
 
   console.log(`→ Publishing ${name}@${version} from dist/`)
   run('npm publish --access public', join(pkgDir, 'dist'))

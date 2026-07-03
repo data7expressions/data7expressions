@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`data7expressions` is a **pnpm monorepo** of TypeScript libraries for data handling and expression evaluation. Packages use a clean DDD-style layering (`domain` → `application` → `infrastructure`) and are built with `tsc` + `grunt`.
+`data7expressions` is a **pnpm monorepo** of TypeScript libraries for data handling and expression evaluation. Packages use a clean DDD-style layering (`domain` → `application` → `infrastructure`) and are built with `tsc` and plain npm scripts (see `scripts/dist.mjs` for the shared dist-packaging step).
 
 ## Packages
 
@@ -44,8 +44,8 @@ cd packages/3xpr
 npm run build        # tsc compile
 npm run test         # jest
 npm run lint         # eslint src
-npm run dist         # grunt dist (builds + packages)
-npm run doc          # grunt doc (typedoc)
+npm run dist         # compile, lint, test, then package build output into dist/ (scripts/dist.mjs)
+npm run doc          # typedoc
 ```
 
 Note: `h3lp` uses Python Fabric for its scripts (`fab build`, `fab test`, etc.) instead of npm scripts directly.
@@ -108,6 +108,6 @@ Git Flow is used. Branch prefixes: `feature/`, `bugfix/`, `hotfix/`, `release/`,
 Versioning and release are managed via **Changesets**, triggered by the `Release` GitHub workflow (`.github/workflows/changesets.yaml`) on every push to `main`:
 
 - Changesets opens/updates a "chore: version packages" PR that bumps versions per `.changeset/*.md` files.
-- Once merged, the workflow runs `pnpm run release`, which invokes `scripts/publish.mjs` — it builds each package with `grunt dist` (in dependency order: `h3lp` → `typ3s` → `3xpr` → `json-light` → `config-extends`) and publishes it from its `dist/` directory, skipping any version already on npm.
+- Once merged, the workflow runs `pnpm run release`, which invokes `scripts/publish.mjs` — it builds each package with `npm run dist` (in dependency order: `h3lp` → `typ3s` → `3xpr` → `json-light` → `config-extends`) and publishes it from its `dist/` directory, skipping any version already on npm.
 
 `fabfile.py` (`fab version` / `fab release`) is legacy from before the Changesets migration and is no longer wired into `npm`/`pnpm` scripts.
