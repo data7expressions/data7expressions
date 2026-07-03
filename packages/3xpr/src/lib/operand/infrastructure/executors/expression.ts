@@ -1,8 +1,8 @@
-import { h3lp, IReplacer } from 'h3lp'
+import { h3lp, IReplacer } from '@data7expressions/h3lp'
 import { Context, OperandType, Operand, IEvaluator } from '../../../shared/domain'
 import { Evaluator, EvaluatorBuilder, EvaluatorFactory } from '../../domain'
 import { ModelService } from '../../../model/domain'
-import { Primitive } from 'typ3s'
+import { Primitive } from '@data7expressions/typ3s'
 import { EvaluatorFactoryImpl } from '../../application'
 
 export class ConstEvaluator extends Evaluator {

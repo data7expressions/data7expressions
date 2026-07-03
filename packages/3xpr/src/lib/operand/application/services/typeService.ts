@@ -1,7 +1,7 @@
 import { TypeService, OperatorMetadata } from '../../domain'
 import { Operand, OperandType } from '../../../shared/domain'
 import { ModelService } from '../../../model/domain'
-import { Type, PropertyType, ObjType, ListType } from 'typ3s'
+import { Type, PropertyType, ObjType, ListType } from '@data7expressions/typ3s'
 
 export class TypeServiceImpl implements TypeService {
 	// eslint-disable-next-line no-useless-constructor

@@ -1,4 +1,4 @@
-import { IStringHelper } from 'h3lp'
+import { IStringHelper } from '@data7expressions/h3lp'
 
 export class ExpressionHelper {
 	// eslint-disable-next-line no-useless-constructor

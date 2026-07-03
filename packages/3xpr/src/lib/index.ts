@@ -1,7 +1,7 @@
 import { Parameter, ActionObserver } from './shared/domain'
 import { ExprH3lp } from './shared/infrastructure'
 import { ExpressionsBuilder } from './expression/infrastructure/expressionsBuilder'
-import { typeH3lp } from 'typ3s'
+import { typeH3lp } from '@data7expressions/typ3s'
 
 export * from './shared/domain'
 export * from './shared/infrastructure'

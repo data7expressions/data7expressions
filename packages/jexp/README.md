@@ -19,7 +19,7 @@ Command line application that allows parser and evaluator of json/yaml applying 
 it is necessary to install the package globally to be able to access the command line applications.
 
 ```sh
-npm install jexp -g
+npm install @data7expressions/jexp -g
 ```
 
 ## Usage
@@ -45,7 +45,7 @@ jexp validate <schema> <source> [options]
 
 ### Expression
 
-> The expressions correspond to the package [3xpr](https://www.npmjs.com/package/3xpr)
+> The expressions correspond to the package [3xpr](https://www.npmjs.com/package/@data7expressions/3xpr)
 > expression that is applied to the data source  
 >
 > The root of the data is accessed from **dot**
@@ -720,7 +720,7 @@ curl -s https://raw.githubusercontent.com/data7expressions/jexp/main/data/orders
 
 ## js-expression
 
-> [Js-expression](https://www.npmjs.com/package/3xpr) is an extensible expression evaluator and parser.
+> [Js-expression](https://www.npmjs.com/package/@data7expressions/3xpr) is an extensible expression evaluator and parser.
 >
 > Besides the operators, functions, variables, objects and arrays that are supported.
 

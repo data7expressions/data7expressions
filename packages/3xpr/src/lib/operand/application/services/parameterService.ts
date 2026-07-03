@@ -1,6 +1,6 @@
 import { Operand, Parameter, OperandType } from '../../../shared/domain'
 import { ParameterService } from '../../domain'
-import { Type } from 'typ3s'
+import { Type } from '@data7expressions/typ3s'
 
 export class ParameterServiceImpl implements ParameterService {
 	public parameters (operand: Operand): Parameter[] {

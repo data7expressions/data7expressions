@@ -1,6 +1,6 @@
 import { Context } from './context'
 import { Position } from './base'
-import { Type } from 'typ3s'
+import { Type } from '@data7expressions/typ3s'
 
 export enum OperandType
 { Const = 'Const'

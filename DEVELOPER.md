@@ -6,6 +6,8 @@
 
 ## Packages
 
+All packages below (except `expressions-test-suite`, private) publish to npm under the `@data7expressions/` scope, e.g. `@data7expressions/h3lp`. Folder names and commands stay unscoped.
+
 | Package                  | Description                                       | Depends on               |
 | :----------------------- | :------------------------------------------------ | :----------------------- |
 | `h3lp`                   | Utility helpers (string, object, array, fs, http) | —                        |

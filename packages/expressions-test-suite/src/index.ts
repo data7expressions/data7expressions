@@ -4,7 +4,7 @@ import {
 	LogicalBuildTest, NullableBuildTest, NumericBuildTest, ParametersBuildTest, QuickBuildTest, SetsBuildTest, StringBuildTest, TypeBuildTest
 
 } from './builders'
-import { h3lp } from 'h3lp'
+import { h3lp } from '@data7expressions/h3lp'
 
 ; (async () => {
 	await h3lp.test

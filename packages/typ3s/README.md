@@ -1,7 +1,7 @@
 # typ3s
 
 [![language typescript](https://img.shields.io/badge/language-typescript-blue)](https://www.npmjs.com/package/lambdaorm)
-[![npm version](https://img.shields.io/badge/npm-10.2.5-green)](https://www.npmjs.com/package/typ3s)
+[![npm version](https://img.shields.io/badge/npm-10.2.5-green)](https://www.npmjs.com/package/@data7expressions/typ3s)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
 [![Github CI](https://img.shields.io/badge/Github-CI-red.svg)](https://github.com/lambda-orm/lambdaorm/actions?query=workflow%3A%22publish%22)
@@ -1334,6 +1334,6 @@ Valid!
 
 ## Related projects
 
-- [json-light](https://www.npmjs.com/package/json-light)
-- [3xpr](https://www.npmjs.com/package/3xpr)
-- [jexp](https://www.npmjs.com/package/jexp)
+- [json-light](https://www.npmjs.com/package/@data7expressions/json-light)
+- [3xpr](https://www.npmjs.com/package/@data7expressions/3xpr)
+- [jexp](https://www.npmjs.com/package/@data7expressions/jexp)

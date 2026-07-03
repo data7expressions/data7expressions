@@ -1,5 +1,5 @@
 import { IEvaluator, Operand, Parameter } from '../../shared/domain'
-import { Type } from 'typ3s'
+import { Type } from '@data7expressions/typ3s'
 import { EvaluatorBuilder } from './entities'
 import { ConstBuilder } from './constBuilder'
 

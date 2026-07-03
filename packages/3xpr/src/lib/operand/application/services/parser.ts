@@ -1,7 +1,7 @@
-import { h3lp } from 'h3lp'
+import { h3lp } from '@data7expressions/h3lp'
 import { Operand, OperandType, Position } from '../../../shared/domain'
 import { ModelService } from '../../../model/domain'
-import { Type } from 'typ3s'
+import { Type } from '@data7expressions/typ3s'
 export class Parser {
 	private buffer: string[]
 	private length: number

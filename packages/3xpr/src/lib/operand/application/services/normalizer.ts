@@ -1,4 +1,4 @@
-import { h3lp } from 'h3lp'
+import { h3lp } from '@data7expressions/h3lp'
 
 export class ExpressionNormalizer {
 	public normalize (expression: string): [string, number, number][] {

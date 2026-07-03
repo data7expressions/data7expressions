@@ -14,6 +14,9 @@ importers:
       '@changesets/cli':
         specifier: ^2.31.0
         version: 2.31.0(@types/node@20.14.8)
+      '@data7expressions/config-extends':
+        specifier: workspace:*
+        version: link:packages/config-extends
       '@types/jest':
         specifier: ^29.5.2
         version: 29.5.12
@@ -29,9 +32,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^7.3.1
         version: 7.13.1(eslint@8.57.0)(typescript@5.4.5)
-      config-extends:
-        specifier: workspace:*
-        version: link:packages/config-extends
       eslint:
         specifier: ^8.56.0
         version: 8.57.0
@@ -74,16 +74,19 @@ importers:
 
   packages/3xpr:
     dependencies:
-      h3lp:
+      '@data7expressions/h3lp':
         specifier: workspace:*
         version: link:../h3lp
-      typ3s:
+      '@data7expressions/typ3s':
         specifier: workspace:*
         version: link:../typ3s
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.15.8
         version: 7.29.7(@babel/core@7.24.7)(eslint@8.57.0)
+      '@data7expressions/config-extends':
+        specifier: workspace:*
+        version: link:../config-extends
       '@types/jest':
         specifier: ^29.5.14
         version: 29.5.14
@@ -99,9 +102,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^8.56.0
         version: 8.61.0(eslint@8.57.0)(typescript@5.9.3)
-      config-extends:
-        specifier: workspace:*
-        version: link:../config-extends
       eslint:
         specifier: ^8.57.0
         version: 8.57.0
@@ -144,12 +144,12 @@ importers:
 
   packages/config-extends:
     dependencies:
+      '@data7expressions/h3lp':
+        specifier: workspace:*
+        version: link:../h3lp
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
-      h3lp:
-        specifier: workspace:*
-        version: link:../h3lp
       js-yaml:
         specifier: ^4.1.0
         version: 4.1.0
@@ -223,16 +223,19 @@ importers:
 
   packages/expressions-test-suite:
     dependencies:
-      3xpr:
+      '@data7expressions/3xpr':
         specifier: workspace:*
         version: link:../3xpr
-      h3lp:
+      '@data7expressions/h3lp':
         specifier: workspace:*
         version: link:../h3lp
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.23.3
         version: 7.29.7(@babel/core@7.24.7)(eslint@8.57.0)
+      '@data7expressions/config-extends':
+        specifier: workspace:*
+        version: link:../config-extends
       '@types/jest':
         specifier: ^29.5.2
         version: 29.5.14
@@ -248,9 +251,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^6.12.0
         version: 6.21.0(eslint@8.57.0)(typescript@5.3.3)
-      config-extends:
-        specifier: workspace:*
-        version: link:../config-extends
       eslint:
         specifier: ^8.54.0
         version: 8.57.0
@@ -351,10 +351,10 @@ importers:
 
   packages/jemv:
     dependencies:
-      h3lp:
+      '@data7expressions/h3lp':
         specifier: workspace:*
         version: link:../h3lp
-      schema-manager:
+      '@data7expressions/schema-manager':
         specifier: workspace:*
         version: link:../schema-manager
     devDependencies:
@@ -418,21 +418,21 @@ importers:
 
   packages/jexp:
     dependencies:
-      3xpr:
+      '@data7expressions/3xpr':
         specifier: workspace:*
         version: link:../3xpr
+      '@data7expressions/h3lp':
+        specifier: workspace:*
+        version: link:../h3lp
+      '@data7expressions/jemv':
+        specifier: workspace:*
+        version: link:../jemv
       commander:
         specifier: ^12.0.0
         version: 12.1.0
       crypto-js:
         specifier: ^4.2.0
         version: 4.2.0
-      h3lp:
-        specifier: workspace:*
-        version: link:../h3lp
-      jemv:
-        specifier: workspace:*
-        version: link:../jemv
       js-yaml:
         specifier: ^4.1.0
         version: 4.3.0
@@ -491,12 +491,12 @@ importers:
 
   packages/json-light:
     dependencies:
+      '@data7expressions/typ3s':
+        specifier: workspace:*
+        version: link:../typ3s
       minimist:
         specifier: ^1.2.6
         version: 1.2.8
-      typ3s:
-        specifier: workspace:*
-        version: link:../typ3s
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.27.1
@@ -558,7 +558,7 @@ importers:
 
   packages/schema-manager:
     dependencies:
-      h3lp:
+      '@data7expressions/h3lp':
         specifier: workspace:*
         version: link:../h3lp
     devDependencies:
@@ -616,7 +616,7 @@ importers:
 
   packages/typ3s:
     dependencies:
-      h3lp:
+      '@data7expressions/h3lp':
         specifier: workspace:*
         version: link:../h3lp
     devDependencies:
