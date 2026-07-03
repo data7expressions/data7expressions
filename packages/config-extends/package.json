@@ -1,6 +1,6 @@
 {
 	"name": "config-extends",
-	"version": "4.0.0",
+	"version": "4.1.0",
 	"description": "Allow to extend yaml or json files configuration",
 	"scripts": {
 		"lint": "npx eslint src",

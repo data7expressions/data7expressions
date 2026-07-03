@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.1.0
+
+### Minor Changes
+
+- 979d24a: desploy test
+
+### Patch Changes
+
+- Updated dependencies [979d24a]
+  - typ3s@4.1.0
+
 ## 4.0.0
 
 ### Major Changes
