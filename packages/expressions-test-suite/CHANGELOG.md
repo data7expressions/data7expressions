@@ -1,5 +1,13 @@
 # expressions-test-suite
 
+## 1.0.10
+
+### Patch Changes
+
+- Updated dependencies [979d24a]
+  - 3xpr@4.1.0
+  - h3lp@4.1.0
+
 ## 1.0.9
 
 ### Patch Changes

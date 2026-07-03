@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.1.0
+
+### Minor Changes
+
+- 979d24a: desploy test
+
+### Patch Changes
+
+- Updated dependencies [979d24a]
+  - 3xpr@4.1.0
+  - h3lp@4.1.0
+  - jemv@4.1.0
+
 ## 4.0.0
 
 ### Major Changes
