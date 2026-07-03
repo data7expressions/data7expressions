@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.0.0
+
+### Major Changes
+
+- 1b07b2e: Publish under the `@data7expressions/` npm scope instead of unscoped
+  package names. Update your dependency and imports accordingly, e.g.
+  `h3lp` -> `@data7expressions/h3lp`. The old unscoped packages remain
+  on npm but no longer receive updates.
+
+### Patch Changes
+
+- Updated dependencies [1b07b2e]
+  - @data7expressions/h3lp@5.0.0
+  - @data7expressions/schema-manager@5.0.0
+
 ## 4.1.0
 
 ### Minor Changes
