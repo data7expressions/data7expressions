@@ -2,8 +2,10 @@
 
 ## Prerequisites
 
-`NPM_TOKEN` must be configured as a GitHub repository secret:
-`Settings → Secrets and variables → Actions → New repository secret`
+Two GitHub repository secrets must be configured (`Settings → Secrets and variables → Actions → New repository secret`):
+
+- `NPM_TOKEN` — an npm access token with publish rights, used by `scripts/publish.mjs` to `npm publish` each package.
+- `CHANGESET_TOKEN` — a Personal Access Token (not the default `GITHUB_TOKEN`) with `repo` write access. The default `GITHUB_TOKEN` can't trigger a new workflow run when it pushes the "Version Packages" commit/PR, so Changesets needs a real PAT to check out the repo and push.
 
 ## Developer workflow
 
