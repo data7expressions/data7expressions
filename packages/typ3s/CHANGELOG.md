@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0
+
+### Minor Changes
+
+- 2a522e5: changeset test
+
+### Patch Changes
+
+- Updated dependencies [2a522e5]
+  - h3lp@3.1.0
+
 ## 1.1.5
 
 ### Patch Changes
