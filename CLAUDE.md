@@ -105,8 +105,9 @@ Git Flow is used. Branch prefixes: `feature/`, `bugfix/`, `hotfix/`, `release/`,
 
 ## Release
 
-Versioning and release are managed via `fab` (fabfile.py / Fabric):
-```bash
-npm run version   # fab version
-npm run release   # fab release
-```
+Versioning and release are managed via **Changesets**, triggered by the `Release` GitHub workflow (`.github/workflows/changesets.yaml`) on every push to `main`:
+
+- Changesets opens/updates a "chore: version packages" PR that bumps versions per `.changeset/*.md` files.
+- Once merged, the workflow runs `pnpm run release`, which invokes `scripts/publish.mjs` — it builds each package with `grunt dist` (in dependency order: `h3lp` → `typ3s` → `3xpr` → `json-light` → `config-extends`) and publishes it from its `dist/` directory, skipping any version already on npm.
+
+`fabfile.py` (`fab version` / `fab release`) is legacy from before the Changesets migration and is no longer wired into `npm`/`pnpm` scripts.

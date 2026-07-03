@@ -6,6 +6,7 @@
 	"author": "Flavio Lionel Rita <flaviolrita@hotmail.com>",
 	"license": "Apache-2.0 License",
 	"private": true,
+	"packageManager": "pnpm@10.11.1",
 	"homepage": "https://github.com/data7expressions/data7expressions#readme",
 	"bugs": {
 		"url": "https://github.com/data7expressions/data7expressions/issues"
@@ -14,9 +15,6 @@
 		"type": "git",
 		"url": "https://github.com/data7expressions/data7expressions.git"
 	},
-	"workspaces": [
-		"./packages/*"
-	],
 	"scripts": {
 		"build": "tsc -b",
 		"test": "pnpm -r --workspace-concurrency=1 test",
@@ -31,7 +29,7 @@
 		"@types/node": "^20.9.2",
 		"@typescript-eslint/eslint-plugin": "^7.0.0",
 		"@typescript-eslint/parser": "^7.3.1",
-		"config-extends": "2.0.11",
+		"config-extends": "workspace:*",
 		"eslint": "^8.56.0",
 		"eslint-config-standard": "^17.1.0",
 		"eslint-plugin-import": "^2.27.5",
