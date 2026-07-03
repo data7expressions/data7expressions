@@ -39,12 +39,14 @@ The `Release` workflow (`.github/workflows/changesets.yaml`) runs on every push 
 The workflow finds the `.changeset/*.md` files and creates (or updates) a PR titled **"chore: version packages"** from a `changeset-release/main` branch. That PR bumps every affected `package.json` + `CHANGELOG.md` and deletes the consumed changeset files — nothing is published yet.
 
 **2. Merging that "chore: version packages" PR**
-This is a second push to `main`. This time there are no pending changesets, so the workflow runs `pnpm run release` → `scripts/publish.mjs`, which for each of the 5 publishable packages (in dependency order):
+This is a second push to `main`. This time there are no pending changesets, so the workflow runs `pnpm run release` → `scripts/publish.mjs`, which for each of the 8 publishable packages (in dependency order):
 
 - Skips it if that exact `name@version` is already on npm (`npm view` check)
 - Otherwise runs `npm run dist` (compiles, lints, tests, packages `dist/`) and `npm publish --access public` from `dist/`
 
-So **every real release takes two merged PRs on `main`**: the version-bump PR, then whatever merge triggered it originally already put the code there — you just need to also merge the bot's version PR for the publish step to fire.
+Right after that, the workflow merges `main` back into `develop` and pushes it — this step only runs for this specific merge (checked via the triggering commit message), not on every push to `main`. Without it, `develop` would keep the pre-bump version numbers while `main` has the real ones, and the next `develop` → `main` promotion would hit a version conflict on every affected `package.json` (this happened twice before the sync step existed).
+
+So **every real release takes two merged PRs on `main`**: the version-bump PR, then whatever merge triggered it originally already put the code there — you just need to also merge the bot's version PR for the publish step to fire. `develop` catches up automatically after that.
 
 ## Dependency order
 
@@ -87,3 +89,4 @@ Issues actually hit while setting this pipeline up, in case they resurface:
 - **`npm error ... Cannot implicitly apply the "latest" tag because previously published version X is higher than the new version Y`** during `npm publish` → this package already has a version `X` on npm higher than what you're trying to publish (commonly from before a repo-split → monorepo migration). Bump the local version above `X`, or publish explicitly with `--tag` if you actually want a non-latest release.
 - **`npm error code E404 ... could not be found or you do not have permission to access it`** during `npm publish` → `NPM_TOKEN` isn't authenticating. Check it's set as a **repository** secret (not a stale org-level one, which stops working the moment a repo goes private), that it hasn't expired, and that it belongs to an npm account that's a maintainer of the package.
 - **"Node.js 20 is deprecated" warning** on `actions/checkout`, `actions/setup-node`, `pnpm/action-setup` → bump those to their current major versions (Node 24-native runtime); this is unrelated to this repo's own `node-version` setting in `actions/setup-node`.
+- **"Sync version bump back into develop" step fails to push** → `branchlint` (`.husky/pre-push`) is a *local* git hook, it doesn't block pushes from CI. If this step fails, it's because an actual GitHub branch protection rule on `develop` is blocking pushes — either exempt the token/bot from it, or switch this step to open a PR instead of pushing directly.
