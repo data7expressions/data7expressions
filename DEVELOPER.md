@@ -99,7 +99,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/e
 
 **Format:**
 
-```
+```sh
 <type>: <short description>   ← max 72 chars
 
 #<ticket-number>
@@ -109,7 +109,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/e
 
 **Example:**
 
-```
+```sh
 feat: add ternary operator support
 
 #235
