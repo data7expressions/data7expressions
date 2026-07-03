@@ -25,7 +25,7 @@ Commit the generated `.changeset/*.md` file along with your code.
 When changesets are merged into `main`, the `Release` workflow runs automatically:
 
 - **If there are pending changesets** → the workflow creates (or updates) a "Version Packages" PR that bumps all affected package versions and updates CHANGELOGs.
-- **When that PR is merged** → the workflow builds all packages (`grunt dist`) and publishes the changed ones to npm in dependency order.
+- **When that PR is merged** → the workflow builds all packages (`npm run dist`) and publishes the changed ones to npm in dependency order.
 
 No manual branch creation, no manual merging in order, no release scripts.
 
@@ -52,4 +52,4 @@ When `h3lp` has a changeset, Changesets automatically adds a `patch` bump to all
 
 ## workspace:* resolution
 
-During `grunt dist`, workspace dependencies like `"h3lp": "workspace:*"` are resolved to the current installed version (e.g. `"h3lp": "^1.16.4"`) in `dist/package.json`. No manual edits needed.
+During `npm run dist`, workspace dependencies like `"h3lp": "workspace:*"` are resolved to the current installed version (e.g. `"h3lp": "^1.16.4"`) in `dist/package.json`. No manual edits needed.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`data7expressions` is a **pnpm monorepo** of TypeScript libraries. Development follows Git Flow with conventional commits. All packages share build tooling via a root `Gruntfile.js` and TypeScript project references for correct dependency ordering.
+`data7expressions` is a **pnpm monorepo** of TypeScript libraries. Development follows Git Flow with conventional commits. All packages share the same npm scripts (`build`, `lint`, `test`, `dist`, `doc`) and a shared `scripts/dist.mjs` step that packages build output into `dist/`, plus TypeScript project references for correct dependency ordering.
 
 ## Packages
 
@@ -25,7 +25,7 @@ npm install -g pnpm
 pnpm install
 
 # Install global tooling
-npm install -g grunt-cli @commitlint/cli @commitlint/config-conventional branchlint
+npm install -g @commitlint/cli @commitlint/config-conventional branchlint
 ```
 
 ## Commands
@@ -36,8 +36,9 @@ npm install -g grunt-cli @commitlint/cli @commitlint/config-conventional branchl
 pnpm build          # compile all packages in dependency order (tsc -b)
 pnpm test           # run tests across all packages (sequential)
 pnpm dist           # build + package each package into dist/
-pnpm run publish    # create release branches for all packages (see DEPLOY.md)
 ```
+
+Releasing to npm is fully automated via Changesets — see [DEPLOY.md](./DEPLOY.md). There is no manual publish command.
 
 ### From a specific package
 
@@ -47,8 +48,7 @@ cd packages/3xpr
 npm run build       # tsc compile
 npm run test        # jest
 npm run lint        # eslint src
-npm run dist        # grunt dist (build + package into dist/)
-npm run publish     # grunt publish (dist + version bump + release branch)
+npm run dist        # build + package into dist/ (scripts/dist.mjs)
 ```
 
 ### Run a single test file

@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run build    # tsc compile
 npm run test     # jest (all tests)
 npm run lint     # eslint src
-npm run dist     # grunt dist (build + package)
+npm run dist     # compile, lint, test, then package build output into dist/
 
 # Single test file
 npx jest --config ../../jest-unit-config.json --rootDir . src/dev/__tests__/array.test.ts

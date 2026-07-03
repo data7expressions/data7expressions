@@ -19,8 +19,7 @@
 		]
 	},
 	"include": [
-		"src/**/*",
-		"Gruntfile.js"
+		"src/**/*"
 	],
 	"exclude": [
 		"node_modules",
