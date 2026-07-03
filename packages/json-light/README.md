@@ -182,7 +182,7 @@ Output:
 Install
 
 ```sh
-npm install -g json-light 
+npm install -g @data7expressions/json-light
 ```
 
 Version:

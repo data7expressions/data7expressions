@@ -4,7 +4,7 @@
 
 Two GitHub repository secrets must be configured (`Settings → Secrets and variables → Actions → New repository secret`):
 
-- `NPM_TOKEN` — an npm access token with publish rights, used by `scripts/publish.mjs` to `npm publish` each package. Must be type **Automation** (or a granular token with **Read and write** access to these 5 packages) and belong to an npm account that's a maintainer of all of them.
+- `NPM_TOKEN` — an npm access token with publish rights, used by `scripts/publish.mjs` to `npm publish` each package. Must be type **Automation** (or a granular token with **Read and write** access to the `@data7expressions` scope) and belong to an npm account/org that owns that scope.
 - `CHANGESET_TOKEN` — a Personal Access Token (not the default `GITHUB_TOKEN`) with `repo` write access. The default `GITHUB_TOKEN` can't trigger a new workflow run when it pushes the "Version Packages" commit/PR, so Changesets needs a real PAT to check out the repo and push.
 
 Both must be **repository secrets**, not organization secrets — on the GitHub Free plan, org-level secrets only extend to public repositories, so a private repo needs its own copy of each token even if the org already has one.
@@ -77,7 +77,9 @@ When `h3lp` has a changeset, Changesets automatically adds a `patch` bump to all
 
 ## workspace:* resolution
 
-During `npm run dist` (`scripts/dist.mjs`), workspace dependencies like `"h3lp": "workspace:*"` are resolved to the current installed sibling version (e.g. `"h3lp": "^3.0.0"`) in `dist/package.json`. No manual edits needed.
+During `npm run dist` (`scripts/dist.mjs`), workspace dependencies like `"@data7expressions/h3lp": "workspace:*"` are resolved to the current installed sibling version (e.g. `"@data7expressions/h3lp": "^4.1.0"`) in `dist/package.json`. No manual edits needed.
+
+All 8 publishable packages are scoped as `@data7expressions/<name>` (folder names under `packages/` stay unscoped, e.g. `packages/h3lp`). `scripts/dist.mjs` strips the scope to find the sibling folder when resolving `workspace:*` deps.
 
 ## Troubleshooting
 

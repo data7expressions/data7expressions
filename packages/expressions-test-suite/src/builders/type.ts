@@ -1,6 +1,6 @@
 /* eslint-disable no-template-curly-in-string */
-import { expressions as exp } from '3xpr'
-import { TestSuiteRequest, IBuildTest } from 'h3lp'
+import { expressions as exp } from '@data7expressions/3xpr'
+import { TestSuiteRequest, IBuildTest } from '@data7expressions/h3lp'
 
 export class TypeBuildTest implements IBuildTest {
 	public build (): TestSuiteRequest {

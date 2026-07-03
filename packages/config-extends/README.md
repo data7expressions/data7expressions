@@ -35,7 +35,7 @@ Note: Only node.js
 ### module for node.js
 
 ```Shell
-npm install config-extends
+npm install @data7expressions/config-extends
 ```
 
 ### CLI executable
@@ -43,7 +43,7 @@ npm install config-extends
 If you want to extends from CLI, install config-extends globally:
 
 ```Shell
-npm install -g config-extends
+npm install -g @data7expressions/config-extends
 ```
 
 ## Usage
@@ -51,7 +51,7 @@ npm install -g config-extends
 ### From library for node.js
 
 ```javascript
-const ConfigExtends = require("config-extends")
+const ConfigExtends = require("@data7expressions/config-extends")
 
 let source ={
     data : {_extends:'base',d:3,e:4},

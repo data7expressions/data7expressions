@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-types */
 import { Schema, IConstraint, IConstraintBuilder, IConstraintManager, PropertyType, EvalError } from './../model/schema'
-import { ISchemaManager } from 'schema-manager'
+import { ISchemaManager } from '@data7expressions/schema-manager'
 import { FormatCollection } from './formatCollection'
 import { FunctionConstraint } from './constraint'
 import { Helper } from './'

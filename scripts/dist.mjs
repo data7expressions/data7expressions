@@ -51,7 +51,10 @@ cpSync(join(pkgDir, '..', '..', 'jest-unit-config.json'), join(pkgDir, 'dist', '
 if (pkg.dependencies) {
   for (const dep of Object.keys(pkg.dependencies)) {
     if (pkg.dependencies[dep].startsWith('workspace:')) {
-      const depPkgPath = join(pkgDir, '..', dep, 'package.json')
+      // Workspace dependency names may be scoped (e.g. "@data7expressions/h3lp"),
+      // but the folder under packages/ is always the unscoped name (e.g. "h3lp").
+      const depDirName = dep.includes('/') ? dep.split('/')[1] : dep
+      const depPkgPath = join(pkgDir, '..', depDirName, 'package.json')
       if (existsSync(depPkgPath)) {
         const depPkg = JSON.parse(readFileSync(depPkgPath, 'utf8'))
         pkg.dependencies[dep] = `^${depPkg.version}`

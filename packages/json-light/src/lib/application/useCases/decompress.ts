@@ -1,6 +1,6 @@
 /* eslint-disable no-use-before-define */
 import { Decompressor, DecompressorOptions, JsonLightService } from '../../domain'
-import { Type, Primitive } from 'typ3s'
+import { Type, Primitive } from '@data7expressions/typ3s'
 
 export class Decompress implements Decompressor {
 	// eslint-disable-next-line no-useless-constructor

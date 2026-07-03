@@ -1,4 +1,4 @@
-import { H3lp } from 'h3lp'
+import { H3lp } from '@data7expressions/h3lp'
 import { ExpressionHelper } from '../../expression/infrastructure'
 import { ConstBuilderImpl, OperandHelper } from '../../operand/infrastructure'
 

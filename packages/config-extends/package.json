@@ -1,5 +1,5 @@
 {
-	"name": "config-extends",
+	"name": "@data7expressions/config-extends",
 	"version": "4.1.0",
 	"description": "Allow to extend yaml or json files configuration",
 	"scripts": {
@@ -35,7 +35,7 @@
 	"types": "./build/lib/index.d.ts",
 	"dependencies": {
 		"@types/js-yaml": "^4.0.9",
-		"h3lp": "workspace:*",
+		"@data7expressions/h3lp": "workspace:*",
 		"js-yaml": "^4.1.0",
 		"minimist": "^1.2.8"
 	},
