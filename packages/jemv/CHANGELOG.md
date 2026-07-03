@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.0.0
+
+### Major Changes
+
+- 13d22dd: test
+
+### Minor Changes
+
+- 13d22dd: test
+
+### Patch Changes
+
+- Updated dependencies [13d22dd]
+- Updated dependencies [13d22dd]
+  - schema-manager@4.0.0
+  - h3lp@4.0.0
+
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
 ### [0.2.3](https://github.com/data7expressions/jemv/compare/v0.2.2...v0.2.3) (2024-06-08)

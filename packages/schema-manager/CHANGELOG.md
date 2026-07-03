@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.0.0
+
+### Major Changes
+
+- 13d22dd: test
+
+### Minor Changes
+
+- 13d22dd: test
+
+### Patch Changes
+
+- Updated dependencies [13d22dd]
+- Updated dependencies [13d22dd]
+  - h3lp@4.0.0
+
 All notable changes to this project will be documented in this file.
 
 ## Versions
@@ -10,13 +26,11 @@ All notable changes to this project will be documented in this file.
 
 ## 1.1.0 (2024-01-26)
 
-
 ### Features
 
-* adjust release ([f2b2c43](https://github.com/data7expressions/schema-manager/commit/f2b2c436884681ca52cb2c65777cead6efa7020c)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
-
+- adjust release ([f2b2c43](https://github.com/data7expressions/schema-manager/commit/f2b2c436884681ca52cb2c65777cead6efa7020c)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
 
 ### Bug Fixes
 
-* comment pending test ([320efed](https://github.com/data7expressions/schema-manager/commit/320efedbf5c461446d96750a30eb12e6384b525d)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
-* solve Helper ([69023fe](https://github.com/data7expressions/schema-manager/commit/69023fe85a849227ee55bb95aea2fbfbd4d67774)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
+- comment pending test ([320efed](https://github.com/data7expressions/schema-manager/commit/320efedbf5c461446d96750a30eb12e6384b525d)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
+- solve Helper ([69023fe](https://github.com/data7expressions/schema-manager/commit/69023fe85a849227ee55bb95aea2fbfbd4d67774)), closes [#0](https://github.com/data7expressions/schema-manager/issues/0)
