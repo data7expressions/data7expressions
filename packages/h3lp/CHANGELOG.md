@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+### Minor Changes
+
+- 2a522e5: changeset test
+
 ## 1.16.5
 
 ### Patch Changes
