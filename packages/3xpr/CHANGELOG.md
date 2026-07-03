@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.15.34
+
+### Patch Changes
+
+- bc54542: ci test
+- Updated dependencies [bc54542]
+  - typ3s@1.1.5
+  - h3lp@1.16.5
+
 All notable changes to this project will be documented in this file.
 
 ## Versions
