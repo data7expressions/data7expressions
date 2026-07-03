@@ -32,3 +32,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.CHANGESET_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # The "chore: version packages" PR bumps package.json versions on main.
+      # Nothing else syncs that back to develop, so the next develop->main
+      # promotion would otherwise hit a version conflict. Merge main back
+      # into develop right after, but only for that specific merge (not
+      # every push to main) to avoid re-merging on regular promotions.
+      - name: Sync version bump back into develop
+        if: "contains(github.event.head_commit.message, 'chore: version packages')"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin
+          git checkout -B develop origin/develop
+          git merge origin/main --no-edit -m "chore: sync version bump from main into develop"
+          git push origin develop

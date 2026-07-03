@@ -23,7 +23,12 @@ rmSync(join(pkgDir, 'dist'), { recursive: true, force: true })
 rmSync(join(pkgDir, 'tsconfig.tsbuildinfo'), { force: true })
 
 // 2. Compile, lint, test
-run('npx tsc')
+// "-b" (project references build mode) transitively builds this package's
+// dependencies (h3lp, etc.) too. Plain "tsc" only resolves whatever build/
+// output already happens to be on disk, which breaks in CI/fresh checkouts
+// whenever a dependency's own dist step was skipped (e.g. because
+// scripts/publish.mjs found it already published and never rebuilt it).
+run('npx tsc -b')
 run('npx eslint src')
 run(`npx jest --config ${join(pkgDir, '..', '..', 'jest-unit-config.json')} --rootDir .`)
 
