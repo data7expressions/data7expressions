@@ -68,7 +68,7 @@ The shared `jest-unit-config.json` lives at root. All packages reference it as `
 
 ### `3xpr` internal layers
 
-```
+```sh
 src/lib/
   shared/       — cross-cutting interfaces (Parameter, ActionObserver, ExprH3lp helper)
   model/        — operator/function model: domain (ModelService, Library) + application
