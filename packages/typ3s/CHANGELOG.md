@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.5
+
+### Patch Changes
+
+- bc54542: ci test
+- Updated dependencies [bc54542]
+  - h3lp@1.16.5
+
 All notable changes to this project will be documented in this file.
 
 ## Versions
