@@ -5,6 +5,9 @@
 		{ "path": "./packages/typ3s" },
 		{ "path": "./packages/config-extends" },
 		{ "path": "./packages/json-light" },
-		{ "path": "./packages/3xpr" }
+		{ "path": "./packages/3xpr" },
+		{ "path": "./packages/schema-manager" },
+		{ "path": "./packages/jemv" },
+		{ "path": "./packages/jexp" }
 	]
 }

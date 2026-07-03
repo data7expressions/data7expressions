@@ -9,15 +9,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Packages
 
 | Package | Purpose |
-|---|---|
+| --- | --- |
 | `3xpr` | Expression parser and evaluator — the core library. Parses, builds ASTs (operands), and evaluates string expressions against data. |
 | `typ3s` | Type system primitives — defines and infers types for values used in `3xpr`. |
 | `h3lp` | Utility helpers (array, string, object, cache, fs, http, validation). Used by other packages. |
 | `json-light` | Lightweight JSON/YAML config loader with CLI. |
 | `config-extends` | Extends YAML/JSON config files (supports `$extends`). |
+| `schema-manager` | Loads and resolves JSON Schema documents (`$ref` resolution, etc.). |
+| `jemv` | JSON Schema validator, built on `schema-manager`. |
+| `jexp` | CLI to parse and evaluate `3xpr` expressions from the command line; validates input/output with `jemv`. |
 | `expressions-test-suite` | Private package of test-case builders (one per expression category) that define the expected inputs/outputs for `3xpr`. The builders are consumed to generate the `auto/` tests in `3xpr`. |
 
-Package dependency order: `h3lp` → `typ3s` → `3xpr` (config-extends and json-light are independent).
+Package dependency order: `h3lp` → `typ3s` → `3xpr` → ... and `h3lp` → `schema-manager` → `jemv` → `jexp` (`jexp` also depends directly on `3xpr` and `h3lp`; `config-extends` and `json-light` are otherwise independent).
 
 ## Commands
 
