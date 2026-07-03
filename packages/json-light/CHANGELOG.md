@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.20
+
+### Patch Changes
+
+- bc54542: ci test
+- Updated dependencies [bc54542]
+  - typ3s@1.1.5
+
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
 ### [1.0.19](https://github.com/data7expressions/json-light/compare/v2.0.21...v1.0.19) (2026-07-01)
