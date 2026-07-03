@@ -1,5 +1,13 @@
 # expressions-test-suite
 
+## 1.0.11
+
+### Patch Changes
+
+- Updated dependencies [1b07b2e]
+  - @data7expressions/h3lp@5.0.0
+  - @data7expressions/3xpr@5.0.0
+
 ## 1.0.10
 
 ### Patch Changes

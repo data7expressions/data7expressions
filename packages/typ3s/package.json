@@ -1,6 +1,6 @@
 {
 	"name": "@data7expressions/typ3s",
-	"version": "4.1.0",
+	"version": "5.0.0",
 	"description": "Allow define type on json",
 	"scripts": {
 		"lint": "npx eslint src",
