@@ -54,8 +54,12 @@ Changesets handles this automatically. For reference:
 h3lp
 ├── typ3s
 │   ├── 3xpr
+│   │   └── jexp (also depends on h3lp + jemv directly)
 │   └── json-light
-└── config-extends
+├── config-extends
+└── schema-manager
+    └── jemv
+        └── jexp
 ```
 
 When `h3lp` has a changeset, Changesets automatically adds a `patch` bump to all packages that depend on it (`updateInternalDependencies: "patch"` in `.changeset/config.json`).

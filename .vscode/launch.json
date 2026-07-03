@@ -98,6 +98,137 @@
 			"program": "${workspaceFolder}/packages/h3lp/src/dev/tasks/buildTest.ts",
 			"cwd": "${workspaceFolder}/packages/h3lp"
 		},
+		// jemv -------------------------------------------------------------------------
+		{
+			"name": "jemv/lab-ref",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jemv/src/dev/lab/lab-ref.ts",
+			"cwd": "${workspaceFolder}/packages/jemv"
+		},
+		{
+			"name": "jemv/lab-ref-load",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jemv/src/dev/lab/lab-ref-load.ts",
+			"cwd": "${workspaceFolder}/packages/jemv"
+		},
+		{
+			"name": "jemv/lab-ref-normalized",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jemv/src/dev/lab/lab-ref-normalized.ts",
+			"cwd": "${workspaceFolder}/packages/jemv"
+		},
+		{
+			"name": "jemv/lab-avj",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jemv/src/dev/lab/lab-avj.ts",
+			"cwd": "${workspaceFolder}/packages/jemv"
+		},
+		{
+			"name": "jemv/generate test",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jemv/src/dev/task/generate-test.ts",
+			"cwd": "${workspaceFolder}/packages/jemv"
+		},
+		// jexp -------------------------------------------------------------------------
+		{
+			"name": "jexp/eval lab",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jexp/src/dev/lab/eval/lab.ts",
+			"cwd": "${workspaceFolder}/packages/jexp"
+		},
+		{
+			"name": "jexp/schema lab",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jexp/src/dev/lab/schema/lab-ref.ts",
+			"cwd": "${workspaceFolder}/packages/jexp"
+		},
+		{
+			"name": "jexp/aws schema lab",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jexp/src/dev/lab/schema/aws/lab.ts",
+			"cwd": "${workspaceFolder}/packages/jexp"
+		},
+		{
+			"name": "jexp/cli --help",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/jexp/src/lib/cli.ts",
+			"args": [
+				"--help"
+			],
+			"cwd": "${workspaceFolder}/packages/jexp"
+		},
 		// json-light -----------------------------------------------------------------
 		{
 			"name": "json-light/order lab",
@@ -205,6 +336,63 @@
 				"src/dev/results/northwind_original.json"
 			],
 			"cwd": "${workspaceFolder}/packages/json-light"
+		},
+		// schema-manager ---------------------------------------------------------------
+		{
+			"name": "schema-manager/lab-load",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/schema-manager/src/dev/lab/lab-load.ts",
+			"cwd": "${workspaceFolder}/packages/schema-manager"
+		},
+		{
+			"name": "schema-manager/lab-ref",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/schema-manager/src/dev/lab/lab-ref.ts",
+			"cwd": "${workspaceFolder}/packages/schema-manager"
+		},
+		{
+			"name": "schema-manager/generate test",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/schema-manager/src/dev/task/generate-test.ts",
+			"cwd": "${workspaceFolder}/packages/schema-manager"
+		},
+		{
+			"name": "schema-manager/generate data test",
+			"type": "node",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"runtimeArgs": [
+				"-r",
+				"ts-node/register"
+			],
+			"program": "${workspaceFolder}/packages/schema-manager/src/dev/task/generate-data-test.ts",
+			"cwd": "${workspaceFolder}/packages/schema-manager"
 		},
 		// typ3s ----------------------------------------------------------------------
 		{

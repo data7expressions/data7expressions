@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 // Dependency-ordered list
-const packages = ['h3lp', 'typ3s', '3xpr', 'json-light', 'config-extends']
+const packages = ['h3lp', 'typ3s', '3xpr', 'json-light', 'config-extends', 'schema-manager', 'jemv', 'jexp']
 
 function run(cmd, cwd) {
   execSync(cmd, { cwd, stdio: 'inherit' })

@@ -6,14 +6,17 @@
 
 ## Packages
 
-| Package                   | Description                                       | Depends on      |
-| :------------------------ | :------------------------------------------------ | :-------------- |
-| `h3lp`                    | Utility helpers (string, object, array, fs, http) | —               |
-| `typ3s`                   | Type system primitives                            | `h3lp`          |
-| `3xpr`                    | Expression parser and evaluator                   | `h3lp`, `typ3s` |
-| `config-extends`          | YAML/JSON config loader with `$extends` support   | `h3lp`          |
-| `json-light`              | Lightweight JSON/YAML serializer                  | `typ3s`         |
-| `expressions-test-suite`  | Test case builders for `3xpr` (private)           | `h3lp`, `3xpr`  |
+| Package                  | Description                                       | Depends on               |
+| :----------------------- | :------------------------------------------------ | :----------------------- |
+| `h3lp`                   | Utility helpers (string, object, array, fs, http) | —                        |
+| `typ3s`                  | Type system primitives                            | `h3lp`                   |
+| `3xpr`                   | Expression parser and evaluator                   | `h3lp`, `typ3s`          |
+| `config-extends`         | YAML/JSON config loader with `$extends` support   | `h3lp`                   |
+| `json-light`             | Lightweight JSON/YAML serializer                  | `typ3s`                  |
+| `schema-manager`         | Loads/resolves JSON Schema documents              | `h3lp`                   |
+| `jemv`                   | JSON Schema validator                             | `h3lp`, `schema-manager` |
+| `jexp`                   | CLI for `3xpr` expressions                        | `h3lp`, `3xpr`, `jemv`   |
+| `expressions-test-suite` | Test case builders for `3xpr` (private)           | `h3lp`, `3xpr`           |
 
 ## Setup
 

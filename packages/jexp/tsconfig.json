@@ -1,0 +1,34 @@
+{
+	"compilerOptions": {
+		"composite": true,
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"resolveJsonModule": true,
+		"esModuleInterop": true,
+		"strict": true,
+		"declaration": true,
+		"declarationMap": true,
+		"moduleResolution": "node",
+		"sourceMap": true,
+		"target": "ES6",
+		"module": "commonjs",
+		"rootDir": "./src",
+		"outDir": "./build",
+		"baseUrl": "./src",
+		"typeRoots": [
+			"node_modules/@types"
+		]
+	},
+	"include": [
+		"src/**/*"
+	],
+	"exclude": [
+		"node_modules",
+		"**/__test__/*"
+	],
+	"references": [
+		{ "path": "../h3lp" },
+		{ "path": "../3xpr" },
+		{ "path": "../jemv" }
+	]
+}
