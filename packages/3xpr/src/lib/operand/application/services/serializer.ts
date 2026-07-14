@@ -1,6 +1,6 @@
 import { Operand, OperandType } from '../../../shared/domain'
 import { OperandMetadata, OperandSerializer } from '../../domain'
-import { Type } from '@data7expressions/typ3s'
+import { Type } from 'typ3s'
 
 export class OperandSerializerImpl implements OperandSerializer {
 	public clone (sentence: Operand): Operand {

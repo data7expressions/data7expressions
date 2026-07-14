@@ -1,7 +1,7 @@
 /* eslint-disable no-case-declarations */
 import { Operand } from '../../../shared/domain'
 import { OperandBuilder, OperandSerializer } from '../../domain'
-import { ICache, IUtils } from '@data7expressions/h3lp'
+import { ICache, IUtils } from 'h3lp'
 import { OperandComplete } from '..'
 
 export class OperandBuilderCacheDecorator implements OperandBuilder {

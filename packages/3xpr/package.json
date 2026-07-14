@@ -1,6 +1,6 @@
 {
-	"name": "@data7expressions/3xpr",
-	"version": "5.0.0",
+	"name": "3xpr",
+	"version": "4.2.0",
 	"description": "expressions",
 	"author": "Flavio Lionel Rita <flaviolrita@proton.me>",
 	"license": "Apache-2.0 License",
@@ -21,8 +21,8 @@
 		"doc": "npx typedoc --plugin typedoc-plugin-markdown --out doc/source src/lib/index.ts"
 	},
 	"dependencies": {
-		"@data7expressions/h3lp": "workspace:*",
-		"@data7expressions/typ3s": "workspace:*"
+		"h3lp": "workspace:*",
+		"typ3s": "workspace:*"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.15.8",
@@ -31,7 +31,7 @@
 		"@types/node": "^22.15.26",
 		"@typescript-eslint/eslint-plugin": "^8.56.0",
 		"@typescript-eslint/parser": "^8.56.0",
-		"@data7expressions/config-extends": "workspace:*",
+		"config-extends": "workspace:*",
 		"eslint": "^8.57.0",
 		"eslint-config-standard": "^17.1.0",
 		"eslint-plugin-import": "^2.27.5",

@@ -1,6 +1,6 @@
 /* eslint-disable no-use-before-define */
-import { expressions as exp, Expressions } from '@data7expressions/3xpr'
-import { jemv, Jemv, ValidationResult } from '@data7expressions/jemv'
+import { expressions as exp, Expressions } from '3xpr'
+import { jemv, Jemv, ValidationResult } from 'jemv'
 import { ExpressionConstraintBuilder } from './schema'
 const CryptoJS = require('crypto-js')
 

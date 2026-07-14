@@ -1,4 +1,4 @@
-import { h3lp } from '@data7expressions/h3lp'
+import { h3lp } from 'h3lp'
 import { Evaluator, EvaluatorBuilder, EvaluatorFactory } from '../../domain'
 import { Operand, OperandType, Context, Step, IEvaluator } from '../../../shared/domain'
 import { ConstEvaluator, VarEvaluator, EnvEvaluator, TemplateEvaluator, NotImplementedEvaluator } from './expression'

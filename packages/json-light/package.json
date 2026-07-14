@@ -1,6 +1,6 @@
 {
-	"name": "@data7expressions/json-light",
-	"version": "5.0.0",
+	"name": "json-light",
+	"version": "4.2.0",
 	"description": "Allow to extend yaml or json files configuration",
 	"scripts": {
 		"lint": "npx eslint src",
@@ -35,7 +35,7 @@
 	"types": "./build/lib/index.d.ts",
 	"dependencies": {
 		"minimist": "^1.2.6",
-		"@data7expressions/typ3s": "workspace:*"
+		"typ3s": "workspace:*"
 	},
 	"devDependencies": {
 		"eslint-plugin-n": "^16.6.0",

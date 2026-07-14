@@ -8,8 +8,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Packages
 
-All packages below (except `expressions-test-suite`, which is private) publish to npm under the `@data7expressions/` scope — e.g. `packages/3xpr` publishes as `@data7expressions/3xpr`. Folder names, `cd packages/<name>` commands, and internal prose below stay unscoped for brevity.
-
 | Package | Purpose |
 | --- | --- |
 | `3xpr` | Expression parser and evaluator — the core library. Parses, builds ASTs (operands), and evaluates string expressions against data. |

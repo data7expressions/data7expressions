@@ -1,7 +1,7 @@
 /* eslint-disable no-use-before-define */
 import { ValidationResult, Schema, IConstraintBuilder, IConstraintManager, IConstraint, BuildedSchema } from '../model/schema'
 import { FormatCollection } from './formatCollection'
-import { schemas, ISchemaManager } from '@data7expressions/schema-manager'
+import { schemas, ISchemaManager } from 'schema-manager'
 import {
 	TypeConstraintBuilder, MultipleOfConstraintBuilder, MinMaxPropertiesConstraintBuilder, MinMaxItemsConstraintBuilder,
 	UniqueItemsConstraintBuilder, MinMaxLengthConstraintBuilder, MinMaxConstraintBuilder, PrefixItemsConstraintBuilder,

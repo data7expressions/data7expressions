@@ -1,5 +1,5 @@
-import { Schema, IConstraint, IConstraintBuilder, FunctionConstraint, EvalError } from '@data7expressions/jemv'
-import { Expressions } from '@data7expressions/3xpr'
+import { Schema, IConstraint, IConstraintBuilder, FunctionConstraint, EvalError } from 'jemv'
+import { Expressions } from '3xpr'
 import { ExpressionSchema } from './../model'
 export class ExpressionConstraintBuilder implements IConstraintBuilder {
 	private expressions: Expressions

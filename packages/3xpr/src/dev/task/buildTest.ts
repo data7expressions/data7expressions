@@ -1,5 +1,5 @@
 /* eslint-disable no-template-curly-in-string */
-import { h3lp } from '@data7expressions/h3lp'
+import { h3lp } from 'h3lp'
 import path from 'path'
 
 const template = {

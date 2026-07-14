@@ -135,8 +135,8 @@ exp.addFunction(
 
 ## Related projects
 
-- [typ3s](https://www.npmjs.com/package/@data7expressions/typ3s)
-- [jexp](https://www.npmjs.com/package/@data7expressions/jexp)
+- [typ3s](https://www.npmjs.com/package/typ3s)
+- [jexp](https://www.npmjs.com/package/jexp)
 - [lambdaorm](https://www.npmjs.com/package/lambdaorm)
 
 ## Documentation

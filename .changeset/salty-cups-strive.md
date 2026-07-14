@@ -1,7 +1,7 @@
 ---
-"@data7expressions/typ3s": minor
-"@data7expressions/3xpr": minor
-"@data7expressions/h3lp": minor
+"typ3s": minor
+"3xpr": minor
+"h3lp": minor
 ---
 
 test
