@@ -4,6 +4,23 @@
 
 ### Major Changes
 
+- 560d3a1: update version
+
+### Minor Changes
+
+- 824c145: test
+
+### Patch Changes
+
+- Updated dependencies [560d3a1]
+- Updated dependencies [824c145]
+  - typ3s@5.0.0
+  - h3lp@5.0.0
+
+## 5.0.0
+
+### Major Changes
+
 - 1b07b2e: Publish under the `@data7expressions/` npm scope instead of unscoped
   package names. Update your dependency and imports accordingly, e.g.
   `h3lp` -> `@data7expressions/h3lp`. The old unscoped packages remain
