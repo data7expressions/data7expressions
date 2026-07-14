@@ -1,5 +1,18 @@
 # expressions-test-suite
 
+## 2.0.0
+
+### Major Changes
+
+- 560d3a1: update version
+
+### Patch Changes
+
+- Updated dependencies [560d3a1]
+- Updated dependencies [824c145]
+  - 3xpr@5.0.0
+  - h3lp@5.0.0
+
 ## 1.0.11
 
 ### Patch Changes
