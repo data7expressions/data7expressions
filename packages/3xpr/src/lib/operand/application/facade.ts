@@ -2,7 +2,7 @@ import { ConstBuilder, OperandBuilder, OperandFacade, ParameterService } from '.
 import { OperandBuild } from '../application/useCases/build'
 import { OperandClone } from '../application/useCases/clone'
 import { Operand, Parameter } from '../../shared/domain'
-import { Type } from '@data7expressions/typ3s'
+import { Type } from 'typ3s'
 
 export class OperandFacadeImpl implements OperandFacade {
 	// eslint-disable-next-line no-useless-constructor

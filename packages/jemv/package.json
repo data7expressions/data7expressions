@@ -1,5 +1,5 @@
 {
-	"name": "@data7expressions/jemv",
+	"name": "jemv",
 	"version": "5.0.0",
 	"description": "Json Schema validator",
 	"author": "Flavio Lionel Rita <flaviolrita@hotmail.com>",
@@ -25,8 +25,8 @@
 		"doc": "npx typedoc --plugin typedoc-plugin-markdown --out doc/source src/lib/index.ts"
 	},
 	"dependencies": {
-		"@data7expressions/h3lp": "workspace:*",
-		"@data7expressions/schema-manager": "workspace:*"
+		"h3lp": "workspace:*",
+		"schema-manager": "workspace:*"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.27.1",

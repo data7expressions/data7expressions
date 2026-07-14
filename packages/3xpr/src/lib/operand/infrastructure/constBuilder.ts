@@ -1,5 +1,5 @@
 import { OperandType, Operand, Position } from '../../shared/domain'
-import { Type } from '@data7expressions/typ3s'
+import { Type } from 'typ3s'
 import { ConstEvaluator } from './executors/expression'
 import { ConstBuilder } from '../domain'
 

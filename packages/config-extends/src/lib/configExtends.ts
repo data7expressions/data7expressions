@@ -1,5 +1,5 @@
 import path from 'path'
-import { h3lp } from '@data7expressions/h3lp'
+import { h3lp } from 'h3lp'
 import { ExtendsFormat } from './model/format'
 import { ExtendsCardinal } from './model/cardinal'
 import { ExtendsOptions } from './model/options'

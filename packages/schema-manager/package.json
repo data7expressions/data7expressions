@@ -1,5 +1,5 @@
 {
-	"name": "@data7expressions/schema-manager",
+	"name": "schema-manager",
 	"version": "5.0.0",
 	"description": "Schema Manager",
 	"author": "Flavio Lionel Rita <flaviolrita@hotmail.com>",
@@ -25,7 +25,7 @@
 		"doc": "npx typedoc --plugin typedoc-plugin-markdown --out doc/source src/lib/index.ts"
 	},
 	"dependencies": {
-		"@data7expressions/h3lp": "workspace:*"
+		"h3lp": "workspace:*"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.27.1",

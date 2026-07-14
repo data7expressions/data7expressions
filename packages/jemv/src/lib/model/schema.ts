@@ -1,4 +1,4 @@
-import { Schema as SchemaBase } from '@data7expressions/schema-manager'
+import { Schema as SchemaBase } from 'schema-manager'
 /* eslint-disable @typescript-eslint/ban-types */
 export enum PropertyType {
 	null = 'null',

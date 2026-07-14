@@ -1,5 +1,5 @@
 {
-	"name": "@data7expressions/typ3s",
+	"name": "typ3s",
 	"version": "5.0.0",
 	"description": "Allow define type on json",
 	"scripts": {
@@ -28,7 +28,7 @@
 	"main": "./build/lib/index.js",
 	"types": "./build/lib/index.d.ts",
 	"dependencies": {
-		"@data7expressions/h3lp": "workspace:*"
+		"h3lp": "workspace:*"
 	},
 	"devDependencies": {
 		"@babel/eslint-parser": "^7.27.1",

@@ -8,7 +8,7 @@ import { OperandBuild } from '../application/useCases/build'
 import { OperandClone } from '../application/useCases/clone'
 import { ConstBuilderImpl } from './constBuilder'
 import { ExpressionEvaluatorFactoryBuilder } from './executors/expression'
-import { H3lp, MemoryCache } from '@data7expressions/h3lp'
+import { H3lp, MemoryCache } from 'h3lp'
 import { OperandFacadeImpl } from '../application'
 import { TaskEvaluatorFactoryBuilder } from './executors/task'
 

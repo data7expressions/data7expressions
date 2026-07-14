@@ -1,4 +1,4 @@
-import { h3lp } from '@data7expressions/h3lp'
+import { h3lp } from 'h3lp'
 import { ExpressionConverter } from '../../domain'
 
 export class ExpressionConvertGraphql implements ExpressionConverter {

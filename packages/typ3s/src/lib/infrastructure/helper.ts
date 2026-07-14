@@ -1,4 +1,4 @@
-import { H3lp, h3lp } from '@data7expressions/h3lp'
+import { H3lp, h3lp } from 'h3lp'
 
 export class TypeH3lp extends H3lp {
 	constructor (h3lp:H3lp) {
