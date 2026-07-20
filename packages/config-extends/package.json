@@ -36,7 +36,7 @@
 	"dependencies": {
 		"@types/js-yaml": "^4.0.9",
 		"h3lp": "workspace:*",
-		"js-yaml": "^4.1.0",
+		"js-yaml": "^5.2.1",
 		"minimist": "^1.2.8"
 	},
 	"devDependencies": {
