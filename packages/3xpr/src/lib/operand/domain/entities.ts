@@ -28,12 +28,13 @@ export abstract class Evaluator implements IEvaluator {
 	public constructor (protected readonly operand: Operand) {}
 	public abstract eval(context: Context): any
 	public abstract evalAsync(context: Context): Promise<any>
-	protected async evalAsyncChildren (context: Context): Promise<any> {
-		const promises = []
+	/** One after the other: a child may have side effects or depend on what the previous one did. */
+	protected async evalAsyncChildren (context: Context): Promise<any[]> {
+		const values = []
 		for (const child of this.operand.children) {
-			promises.push(child.evalAsync(context))
+			values.push(await child.evalAsync(context))
 		}
-		return Promise.all(promises)
+		return values
 	}
 
 	public isAsync (): boolean {
@@ -76,7 +77,7 @@ export interface OperatorMetadata {
 	returnType:string
 	doc: OperatorDoc
 	priority?:number
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	function?: Function
 	custom?: PrototypeEvaluator
 	async: boolean

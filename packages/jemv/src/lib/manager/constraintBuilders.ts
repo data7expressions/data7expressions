@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/ban-types */
+/* eslint-disable @typescript-eslint/no-unsafe-function-type */
 import { Schema, IConstraint, IConstraintBuilder, IConstraintManager, PropertyType, EvalError } from './../model/schema'
 import { ISchemaManager } from 'schema-manager'
 import { FormatCollection } from './formatCollection'

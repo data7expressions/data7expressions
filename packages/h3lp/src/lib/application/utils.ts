@@ -15,7 +15,7 @@ export interface IUtils {
 	tryParse (value: string): any | null
 	sleep (ms:number): Promise<void>
 	hashCode (text: string): number
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	isAsync (func:Function): boolean
 	solveEnvironmentVars (source: any): any
 	createEnvironmentVariableReplacer ():IReplacer

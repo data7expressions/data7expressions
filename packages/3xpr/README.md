@@ -133,6 +133,44 @@ exp.addFunction(
 )
 ```
 
+## Async functions and scripts
+
+A function registered with `async: true` returns a promise; evaluate expressions that call it with `evalAsync`.
+A function with side effects (or a clock) must not be folded into a constant while the expression is built: async
+functions never are, and a sync one needs `deterministic: false`.
+
+```typescript
+exp.addFunction('db.save(entity:string,data:any):any', async (entity: string, data: any) => save(entity, data), {
+	async: true, description: 'Save a row'
+})
+
+const result = await exp.evalAsync(`
+	order = db.save("Orders", { customer: customer });
+	if (order.id == null) { throw "order not saved"; }
+	for (line in lines) {
+		db.save("OrderLines", { orderId: order.id, product: line.product });
+	}
+	order.id
+`, { customer: 'c1', lines: [{ product: 'p1' }, { product: 'p2' }] })
+```
+
+- Statements run one after the other and each async call is awaited (also in arguments, properties, object and list
+  literals, conditions and loops). The result is the value of the last statement, or of `return`.
+- An error, or `throw <value>`, rejects the promise and the next statements don't run. `try { … } catch (e) { … }`
+  catches it (`e.message`); `break` and `continue` work in `for`, `for … in` and `while`, and `break` ends a `switch`
+  (only the matching `case` runs: there is no fall-through).
+- `&&` and `||` short-circuit. There is no `? :` operator; `iif(condition, a, b)` is a function, so it evaluates both
+  `a` and `b`: use `if`/`else` when they have side effects.
+
+### Options of an evaluation
+
+`eval`, `evalAsync` and `execute` take an optional third argument. `{ env: false }` makes `$VAR` fail and keeps
+templates from reading `process.env`: use it for expressions written by clients you don't trust.
+
+```typescript
+await exp.evalAsync(script, data, { env: false })
+```
+
 ## Related projects
 
 - [typ3s](https://www.npmjs.com/package/typ3s)
