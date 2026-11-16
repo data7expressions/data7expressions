@@ -59,7 +59,7 @@ class VarEvaluatorBuilder implements EvaluatorBuilder {
 }
 
 class CallFuncEvaluator extends Evaluator {
-	// eslint-disable-next-line no-useless-constructor, @typescript-eslint/ban-types
+	// eslint-disable-next-line no-useless-constructor, @typescript-eslint/no-unsafe-function-type
 	public constructor (protected readonly operand: Operand, private readonly _function: Function, private readonly _isAsync: boolean) {
 		super(operand)
 	}

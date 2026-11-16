@@ -285,3 +285,9 @@ describe('async: short-circuit and loops with async calls', () => {
 		expect(await expressions.evalAsync('list.map(p => test.exec(p, {}).id).filter(p => p != "b-id")', { list: ['a', 'b', 'c'] })).toEqual(['a-id', 'c-id'])
 	})
 })
+
+describe('addFunction', () => {
+	test('a signature without parameters fails with a clear error (it used to loop forever)', () => {
+		expect(() => expressions.addFunction('noSignature', () => 1, { description: 'x' })).toThrow(/invalid signature "noSignature"/)
+	})
+})

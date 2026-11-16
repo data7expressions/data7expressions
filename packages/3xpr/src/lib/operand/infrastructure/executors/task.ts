@@ -147,7 +147,7 @@ class ObjTaskEvaluatorBuilder implements EvaluatorBuilder {
 }
 
 class CallFuncTaskEvaluator extends TaskEvaluator {
-	// eslint-disable-next-line no-useless-constructor, @typescript-eslint/ban-types
+	// eslint-disable-next-line no-useless-constructor, @typescript-eslint/no-unsafe-function-type
 	public constructor (protected readonly operand: Operand, private readonly _function: Function) {
 		super(operand)
 	}

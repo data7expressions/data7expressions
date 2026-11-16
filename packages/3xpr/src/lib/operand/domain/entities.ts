@@ -77,7 +77,7 @@ export interface OperatorMetadata {
 	returnType:string
 	doc: OperatorDoc
 	priority?:number
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	function?: Function
 	custom?: PrototypeEvaluator
 	async: boolean
