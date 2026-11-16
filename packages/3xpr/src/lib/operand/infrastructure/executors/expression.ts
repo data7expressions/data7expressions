@@ -1,5 +1,5 @@
 import { h3lp, IReplacer } from 'h3lp'
-import { Context, OperandType, Operand, IEvaluator } from '../../../shared/domain'
+import { Context, OperandType, Operand, IEvaluator, ReturnSignal, BreakSignal, ContinueSignal, isControlSignal } from '../../../shared/domain'
 import { Evaluator, EvaluatorBuilder, EvaluatorFactory } from '../../domain'
 import { ModelService } from '../../../model/domain'
 import { Primitive } from 'typ3s'
@@ -73,11 +73,15 @@ class CallFuncEvaluator extends Evaluator {
 	}
 
 	public async evalAsync (context: Context): Promise<any> {
-		return Promise.resolve(this.eval(context))
+		const args = []
+		for (const child of this.operand.children) {
+			args.push(await child.evalAsync(context))
+		}
+		return await this._function(...args)
 	}
 
 	public isAsync (): boolean {
-		return this._isAsync
+		return this._isAsync || super.isAsync()
 	}
 }
 
@@ -117,12 +121,15 @@ class ChildFuncEvaluatorBuilder extends FunctionEvaluatorBuilder {}
 class ArrowEvaluatorBuilder extends FunctionEvaluatorBuilder {}
 
 export class EnvEvaluator extends Evaluator {
-	public eval (): any {
+	public eval (context?: Context): any {
+		if (context && context.options && context.options.env === false) {
+			throw new Error(`environment variables are not allowed in this expression: $${this.operand.name}`)
+		}
 		return process.env[this.operand.name]
 	}
 
-	public async evalAsync (): Promise<any> {
-		return Promise.resolve(this.eval())
+	public async evalAsync (context?: Context): Promise<any> {
+		return this.eval(context)
 	}
 
 	public isAsync (): boolean {
@@ -141,7 +148,8 @@ class TemplateReplacer implements IReplacer {
 	public constructor (private readonly context: Context) { }
 
 	replace (match: string): string | undefined {
-		let value = process.env[match]
+		const envAllowed = !(this.context.options && this.context.options.env === false)
+		let value = envAllowed ? process.env[match] : undefined
 		if (value === undefined && this.context.data) {
 			value = this.context.data.get(match)
 		}
@@ -177,7 +185,7 @@ class PropertyEvaluator extends Evaluator {
 	}
 
 	public async evalAsync (context: Context): Promise<any> {
-		const value = this.operand.children[0].evalAsync(context)
+		const value = await this.operand.children[0].evalAsync(context)
 		if (value === undefined || value === null) return null
 		return h3lp.obj.getValue(value, this.operand.name)
 	}
@@ -203,12 +211,7 @@ class ListEvaluator extends Evaluator {
 	}
 
 	public async evalAsync (context: Context): Promise<any> {
-		const result = await this.evalAsyncChildren(context)
-		const obj: { [k: string]: any } = {}
-		for (let i = 0; i < result.length; i++) {
-			obj[this.operand.children[i].name] = result
-		}
-		return obj
+		return this.evalAsyncChildren(context)
 	}
 }
 
@@ -228,10 +231,9 @@ class ObjEvaluator extends Evaluator {
 	}
 
 	public async evalAsync (context: Context): Promise<any> {
-		const result = await this.evalAsyncChildren(context)
 		const obj: { [k: string]: any } = {}
-		for (let i = 0; i < result.length; i++) {
-			obj[this.operand.children[i].name] = result
+		for (const child of this.operand.children) {
+			obj[child.name] = await child.children[0].evalAsync(context)
 		}
 		return obj
 	}
@@ -253,7 +255,11 @@ class BlockEvaluator extends Evaluator {
 	}
 
 	public async evalAsync (context: Context): Promise<any> {
-		return this.evalAsyncChildren(context)
+		let lastValue:any = null
+		for (const child of this.operand.children) {
+			lastValue = await child.evalAsync(context)
+		}
+		return lastValue
 	}
 }
 
@@ -293,7 +299,7 @@ class IfEvaluator extends Evaluator {
 		} else if (this.operand.children.length > 2) {
 			for (let i = 2; i < this.operand.children.length; i++) {
 				if (this.operand.children[i].type === OperandType.ElseIf) {
-					const elseIfCondition = this.operand.children[i].children[0].eval(context)
+					const elseIfCondition = await this.operand.children[i].children[0].evalAsync(context)
 					if (elseIfCondition) {
 						const elseIfBlock = this.operand.children[i].children[1]
 						return elseIfBlock.evalAsync(context)
@@ -355,7 +361,13 @@ class WhileEvaluator extends Evaluator {
 		const condition = this.operand.children[0]
 		const block = this.operand.children[1]
 		while (condition.eval(context)) {
-			lastValue = block.eval(context)
+			try {
+				lastValue = block.eval(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -365,7 +377,13 @@ class WhileEvaluator extends Evaluator {
 		const condition = this.operand.children[0]
 		const block = this.operand.children[1]
 		while (await condition.evalAsync(context)) {
-			lastValue = await block.evalAsync(context)
+			try {
+				lastValue = await block.evalAsync(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -385,7 +403,13 @@ class ForEvaluator extends Evaluator {
 		const increment = this.operand.children[2]
 		const block = this.operand.children[3]
 		for (initialize.eval(context); condition.eval(context); increment.eval(context)) {
-			lastValue = block.eval(context)
+			try {
+				lastValue = block.eval(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -397,7 +421,13 @@ class ForEvaluator extends Evaluator {
 		const increment = this.operand.children[2]
 		const block = this.operand.children[3]
 		for (await initialize.evalAsync(context); await condition.evalAsync(context); await increment.evalAsync(context)) {
-			lastValue = await block.evalAsync(context)
+			try {
+				lastValue = await block.evalAsync(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -420,7 +450,13 @@ class ForInEvaluator extends Evaluator {
 			if (context) {
 				context.data.set(item.name, value)
 			}
-			lastValue = block.eval(context)
+			try {
+				lastValue = block.eval(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -435,7 +471,13 @@ class ForInEvaluator extends Evaluator {
 			if (context) {
 				context.data.set(item.name, value)
 			}
-			lastValue = await block.evalAsync(context)
+			try {
+				lastValue = await block.evalAsync(context)
+			} catch (error) {
+				if (error instanceof BreakSignal) break
+				if (error instanceof ContinueSignal) continue
+				throw error
+			}
 		}
 		return lastValue
 	}
@@ -456,20 +498,36 @@ export class NotImplementedEvaluator extends Evaluator {
 		throw new Error('NotImplemented')
 	}
 
-	public isAsync (): boolean {
-		return false
+	// KeyVal, Case, Else, Catch… are evaluated by their parent: they are async when their children are
+}
+
+/** `break`, `continue` and `return` end what they're in by throwing a signal the loop (or the executor) catches. */
+class SignalEvaluator extends Evaluator {
+	public eval (context: Context): any {
+		switch (this.operand.type) {
+		case OperandType.Break: throw new BreakSignal()
+		case OperandType.Continue: throw new ContinueSignal()
+		default: throw new ReturnSignal(this.operand.children.length > 0 ? this.operand.children[0].eval(context) : null)
+		}
+	}
+
+	public async evalAsync (context: Context): Promise<any> {
+		if (this.operand.type === OperandType.Return) {
+			throw new ReturnSignal(this.operand.children.length > 0 ? await this.operand.children[0].evalAsync(context) : null)
+		}
+		return this.eval(context)
 	}
 }
 
 class BreakEvaluatorBuilder implements EvaluatorBuilder {
 	build (operand:Operand): IEvaluator {
-		return new NotImplementedEvaluator(operand)
+		return new SignalEvaluator(operand)
 	}
 }
 
 class ContinueEvaluatorBuilder implements EvaluatorBuilder {
 	build (operand:Operand): IEvaluator {
-		return new NotImplementedEvaluator(operand)
+		return new SignalEvaluator(operand)
 	}
 }
 
@@ -481,13 +539,65 @@ class FuncEvaluatorBuilder implements EvaluatorBuilder {
 
 class ReturnEvaluatorBuilder implements EvaluatorBuilder {
 	build (operand:Operand): IEvaluator {
-		return new NotImplementedEvaluator(operand)
+		return new SignalEvaluator(operand)
+	}
+}
+
+/** What `throw` raises: an Error as is; anything else as an Error with that message (objects keep the value in `value`). */
+const toError = (value: any): Error => {
+	if (value instanceof Error) return value
+	const error: any = new Error(typeof value === 'string' ? value : JSON.stringify(value))
+	error.value = value
+	return error
+}
+
+class ThrowEvaluator extends Evaluator {
+	public eval (context: Context): any {
+		throw toError(this.operand.children[0].eval(context))
+	}
+
+	public async evalAsync (context: Context): Promise<any> {
+		throw toError(await this.operand.children[0].evalAsync(context))
+	}
+}
+
+/** try { … } catch (e) { … }: the catch receives the Error; return/break/continue go through. */
+class TryEvaluator extends Evaluator {
+	public eval (context: Context): any {
+		try {
+			return this.operand.children[0].eval(context)
+		} catch (error) {
+			if (isControlSignal(error)) throw error
+			const catchBlock = this.setCatch(context, error)
+			return catchBlock ? catchBlock.eval(context) : null
+		}
+	}
+
+	public async evalAsync (context: Context): Promise<any> {
+		try {
+			return await this.operand.children[0].evalAsync(context)
+		} catch (error) {
+			if (isControlSignal(error)) throw error
+			const catchBlock = this.setCatch(context, error)
+			return catchBlock ? await catchBlock.evalAsync(context) : null
+		}
+	}
+
+	/** Sets the catch variable and returns the catch block (undefined without catch). */
+	private setCatch (context: Context, error: any): Operand | undefined {
+		const catchNode = this.operand.children.find(p => p.type === OperandType.Catch)
+		if (!catchNode) return undefined
+		if (catchNode.children.length > 1) {
+			context.data.set(catchNode.children[0].name, error)
+			return catchNode.children[1]
+		}
+		return catchNode.children[0]
 	}
 }
 
 class TryEvaluatorBuilder implements EvaluatorBuilder {
 	build (operand:Operand): IEvaluator {
-		return new NotImplementedEvaluator(operand)
+		return new TryEvaluator(operand)
 	}
 }
 
@@ -499,7 +609,7 @@ class CatchEvaluatorBuilder implements EvaluatorBuilder {
 
 class ThrowEvaluatorBuilder implements EvaluatorBuilder {
 	build (operand:Operand): IEvaluator {
-		return new NotImplementedEvaluator(operand)
+		return new ThrowEvaluator(operand)
 	}
 }
 

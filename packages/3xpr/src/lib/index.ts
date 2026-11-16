@@ -1,4 +1,4 @@
-import { Parameter, ActionObserver } from './shared/domain'
+import { Parameter, ActionObserver, EvalOptions } from './shared/domain'
 import { ExprH3lp } from './shared/infrastructure'
 import { ExpressionsBuilder } from './expression/infrastructure/expressionsBuilder'
 import { typeH3lp } from 'typ3s'
@@ -31,12 +31,12 @@ export const parameters = (expression: string): Parameter[] => {
  * @param data Data with variables
  * @returns Result of the evaluate expression
  */
-export const evaluate = (expression: string, data?: any): any => {
-	return expressions.eval(expression, data)
+export const evaluate = (expression: string, data?: any, options?: EvalOptions): any => {
+	return expressions.eval(expression, data, options)
 }
 
-export const evalAsync = (expression: string, data?: any): Promise<any> => {
-	return expressions.evalAsync(expression, data)
+export const evalAsync = (expression: string, data?: any, options?: EvalOptions): Promise<any> => {
+	return expressions.evalAsync(expression, data, options)
 }
 
 export const subscribe = (observer:ActionObserver):void => {

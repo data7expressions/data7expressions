@@ -10,6 +10,8 @@ export class Parser {
 	private doubleOperators: string[]
 	private tripleOperators: string[]
 	private assignmentOperators: string[]
+	/** End character consumed by the last getExpression (";", "}", …), null if it ended without one */
+	private lastBreak: string | null = null
 
 	constructor (private readonly model: ModelService, private readonly expression: [string, number, number][]) {
 		// this.model = model
@@ -57,9 +59,7 @@ export class Parser {
 				operand1 = this.getOperand()
 				operator = this.getOperator()
 				if (!operator || _break.includes(this.current)) {
-					if (_break.includes(this.current)) {
-						this.index += 1
-					}
+					this.consumeBreak(_break)
 					expression = operand1
 					isBreak = true
 					break
@@ -69,9 +69,7 @@ export class Parser {
 			const nextOperator = this.getOperator()
 			if (operator && operand1) {
 				if (!nextOperator || _break.includes(this.current)) {
-					if (_break.includes(this.current)) {
-						this.index += 1
-					}
+					this.consumeBreak(_break)
 					expression = new Operand(this.pos(operator.length), operator, OperandType.Operator, [operand1, operand2])
 					isBreak = true
 					break
@@ -86,10 +84,22 @@ export class Parser {
 				}
 			}
 		}
-		if (!isBreak && operand1 && operand2) {
-			expression = new Operand(pos, operator, OperandType.Operator, [operand1, operand2])
+		if (!isBreak) {
+			this.lastBreak = null
+			if (operand1 && operand2) {
+				expression = new Operand(pos, operator, OperandType.Operator, [operand1, operand2])
+			}
 		}
 		return expression as Operand
+	}
+
+	/** Consumes the end character of an expression, if it's there, and remembers it (getBlock needs to know). */
+	private consumeBreak (_break: string): void {
+		this.lastBreak = null
+		if (_break.includes(this.current)) {
+			this.lastBreak = this.current
+			this.index += 1
+		}
 	}
 
 	private getOperand (): Operand {
@@ -432,7 +442,12 @@ export class Parser {
 	}
 
 	private getObject (pos:Position): Operand {
-		const attributes = []
+		const attributes: Operand[] = []
+		if (this.current === '}') {
+			// empty object: {}
+			this.index += 1
+			return new Operand(pos, 'obj', OperandType.Obj, attributes)
+		}
 		while (true) {
 			let name = null
 			if (this.current === '"' || this.current === '\'') {
@@ -458,8 +473,18 @@ export class Parser {
 		const lines = []
 		while (true) {
 			const line = this.getExpression(undefined, undefined, ';}')
+			const consumed = this.lastBreak
 			if (line != null) {
 				lines.push(line)
+			}
+			if (line != null && consumed === null && this.endsWithBlock(line)) {
+				// the "}" just read closes the statement's own block (if, for, while, ...), not this one
+				if (this.current === ';') this.index += 1
+				if (this.current === '}') {
+					this.index += 1
+					break
+				}
+				continue
 			}
 			if (this.offset(-1) === ';' && this.current === '}') {
 				this.index += 1
@@ -472,6 +497,10 @@ export class Parser {
 		return new Operand(blockPos, 'block', OperandType.Block, lines)
 	}
 
+	private endsWithBlock (operand: Operand): boolean {
+		return [OperandType.If, OperandType.For, OperandType.ForIn, OperandType.While, OperandType.Switch, OperandType.Try].includes(operand.type)
+	}
+
 	private getControlBlock (): Operand {
 		if (this.current === '{') {
 			this.index += 1
@@ -482,6 +511,10 @@ export class Parser {
 	}
 
 	private getReturn (pos:Position): Operand {
+		if (this.current === ' ') this.index += 1
+		if (this.end || this.current === ';' || this.current === '}') {
+			return new Operand(pos, 'return', OperandType.Return, [])
+		}
 		const value = this.getExpression(undefined, undefined, ';')
 		return new Operand(pos, 'return', OperandType.Return, [value])
 	}
@@ -509,6 +542,7 @@ export class Parser {
 	}
 
 	private getThrow (pos:Position): Operand {
+		if (this.current === ' ') this.index += 1
 		const exception = this.getExpression(undefined, undefined, ';')
 		return new Operand(pos, 'throw', OperandType.Throw, [exception])
 	}
@@ -520,9 +554,10 @@ export class Parser {
 		const block = this.getControlBlock()
 		children.push(block)
 
-		while (this.nextIs('elseif(')) {
+		// "else if(" keeps its space after normalizing (between alphanumerics); "elseif(" is accepted too
+		while (this.nextIs('elseif(') || this.nextIs('else if(')) {
 			const elseIfPos = this.pos()
-			this.index += 'elseif('.length
+			this.index += this.nextIs('elseif(') ? 'elseif('.length : 'else if('.length
 			const condition = this.getExpression(undefined, undefined, ')')
 			const elseIfBlock = this.getControlBlock()
 			const elseIfNode = new Operand(elseIfPos, 'elseif', OperandType.ElseIf, [condition, elseIfBlock])

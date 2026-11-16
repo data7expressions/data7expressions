@@ -36,8 +36,8 @@ export class TypeServiceImpl implements TypeService {
 			operand.type === OperandType.Template ||
 			operand.type === OperandType.Env ||
 			operand.type === OperandType.Default ||
-			operand.type === OperandType.Return ||
-			operand.type === OperandType.Break) {
+			operand.type === OperandType.Break ||
+			operand.type === OperandType.Continue) {
 			return
 		}
 		if (operand.type === OperandType.List) {
@@ -59,7 +59,11 @@ export class TypeServiceImpl implements TypeService {
 			operand.type === OperandType.ForIn ||
 			operand.type === OperandType.While ||
 			operand.type === OperandType.Switch ||
-			operand.type === OperandType.Case) {
+			operand.type === OperandType.Case ||
+			operand.type === OperandType.Return ||
+			operand.type === OperandType.Throw ||
+			operand.type === OperandType.Try ||
+			operand.type === OperandType.Catch) {
 			this.solveAny(operand)
 		} else {
 			throw new Error(`Type: ${operand.type} name: ${operand.name} not supported`)
@@ -79,7 +83,14 @@ export class TypeServiceImpl implements TypeService {
 			operand.type === OperandType.ForIn ||
 			operand.type === OperandType.While ||
 			operand.type === OperandType.Switch ||
-			operand.type === OperandType.Case) {
+			operand.type === OperandType.Case ||
+			operand.type === OperandType.Default ||
+			operand.type === OperandType.Return ||
+			operand.type === OperandType.Throw ||
+			operand.type === OperandType.Try ||
+			operand.type === OperandType.Catch ||
+			operand.type === OperandType.Break ||
+			operand.type === OperandType.Continue) {
 			return
 		}
 		if (operand.type === OperandType.List) {
