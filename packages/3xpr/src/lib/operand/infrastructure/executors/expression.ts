@@ -320,16 +320,18 @@ class IfEvaluatorBuilder implements EvaluatorBuilder {
 }
 
 class SwitchEvaluator extends Evaluator {
+	// Only the matching case runs (no fall-through); `break` inside it just ends the switch.
 	public eval (context: Context): any {
 		const value = this.operand.children[0].eval(context)
 		for (let i = 1; i < this.operand.children.length; i++) {
 			const option = this.operand.children[i]
-			if (option.type === OperandType.Case) {
-				if (option.name === value) {
+			if ((option.type === OperandType.Case && option.name === value) || option.type === OperandType.Default) {
+				try {
 					return option.children[0].eval(context)
+				} catch (error) {
+					if (error instanceof BreakSignal) return null
+					throw error
 				}
-			} else if (option.type === OperandType.Default) {
-				return option.children[0].eval(context)
 			}
 		}
 	}
@@ -338,12 +340,13 @@ class SwitchEvaluator extends Evaluator {
 		const value = await this.operand.children[0].evalAsync(context)
 		for (let i = 1; i < this.operand.children.length; i++) {
 			const option = this.operand.children[i]
-			if (option.type === OperandType.Case) {
-				if (option.name === value) {
+			if ((option.type === OperandType.Case && option.name === value) || option.type === OperandType.Default) {
+				try {
 					return await option.children[0].evalAsync(context)
+				} catch (error) {
+					if (error instanceof BreakSignal) return null
+					throw error
 				}
-			} else if (option.type === OperandType.Default) {
-				return await option.children[0].evalAsync(context)
 			}
 		}
 	}

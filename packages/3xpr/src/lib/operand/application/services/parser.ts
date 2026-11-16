@@ -580,13 +580,18 @@ export class Parser {
 		let next = this.nextIs('case') ? 'case' : this.nextIs('default:') ? 'default:' : ''
 		while (next === 'case') {
 			this.index += 'case'.length
-			let compare: string
+			// "case 1:" keeps its space after normalizing (between alphanumerics)
+			if (this.current === ' ') this.index += 1
+			let compare: string | number
 			if (this.current === '\'' || this.current === '"') {
 				const char = this.current
 				this.index += 1
 				compare = this.getString(char)
 			} else {
 				compare = this.getValue()
+				// an unquoted number is compared as a number
+				if (h3lp.val.isIntegerFormat(compare)) compare = parseInt(compare)
+				else if (h3lp.val.isDecimalFormat(compare)) compare = parseFloat(compare)
 			}
 			const caseNode = new Operand(this.pos(), compare, OperandType.Case)
 			const block = new Operand(this.pos(), 'block', OperandType.Block)

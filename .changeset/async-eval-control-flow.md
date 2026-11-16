@@ -11,7 +11,8 @@
   literals (also inside an assignment), in `else if` conditions, and when the function has no async arguments.
 - An async function is never run while the expression is being built: with constant arguments it used to run once at
   build time and its promise was cached as a constant.
-- `throw`, `try`/`catch`, `return`, `break` and `continue` are implemented (`eval` and `evalAsync`).
+- `throw`, `try`/`catch`, `return`, `break` and `continue` are implemented (`eval` and `evalAsync`). `break` inside a
+  `switch` ends it, and `case 1:` (an unquoted number) is compared as a number — both failed before.
 - `now()`, `today()`, `curTime()`, `unixTimestamp()` and `age()` are no longer folded into constants (they returned the
   same value on every evaluation).
 - New `options` argument on `eval`, `evalAsync` and `execute`: `{ env: false }` refuses `$VAR` and keeps templates

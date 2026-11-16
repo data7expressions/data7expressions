@@ -226,3 +226,62 @@ describe('parser: statements after a block inside a block', () => {
 		expect(expressions.eval('if (n > 5) { c = 1; } elseif (n == 1) { c = 2; } c', { n: 1 })).toBe(2)
 	})
 })
+
+describe('control flow edge cases (eval and evalAsync give the same result)', () => {
+	const both = async (expression: string, data: any = {}): Promise<any> => {
+		const syncResult = expressions.eval(expression, JSON.parse(JSON.stringify(data)))
+		const asyncResult = await expressions.evalAsync(expression, JSON.parse(JSON.stringify(data)))
+		expect(asyncResult).toEqual(syncResult)
+		return syncResult
+	}
+
+	test('switch with break and numeric cases; no fall-through', async () => {
+		const expression = 'switch (x) { case 1: r = "one"; break; case 2: r = "two"; break; default: r = "other"; } r'
+		expect(await both(expression, { x: 1 })).toBe('one')
+		expect(await both(expression, { x: 2 })).toBe('two')
+		expect(await both(expression, { x: 9 })).toBe('other')
+		expect(await both('switch (x) { case "a": r = "A"; case "b": r = "B"; default: r = "o"; } r', { x: 'a' })).toBe('A')
+	})
+
+	test('break inside a switch inside a loop ends the switch, not the loop', async () => {
+		expect(await both('n = 0; for (i = 0; i < 3; i += 1) { switch (i) { case 1: break; default: n += 1; } } n')).toBe(2)
+	})
+
+	test('break ends only the inner loop', async () => {
+		expect(await both('n = 0; for (i = 0; i < 3; i += 1) { for (j = 0; j < 3; j += 1) { if (j == 1) { break; } n += 1; } } n')).toBe(3)
+	})
+
+	test('return inside for and for in', async () => {
+		expect(await both('for (i = 0; i < 5; i += 1) { if (i == 2) { return i * 10; } } "end"')).toBe(20)
+		expect(await both('for (p in list) { if (p == 3) { return p; } } -1', { list: [1, 2, 3, 4] })).toBe(3)
+	})
+
+	test('try without catch, catch without variable, rethrow from catch', async () => {
+		expect(await both('try { throw "x"; } r = "after"; r')).toBe('after')
+		expect(await both('try { throw "x"; } catch { r = "caught"; } r')).toBe('caught')
+		expect(await both('try { try { throw "inner"; } catch (e) { throw "outer " + e.message; } } catch (e2) { r = e2.message; } r')).toBe('outer inner')
+	})
+})
+
+describe('async: short-circuit and loops with async calls', () => {
+	test('&& and || do not call the right side when they do not need it', async () => {
+		expect(await expressions.evalAsync('r = false && test.exec("never", {}); r')).toBe(false)
+		expect(await expressions.evalAsync('r = true || test.exec("never", {}); r')).toBe(true)
+		expect(log).toEqual([])
+		expect((await expressions.evalAsync('r = true && test.exec("yes", {}); r')).id).toBe('yes-id')
+	})
+
+	test('async call in a while condition', async () => {
+		expect(await expressions.evalAsync('i = 0; while (test.plusOne(i) < 3) { i += 1; } i')).toBe(2)
+	})
+
+	test('an error inside for in stops the loop', async () => {
+		await expect(expressions.evalAsync('for (p in list) { test.exec(p, {}); } "done"', { list: ['a', 'fail1', 'b'] })).rejects.toThrow(/^failed fail1$/)
+		await sleep(20)
+		expect(log).toEqual(['a', 'fail1'])
+	})
+
+	test('map then filter over async results', async () => {
+		expect(await expressions.evalAsync('list.map(p => test.exec(p, {}).id).filter(p => p != "b-id")', { list: ['a', 'b', 'c'] })).toEqual(['a-id', 'c-id'])
+	})
+})
