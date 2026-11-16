@@ -409,7 +409,11 @@ export class Parser {
 		const buff = []
 		while (!this.end) {
 			if (this.current === char) {
-				if (!((this.index + 1 < this.length && this.offset(1) === char) || (this.offset(-1) === char))) { break }
+				// a doubled quote is an escape; the previous quote only counts when it is part of the string (not the
+				// opening quote: "" is an empty string)
+				const escapedByNext = this.index + 1 < this.length && this.offset(1) === char
+				const escapedByPrevious = buff.length > 0 && buff[buff.length - 1] === char && this.offset(-1) === char
+				if (!(escapedByNext || escapedByPrevious)) { break }
 			}
 			buff.push(this.current)
 			this.index += 1
