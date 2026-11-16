@@ -1,5 +1,5 @@
 import { Schema as SchemaBase } from 'schema-manager'
-/* eslint-disable @typescript-eslint/ban-types */
+/* eslint-disable @typescript-eslint/no-unsafe-function-type */
 export enum PropertyType {
 	null = 'null',
 	any = 'any',
@@ -70,7 +70,7 @@ export interface Schema extends SchemaBase {
 	maxItems?: number
 	minItems?: number
 	uniqueItems?: boolean
-	contains?:Schema | Boolean // In process
+	contains?:Schema | boolean // In process
 	maxContains?: number // In process
 	minContains?: number
 	const?:any // In process

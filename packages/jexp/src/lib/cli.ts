@@ -9,7 +9,7 @@ const to = (result:any, options?:any, extension?:string) : any => {
 	const forceJson = options ? options.output === 'json' : undefined
 	const forceYaml = options ? options.output === 'yaml' : undefined
 	const beautiful = options && options.beautiful !== undefined ? options.beautiful : false
-	if (forceYaml || (!forceJson && extension && ['.yaml', 'yml'].includes(extension))) {
+	if (forceYaml || (!forceJson && extension && ['.yaml', '.yml'].includes(extension))) {
 		return yaml.dump(result)
 	} else {
 		const formatted = beautiful ? JSON.stringify(result, null, 2) : JSON.stringify(result)
@@ -30,7 +30,7 @@ const getSource = async (source:any) : Promise<SourceInfo> => {
 		info.data = Helper.utils.tryParse(source)
 	} else {
 		info.extension = path.extname(source)
-		if (!['.json', '.yaml', 'yml'].includes(info.extension)) {
+		if (!['.json', '.yaml', '.yml'].includes(info.extension)) {
 			throw Error(`extension ${info.extension} not supported `)
 		}
 		const content = await Helper.fs.read(source)
@@ -40,7 +40,8 @@ const getSource = async (source:any) : Promise<SourceInfo> => {
 		if (info.extension === 'json') {
 			info.data = Helper.utils.tryParse(content)
 		} else {
-			info.data = yaml.load(content)
+			// js-yaml 5 throws on a file without any document (empty or only comments): keep it as "no data"
+			info.data = yaml.loadAll(content).length === 0 ? undefined : yaml.load(content)
 		}
 	}
 	if (info.data === null || info.data === undefined) {

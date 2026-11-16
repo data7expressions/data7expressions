@@ -80,7 +80,7 @@ export class Utils implements IUtils {
 		return hash
 	}
 
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	public isAsync (func:Function): boolean {
 		// info: https://stackoverflow.com/questions/38508420/how-to-know-if-a-function-is-async
 		const string = func.toString().trim()

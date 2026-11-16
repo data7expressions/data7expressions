@@ -4,7 +4,7 @@ export class ExpressionHelper {
 	// eslint-disable-next-line no-useless-constructor
 	constructor (private readonly str:IStringHelper) {}
 
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	public clearLambda (func:Function):string {
 		let str = func.toString().trim()
 		let index = str.indexOf('=>') + 2

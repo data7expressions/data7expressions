@@ -12,7 +12,7 @@ export class ExpressionConvertFunction implements ExpressionConverter {
 	 * @param lambda lambda expression
 	 * @returns Expression manager
 	 */
-	// eslint-disable-next-line @typescript-eslint/ban-types
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	public convert (func: Function): [string, any] {
 		if (!func) {
 			throw new Error('empty lambda function}')

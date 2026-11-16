@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/ban-types */
+/* eslint-disable @typescript-eslint/no-unsafe-function-type */
 import { OperatorMetadata, OperatorAdditionalInfo, FunctionAdditionalInfo, PrototypeEvaluator } from '../../operand/domain'
 import { Sing, Format, Parameter } from '../../shared/domain'
 import { Library, ModelService } from '../domain'
@@ -248,6 +248,9 @@ export class ModelServiceImpl implements ModelService {
 	}
 
 	private getSing (sing:string): Sing {
+		if (typeof sing !== 'string' || !sing.includes('(') || !sing.includes(')')) {
+			throw new Error(`invalid signature "${sing}": expected name(param:type, ...):returnType`)
+		}
 		const buffer = Array.from(sing)
 		const length = buffer.length
 		let index = 0
