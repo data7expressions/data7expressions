@@ -1,5 +1,39 @@
 # Changelog
 
+## 5.1.0
+
+### Minor Changes
+
+- f3cfa0f: `evalAsync` can now run expressions with side effects (scripts that call async functions):
+
+  - The statements of a block run one after the other (they ran concurrently with `Promise.all`): each statement sees
+    the variables set by the previous ones, the block returns its last value (it returned an array), and an error stops
+    it — the next statements no longer run after the promise rejected.
+  - Async calls are awaited everywhere: as arguments of another function, in properties (`f().id`), in object and list
+    literals (also inside an assignment), in `else if` conditions, and when the function has no async arguments.
+  - An async function is never run while the expression is being built: with constant arguments it used to run once at
+    build time and its promise was cached as a constant.
+  - `throw`, `try`/`catch`, `return`, `break` and `continue` are implemented (`eval` and `evalAsync`). `break` inside a
+    `switch` ends it, and `case 1:` (an unquoted number) is compared as a number — both failed before.
+  - `now()`, `today()`, `curTime()`, `unixTimestamp()` and `age()` are no longer folded into constants (they returned the
+    same value on every evaluation).
+  - New `options` argument on `eval`, `evalAsync` and `execute`: `{ env: false }` refuses `$VAR` and keeps templates
+    from reading `process.env`, for expressions written by untrusted clients.
+  - Parser: `{}` (empty object), `else if (` with a space, `return value` / `return`, and a statement ending in a block
+    (`if`, `for`, `while`, …) followed by more statements inside a block.
+
+### Patch Changes
+
+- 22854ec: Dependency updates: `js-yaml` 5 (config-extends, jexp), `glob` 13 (jemv, dev), `@typescript-eslint` 8.72, `@types/node`
+  26, `typescript` 5.9 where it was pinned to 5.3/5.4, `@changesets/cli` 2.31.1.
+
+  - jexp: `require('jexp')` crashed (3xpr looped forever on its function signatures without parameters); the functions
+    now have full signatures. A YAML source without any document (empty or only comments) answers "can not parse
+    content" again (js-yaml 5 throws on it), and `.yml` sources are accepted (the extension was compared without the dot).
+  - 3xpr: `addFunction`/`addOperator` with a malformed signature fails with a clear error instead of looping forever.
+  - jemv: `contains` is typed `Schema | boolean` (was the `Boolean` wrapper type).
+  - config-extends: same output with js-yaml 5 (checked on lambdaorm's dialect configs).
+
 ## 5.0.0
 
 ### Major Changes
