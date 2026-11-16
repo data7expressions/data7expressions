@@ -1,11 +1,11 @@
 import { OperandFacade } from '../../operand/domain'
 import { ModelService } from '../../model/domain'
-import { ActionObserver } from '../../shared/domain'
+import { ActionObserver, EvalOptions } from '../../shared/domain'
 
 export interface Executor {
-	eval (expression: string, data?: any): any
-	evalAsync (expression: string, data?: any): Promise<any>
-	execute (task: string, data?: any): Promise<any>
+	eval (expression: string, data?: any, options?: EvalOptions): any
+	evalAsync (expression: string, data?: any, options?: EvalOptions): Promise<any>
+	execute (task: string, data?: any, options?: EvalOptions): Promise<any>
 }
 
 export interface ExpressionListener {

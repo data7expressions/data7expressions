@@ -22,7 +22,8 @@ export class OperandReduce {
 				const funcName = names[names.length - 1]
 				funcMetadata = this.model.getFunction(funcName)
 			}
-			if (funcMetadata && funcMetadata.deterministic) {
+			// an async function has side effects (e.g. orm.execute): never run it while building the expression
+			if (funcMetadata && funcMetadata.deterministic && !funcMetadata.async) {
 				return this.reduceOperand(operand)
 			}
 		}

@@ -1,5 +1,5 @@
 import { ModelService, Library } from '../../model/domain'
-import { Data, Operand, Context, Parameter, Format, ActionObserver } from '../../shared/domain'
+import { Data, Operand, Context, Parameter, Format, ActionObserver, EvalOptions } from '../../shared/domain'
 import { OperatorMetadata, FunctionAdditionalInfo, OperatorAdditionalInfo, ConstBuilder, OperandFacade, OperandBuilder } from '../../operand/domain'
 import { ExpressionConvert, ExpressionConverter, Executor, ExpressionListener, Expressions } from '../domain'
 
@@ -153,20 +153,25 @@ export class ExpressionsImpl implements Expressions {
 	 * Evaluate and solve expression
 	 * @param expression  string expression
 	 * @param data Data with variables
+	 * @param options Options of this evaluation (e.g. `{ env: false }`: no access to environment variables)
 	 * @returns Result of the evaluate expression
 	 */
-	public eval (expression: string, data?: any): any {
-		const context = new Context(new Data(data))
+	public eval (expression: string, data?: any, options?: EvalOptions): any {
+		const context = new Context(new Data(data), undefined, undefined, options)
 		return this.executor.eval(expression, context)
 	}
 
-	public evalAsync (expression: string, data: any = {}): Promise<any> {
-		const context = new Context(new Data(data))
+	/**
+	 * Evaluate an expression that calls async functions: statements run one after the other, each call is awaited,
+	 * and an error (or `throw`) rejects the promise without running the next statements.
+	 */
+	public evalAsync (expression: string, data: any = {}, options?: EvalOptions): Promise<any> {
+		const context = new Context(new Data(data), undefined, undefined, options)
 		return this.executor.evalAsync(expression, context)
 	}
 
-	public execute (task: string, data: any = {}): Promise<any> {
-		const context = new Context(new Data(data))
+	public execute (task: string, data: any = {}, options?: EvalOptions): Promise<any> {
+		const context = new Context(new Data(data), undefined, undefined, options)
 		return this.executor.execute(task, context)
 	}
 

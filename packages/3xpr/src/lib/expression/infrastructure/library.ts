@@ -313,12 +313,12 @@ export class CoreLibrary implements Library {
 		model.addFunction('curTime():time', ():string => {
 			const d = new Date()
 			return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`
-		}, { description: 'Current time' })
+		}, { deterministic: false, description: 'Current time' })
 		model.addFunction('today():date', ():string => {
 			const d = new Date()
 			return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-		}, { description: 'Current date' })
-		model.addFunction('now():dateTime', ():string => new Date().toISOString(), { description: 'Current date time' })
+		}, { deterministic: false, description: 'Current date' })
+		model.addFunction('now():dateTime', ():string => new Date().toISOString(), { deterministic: false, description: 'Current date time' })
 		model.addFunction('time(value: string):time', (value: string):string => {
 			const d = new Date(value)
 			return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`
@@ -515,7 +515,7 @@ export class CoreLibrary implements Library {
 			const d = new Date(year, 0, dayOfYear)
 			return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 		}, { description: 'Create date from year and day-of-year' })
-		model.addFunction('unixTimestamp(date?:dateTime):integer', (date?:string):number => Math.floor((date ? new Date(date) : new Date()).getTime() / 1000), { description: 'Unix timestamp in seconds' })
+		model.addFunction('unixTimestamp(date?:dateTime):integer', (date?:string):number => Math.floor((date ? new Date(date) : new Date()).getTime() / 1000), { deterministic: false, description: 'Unix timestamp in seconds' })
 		model.addFunction('fromUnixTime(ts:integer):dateTime', (ts:number):string => new Date(ts * 1000).toISOString(), { description: 'Date from Unix timestamp' })
 		model.addFunction('age(date1:dateTime,date2?:dateTime):string', (date1:string, date2?:string):string => {
 			const d1 = new Date(date1); const d2 = date2 ? new Date(date2) : new Date()
@@ -525,7 +525,7 @@ export class CoreLibrary implements Library {
 			if (days < 0) { months--; days += 30 }
 			if (months < 0) { years--; months += 12 }
 			return `${years} years ${months} months ${days} days`
-		}, { description: 'Age between two dates as text' })
+		}, { deterministic: false, description: 'Age between two dates as text' })
 	}
 
 	private arrayFunctions (model: ModelService): void {

@@ -38,6 +38,7 @@ export enum OperandType
 export interface IEvaluator {
 	eval(context: Context): any
 	evalAsync(context: Context): Promise<any>
+	isAsync?(): boolean
 }
 
 export class Operand {
@@ -61,6 +62,10 @@ export class Operand {
 	}
 
 	public isAsync (): boolean {
+		// the evaluator knows (e.g. a call to an async function without async arguments)
+		if (this.evaluator && this.evaluator.isAsync) {
+			return this.evaluator.isAsync()
+		}
 		return this.children.some(p => p.isAsync())
 	}
 

@@ -82,18 +82,38 @@ export class Token {
 	}
 }
 
+/** Options of one evaluation (eval, evalAsync, execute). */
+export interface EvalOptions {
+	/** false: `$VAR` fails and templates don't read process.env (expressions written by untrusted clients). Default true */
+	env?: boolean
+}
+
 export class Context {
 	public data:Data
 	public token: Token
 	// eslint-disable-next-line no-use-before-define
 	public parent?: Context
-	constructor (data?:Data, token?:Token, parent?:Context) {
+	public options: EvalOptions
+	// eslint-disable-next-line no-use-before-define
+	constructor (data?:Data, token?:Token, parent?:Context, options?:EvalOptions) {
 		this.data = data || new Data({})
 		this.token = token || new Token()
 		this.parent = parent
+		this.options = options || (parent ? parent.options : {})
 	}
 
 	public newContext ():Context {
-		return new Context(this.data.newData(), this.token, this)
+		return new Context(this.data.newData(), this.token, this, this.options)
 	}
 }
+
+/** Control flow of `return`, `break` and `continue`: thrown by their evaluators, caught by the loop or the executor. */
+export class ReturnSignal {
+	// eslint-disable-next-line no-useless-constructor
+	public constructor (public readonly value: any) {}
+}
+export class BreakSignal {}
+export class ContinueSignal {}
+
+export const isControlSignal = (value: any): boolean =>
+	value instanceof ReturnSignal || value instanceof BreakSignal || value instanceof ContinueSignal
