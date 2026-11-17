@@ -1,5 +1,5 @@
 ---
-"3xpr": patch
+"3xpr": minor
 ---
 
 Export `ExpressionsBuilder`: an application can build its own `Expressions` instance (with its own functions) instead of
