@@ -86,6 +86,16 @@ export class Token {
 export interface EvalOptions {
 	/** false: `$VAR` fails and templates don't read process.env (expressions written by untrusted clients). Default true */
 	env?: boolean
+	/**
+	 * Max loop iterations (`while`, `for`, `for … in`) of the whole evaluation, all loops together. When passed, the
+	 * evaluation fails. Default: no limit. Guards against `while (true) {}` in expressions written by clients.
+	 */
+	maxIterations?: number
+	/**
+	 * When `aborted` becomes true (e.g. an AbortController's signal) the next loop iteration fails: a caller's timeout
+	 * stops the evaluation. evalAsync yields to the event loop every 1000 iterations so that a timer can fire.
+	 */
+	signal?: { aborted: boolean }
 }
 
 export class Context {
@@ -94,12 +104,34 @@ export class Context {
 	// eslint-disable-next-line no-use-before-define
 	public parent?: Context
 	public options: EvalOptions
+	/** Loop iterations of the whole evaluation (shared with the child contexts) */
+	private readonly counter: { iterations: number }
 	// eslint-disable-next-line no-use-before-define
 	constructor (data?:Data, token?:Token, parent?:Context, options?:EvalOptions) {
 		this.data = data || new Data({})
 		this.token = token || new Token()
 		this.parent = parent
 		this.options = options || (parent ? parent.options : {})
+		this.counter = parent ? parent.counter : { iterations: 0 }
+	}
+
+	/** Called by the loops on each iteration: fails past `maxIterations` or when `signal` was aborted. */
+	public iterate (): void {
+		if (this.options.signal && this.options.signal.aborted) {
+			throw new Error('evaluation aborted')
+		}
+		this.counter.iterations++
+		if (this.options.maxIterations !== undefined && this.counter.iterations > this.options.maxIterations) {
+			throw new Error(`the evaluation passed ${this.options.maxIterations} loop iterations (maxIterations)`)
+		}
+	}
+
+	/** iterate(), and every 1000 iterations a pause so that timers and I/O run (an aborting timeout can fire). */
+	public async iterateAsync (): Promise<void> {
+		this.iterate()
+		if (this.counter.iterations % 1000 === 0) {
+			await new Promise(resolve => setTimeout(resolve, 0))
+		}
 	}
 
 	public newContext ():Context {
