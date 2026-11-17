@@ -149,6 +149,8 @@ export class TypeServiceImpl implements TypeService {
 
 	protected solveArray (array: Operand): void {
 		if (array.children === undefined || array.children.length === 0) {
+			// an empty list: [] — its items can be anything
+			array.returnType = Type.List(Type.any)
 			return
 		}
 		this.solveType(array.children[0])
@@ -261,6 +263,9 @@ export class TypeServiceImpl implements TypeService {
 	}
 
 	protected solveTemplateArray (array: Operand): void {
+		if (array.children === undefined || array.children.length === 0) {
+			return
+		}
 		const beforeType = array.children[0].returnType
 		this.solveTemplate(array.children[0])
 		if (array.children[0].returnType && array.children[0].returnType !== beforeType) {

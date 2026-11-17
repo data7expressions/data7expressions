@@ -215,8 +215,14 @@ export class Parser {
 			operand = this.getObject(pos)
 		} else if (char === '[') {
 			this.index += 1
-			const elements = this.getArgs(']')
-			operand = new Operand(pos, 'array', OperandType.List, elements)
+			if (!this.end && this.current === ']') {
+				// empty list: []
+				this.index += 1
+				operand = new Operand(pos, 'array', OperandType.List, [])
+			} else {
+				const elements = this.getArgs(']')
+				operand = new Operand(pos, 'array', OperandType.List, elements)
+			}
 		} else if (char === '$') {
 			let variableName: string
 			if (this.offset(1) === '{') {
@@ -269,22 +275,22 @@ export class Parser {
 					// .xxx.xxx[x]
 					const property = new Operand(pos, name, OperandType.Property, [operand])
 					const idx = this.getExpression(undefined, undefined, ']')
-					return new Operand(pos, '[]', OperandType.Operator, [property, idx])
+					return this.solveChain(new Operand(pos, '[]', OperandType.Operator, [property, idx]), pos)
 				} else {
 					// .xxx[x]
 					const property = new Operand(pos, name, OperandType.Property, [operand])
 					const idx = this.getExpression(undefined, undefined, ']')
-					return new Operand(pos, '[]', OperandType.Operator, [property, idx])
+					return this.solveChain(new Operand(pos, '[]', OperandType.Operator, [property, idx]), pos)
 				}
 			} else {
 				// .xxx
 				return new Operand(pos, name, OperandType.Property, [operand])
 			}
 		} else if (this.current === '[') {
-			// xxx[x][x] or xxx[x].xxx[x]
+			// xxx[x][x], xxx[x].xxx[x] or f(x)[x].xxx: the chain goes on after the index
 			this.index += 1
 			const idx = this.getExpression(undefined, undefined, ']')
-			return new Operand(pos, '[]', OperandType.Operator, [operand, idx])
+			return this.solveChain(new Operand(pos, '[]', OperandType.Operator, [operand, idx]), pos)
 		} else {
 			return operand
 		}
