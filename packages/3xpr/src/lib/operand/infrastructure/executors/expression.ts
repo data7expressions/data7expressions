@@ -364,6 +364,7 @@ class WhileEvaluator extends Evaluator {
 		const condition = this.operand.children[0]
 		const block = this.operand.children[1]
 		while (condition.eval(context)) {
+			context.iterate()
 			try {
 				lastValue = block.eval(context)
 			} catch (error) {
@@ -380,6 +381,7 @@ class WhileEvaluator extends Evaluator {
 		const condition = this.operand.children[0]
 		const block = this.operand.children[1]
 		while (await condition.evalAsync(context)) {
+			await context.iterateAsync()
 			try {
 				lastValue = await block.evalAsync(context)
 			} catch (error) {
@@ -406,6 +408,7 @@ class ForEvaluator extends Evaluator {
 		const increment = this.operand.children[2]
 		const block = this.operand.children[3]
 		for (initialize.eval(context); condition.eval(context); increment.eval(context)) {
+			context.iterate()
 			try {
 				lastValue = block.eval(context)
 			} catch (error) {
@@ -424,6 +427,7 @@ class ForEvaluator extends Evaluator {
 		const increment = this.operand.children[2]
 		const block = this.operand.children[3]
 		for (await initialize.evalAsync(context); await condition.evalAsync(context); await increment.evalAsync(context)) {
+			await context.iterateAsync()
 			try {
 				lastValue = await block.evalAsync(context)
 			} catch (error) {
@@ -450,6 +454,7 @@ class ForInEvaluator extends Evaluator {
 		const block = this.operand.children[2]
 		for (let i = 0; i < list.length; i++) {
 			const value = list[i]
+			context.iterate()
 			if (context) {
 				context.data.set(item.name, value)
 			}
@@ -471,6 +476,7 @@ class ForInEvaluator extends Evaluator {
 		const block = this.operand.children[2]
 		for (let i = 0; i < list.length; i++) {
 			const value = list[i]
+			await context.iterateAsync()
 			if (context) {
 				context.data.set(item.name, value)
 			}
