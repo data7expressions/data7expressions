@@ -1,5 +1,12 @@
 # expressions-test-suite
 
+## 2.0.5
+
+### Patch Changes
+
+- Updated dependencies [bbf6180]
+  - 3xpr@5.3.1
+
 ## 2.0.4
 
 ### Patch Changes

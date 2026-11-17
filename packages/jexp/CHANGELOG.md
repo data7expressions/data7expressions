@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.0.5
+
+### Patch Changes
+
+- Updated dependencies [bbf6180]
+  - 3xpr@5.3.1
+
 ## 5.0.4
 
 ### Patch Changes
