@@ -9,7 +9,11 @@
 |ltrim							|Remove leading chars																																											|
 |replace						|Searches a string for a specified value and returns a new string where the specified values are replaced	|
 |match							|Returns an array containing all matches, including capturing groups, or null if no matches are found			|
-|mask								|General-purpose function that mask parts of arbitrary strings based on position within the string				|
+|mask								|Mask sensitive data: a quarter of each side visible (3 at most), the rest *; less than 4 characters, all *	|
+|maskLeft						|Mask all but the last N characters																																			|
+|maskRight					|Mask all but the first N characters																																			|
+|maskEmail					|Mask an email: the first character of the user and the domain																										|
+|hash								|A token of a value: SHA-256 in hexadecimal, or HMAC-SHA256 with a key																						|
 |parse							|Parses a text string as JSON, optionally transforming the value produced by the parse.										|
 |rpad								|Pad the right-side of string																																							|
 |rtrim							|Remove trailing spaces																																										|
@@ -57,7 +61,7 @@ const context =
 |lpad(firstName,10,"_")																|'______Juan'															|
 |ltrim("  a  ")																				|'a  '																		|
 |replace(film,"a","*")																|'Est*ción centr*l'												|
-|mask(email)																					|'jlo*****com'														|
+|mask(email)																					|'jlo**********com'														|
 |rpad(firstName,10,"_")																|'Juan______'															|
 |rtrim("  a  ")																				|'  a'																		|
 |substr(film,1,3)																			|'st'																			|
@@ -254,11 +258,51 @@ const context =
 
 ### mask
 
-- description: General-purpose function that mask parts of arbitrary strings based on position within the string
+- description: Mask sensitive data: a quarter of each side visible (3 at most), the rest *; a value of less than 4
+  characters is all * (`mask("flavio@x.com")` → `fla******com`, `mask("123")` → `***`)
 - deterministic: true
 - return: string
 - params:
 	- value: string
+
+### maskLeft
+
+- description: Mask all but the last N characters (`maskLeft("4111111111111111", 4)` → `************1111`); a value
+  of N characters or less is all *
+- deterministic: true
+- return: string
+- params:
+	- value: string
+	- n: integer
+
+### maskRight
+
+- description: Mask all but the first N characters (`maskRight("Rita", 1)` → `R***`); a value of N characters or less
+  is all *
+- deterministic: true
+- return: string
+- params:
+	- value: string
+	- n: integer
+
+### maskEmail
+
+- description: Mask an email: the first character of the user and the domain (`maskEmail("flavio@x.com")` →
+  `f*****@x.com`); a value without a user is all *
+- deterministic: true
+- return: string
+- params:
+	- value: string
+
+### hash
+
+- description: A token of a value: SHA-256 in hexadecimal, or HMAC-SHA256 with a key (a dictionary of the possible
+  values doesn't reverse it)
+- deterministic: true
+- return: string
+- params:
+	- value: string
+	- key: string (optional)
 
 ### stringify
 

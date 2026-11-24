@@ -1,4 +1,4 @@
-import { createHash } from 'crypto'
+import { createHash, createHmac } from 'crypto'
 import { Context, Operand, OperandType, IEvaluator } from '../../shared/domain'
 import { ModelService, Library } from '../../model/domain'
 import { PrototypeEvaluator, OperandBuilder, OperandCloner } from '../../operand/domain'
@@ -241,16 +241,42 @@ export class CoreLibrary implements Library {
 		model.addFunction('test(value: string, regexp: string):boolean', (value: any, regexp: string):boolean => new RegExp(regexp).test(value), { description: 'Test' })
 		model.addFunction('title(value:string):string', (value:string):string => this.helper.str.initCap(value), { description: 'Title case' })
 		model.addFunction('match(value: string, regexp: string):any', (value: string, regexp: string):any => value ? value.match(regexp) : null, { description: 'Match' })
+		// masks (the data of a person): the same result as the translation of lambdaorm to each database engine
 		model.addFunction('mask(value: string):string', (value: string):string => {
-			if (!value) return value
-			if (value.length > 8) {
-				return value.substring(0, 3) + '*****' + value.substring(value.length - 3, value.length)
-			} else if (value.length > 5) {
-				return value.substring(0, 1) + '*****' + value.substring(value.length - 1, value.length)
-			} else {
-				return '*'
-			}
-		}, { description: 'Mask sensitive data' })
+			if (value === null || value === undefined) return value
+			const text = String(value)
+			// a quarter of each side at most, 3 at most; a value of less than 4 characters is all *
+			if (text.length < 4) return '*'.repeat(text.length)
+			const visible = Math.min(3, Math.floor(text.length / 4))
+			return text.substring(0, visible) + '*'.repeat(text.length - 2 * visible) + text.substring(text.length - visible)
+		}, { description: 'Mask sensitive data: a quarter of each side visible (3 at most), the rest *' })
+		model.addFunction('maskLeft(value:string,n:integer):string', (value:string, n:number):string => {
+			if (value === null || value === undefined) return value
+			const text = String(value)
+			if (n <= 0 || text.length <= n) return '*'.repeat(text.length)
+			return '*'.repeat(text.length - n) + text.substring(text.length - n)
+		}, { description: 'Mask all but the last N characters' })
+		model.addFunction('maskRight(value:string,n:integer):string', (value:string, n:number):string => {
+			if (value === null || value === undefined) return value
+			const text = String(value)
+			if (n <= 0 || text.length <= n) return '*'.repeat(text.length)
+			return text.substring(0, n) + '*'.repeat(text.length - n)
+		}, { description: 'Mask all but the first N characters' })
+		model.addFunction('maskEmail(value:string):string', (value:string):string => {
+			if (value === null || value === undefined) return value
+			const text = String(value)
+			const at = text.indexOf('@')
+			// the first character of the user and the domain
+			if (at < 1) return '*'.repeat(text.length)
+			return text.substring(0, 1) + '*'.repeat(at - 1) + text.substring(at)
+		}, { description: 'Mask an email: the first character of the user and the domain' })
+		model.addFunction('hash(value:string,key?:string):string', (value:string, key?:string):string => {
+			if (value === null || value === undefined) return value
+			// with a key, an HMAC: a token that a dictionary of the possible values doesn't reverse
+			return key
+				? createHmac('sha256', key).update(String(value)).digest('hex')
+				: createHash('sha256').update(String(value)).digest('hex')
+		}, { description: 'A token of a value: SHA-256 in hexadecimal, or HMAC-SHA256 with a key' })
 		model.addFunction('split(value:string,separator:string=","):string[]', (value:string, separator = ','):string[] => value.split(separator), { description: 'Split string' })
 		model.addFunction('startWith(value:string, sub:string, start:number):boolean', (value:string, sub:string, start:number):boolean => value.startsWith(sub, start), { description: 'Starts with' })
 		model.addFunctionAlias('startsWith', 'startWith')
