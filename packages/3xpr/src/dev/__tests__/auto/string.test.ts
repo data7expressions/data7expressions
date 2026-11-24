@@ -13,7 +13,7 @@ describe('string', () => {
 		expect(exp.eval('lpad(firstName,10,"_")', context)).toStrictEqual('______Juan')
 		expect(exp.eval('ltrim("  a  ")', context)).toStrictEqual('a  ')
 		expect(exp.eval('replace(film,"a","*")', context)).toStrictEqual('Est*ción centr*l')
-		expect(exp.eval('mask(email)', context)).toStrictEqual('jlo*****com')
+		expect(exp.eval('mask(email)', context)).toStrictEqual('jlo**********com')
 		expect(exp.eval('rpad(firstName,10,"_")', context)).toStrictEqual('Juan______')
 		expect(exp.eval('rtrim("  a  ")', context)).toStrictEqual('  a')
 		expect(exp.eval('substr(film,1,3)', context)).toStrictEqual('st')

@@ -53,7 +53,7 @@
         },
         {
           "test": "mask(email)",
-          "result": "jlo*****com"
+          "result": "jlo**********com"
         },
         {
           "test": "rpad(firstName,10,\"_\")",
