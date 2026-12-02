@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.6
+
+### Patch Changes
+
+- Updated dependencies [4f7d5ef]
+- Updated dependencies [9ee2218]
+  - 3xpr@5.4.0
+
 ## 5.0.5
 
 ### Patch Changes

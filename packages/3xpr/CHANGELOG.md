@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.4.0
+
+### Minor Changes
+
+- 4f7d5ef: Masks for the data of a person: `maskLeft(value, n)`, `maskRight(value, n)`, `maskEmail(value)` and `hash(value, key?)`
+  (SHA-256 in hexadecimal, or HMAC-SHA256 with a key). `mask(value)` has a new rule, the one lambdaorm translates to
+  each database engine: a quarter of each side visible (3 at most), the rest `*`, and a value of less than 4 characters
+  is all `*` (before, `jlopez@email.com` was `jlo*****com` and a short value could be all visible). All of them answer
+  `null` for `null`.
+- 9ee2218: Remove what was added to the model (docs/pending/REMOVE_ELEMENTS.md): `removeFunction`, `removeFunctionAlias`,
+  `removeOperator(name, operands?)`, `removeOperatorAlias`, `removeEnum`, `removeConstant` and `removeFormat` (`false` when
+  it isn't there; it can be added again). The model has a `version` that changes with every add and remove, and the
+  cache of compiled expressions has it in its key: an expression compiled before a change compiles again. Fixed:
+  `expressions.addOperator` passed its signature and its function in the wrong order.
+
 ## 5.3.1
 
 ### Patch Changes
