@@ -2,6 +2,8 @@
 "3xpr": minor
 ---
 
-`removeFunction(name)` removes a function added with `addFunction` and its aliases (`false` when it isn't there): an
-expression that calls it fails when it runs, and the function can be added again. For an application that reloads its
-own functions (λORM's functions of the projects).
+Remove what was added to the model (docs/pending/REMOVE_ELEMENTS.md): `removeFunction`, `removeFunctionAlias`,
+`removeOperator(name, operands?)`, `removeOperatorAlias`, `removeEnum`, `removeConstant` and `removeFormat` (`false` when
+it isn't there; it can be added again). The model has a `version` that changes with every add and remove, and the
+cache of compiled expressions has it in its key: an expression compiled before a change compiles again. Fixed:
+`expressions.addOperator` passed its signature and its function in the wrong order.

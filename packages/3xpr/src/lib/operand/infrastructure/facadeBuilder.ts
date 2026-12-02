@@ -28,11 +28,11 @@ export class OperandFacadeBuilder {
 				new OperandBuilderCacheDecorator(
 					new OperandBuilderImpl(expressionEvaluatorFactory, this.model, constBuilder),
 					new MemoryCache<string, string>(),
-					operandSerializer, this.h3lp.utils))
+					operandSerializer, this.h3lp.utils, this.model))
 			.add('task', new OperandBuilderCacheDecorator(
 				new OperandBuilderImpl(taskEvaluatorFactory, this.model, constBuilder),
 				new MemoryCache<string, string>(),
-				operandSerializer, this.h3lp.utils))
+				operandSerializer, this.h3lp.utils, this.model))
 
 		return new OperandFacadeImpl(constBuilder, parameterService, operandBuild, operandClone)
 	}

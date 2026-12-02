@@ -8,6 +8,7 @@ export class ModelServiceImpl implements ModelService {
 	private _formats: any
 	private _operators: any
 	private _functions: any
+	private _version = 0
 	public _operatorAlias:any
 	public _functionAlias:any
 	constructor () {
@@ -67,6 +68,7 @@ export class ModelServiceImpl implements ModelService {
 	}
 
 	public addEnum (name:string, values:[string, any][] | any):void {
+		this._version++
 		if (Array.isArray(values)) {
 			if (values.length > 0) {
 				this._enums[name] = values
@@ -83,28 +85,89 @@ export class ModelServiceImpl implements ModelService {
 	}
 
 	public addFormat (key:string, pattern:string):void {
+		this._version++
 		this._formats[key] = { name: key, pattern, regExp: new RegExp(pattern) } as Format
 	}
 
 	public addConstant (key:string, value:any):void {
+		this._version++
 		this._constants[key] = value
 	}
 
 	public addOperatorAlias (alias:string, reference:string):void {
+		this._version++
 		this._operatorAlias[alias] = reference
 	}
 
 	public addFunctionAlias (alias:string, reference:string):void {
+		this._version++
 		this._functionAlias[alias] = reference
 	}
 
+	public get version ():number {
+		return this._version
+	}
+
 	public removeFunction (name:string):boolean {
-		const key = this._functions[name] !== undefined ? name : this._functionAlias[name]
-		if (key === undefined || this._functions[key] === undefined) return false
-		delete this._functions[key]
-		for (const [alias, reference] of Object.entries(this._functionAlias)) {
-			if (reference === key) delete this._functionAlias[alias]
+		if (this._functions[name] === undefined) return false
+		delete this._functions[name]
+		this.removeAliasesOf(this._functionAlias, name)
+		return this.changed()
+	}
+
+	public removeFunctionAlias (alias:string):boolean {
+		if (this._functionAlias[alias] === undefined) return false
+		delete this._functionAlias[alias]
+		return this.changed()
+	}
+
+	public removeOperator (name:string, operands?:number):boolean {
+		const byOperands = this._operators[name]
+		if (byOperands === undefined) return false
+		if (operands !== undefined) {
+			if (byOperands[operands] === undefined) return false
+			delete byOperands[operands]
 		}
+		if (operands === undefined || Object.keys(byOperands).length === 0) {
+			delete this._operators[name]
+			this.removeAliasesOf(this._operatorAlias, name)
+		}
+		return this.changed()
+	}
+
+	public removeOperatorAlias (alias:string):boolean {
+		if (this._operatorAlias[alias] === undefined) return false
+		delete this._operatorAlias[alias]
+		return this.changed()
+	}
+
+	public removeEnum (name:string):boolean {
+		if (this._enums[name] === undefined) return false
+		delete this._enums[name]
+		return this.changed()
+	}
+
+	public removeConstant (name:string):boolean {
+		if (!(name in this._constants)) return false
+		delete this._constants[name]
+		return this.changed()
+	}
+
+	public removeFormat (name:string):boolean {
+		if (this._formats[name] === undefined) return false
+		delete this._formats[name]
+		return this.changed()
+	}
+
+	private removeAliasesOf (aliases:any, reference:string):void {
+		for (const [alias, target] of Object.entries(aliases)) {
+			if (target === reference) delete aliases[alias]
+		}
+	}
+
+	/** the model changed: what was compiled before compiles again */
+	private changed ():boolean {
+		this._version++
 		return true
 	}
 
@@ -113,6 +176,7 @@ export class ModelServiceImpl implements ModelService {
 	}
 
 	public addOperator (sing:string, source:any, additionalInfo: OperatorAdditionalInfo): void {
+		this._version++
 		const singInfo = this.getSing(sing)
 		const metadata:OperatorMetadata = {
 			priority: additionalInfo.priority,
@@ -140,6 +204,7 @@ export class ModelServiceImpl implements ModelService {
 	}
 
 	public addFunction (sing:string, source:any, additionalInfo:FunctionAdditionalInfo):void {
+		this._version++
 		const singInfo = this.getSing(sing)
 		const metadata:OperatorMetadata = {
 			deterministic: additionalInfo?.deterministic !== false,
