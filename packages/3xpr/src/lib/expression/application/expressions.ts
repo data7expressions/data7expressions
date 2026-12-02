@@ -40,7 +40,7 @@ export class ExpressionsImpl implements Expressions {
 	}
 
 	public addOperator (sing:string, source:any, additionalInfo: OperatorAdditionalInfo):void {
-		this.model.addOperator(source, sing, additionalInfo)
+		this.model.addOperator(sing, source, additionalInfo)
 	}
 
 	public addFunction (sing:string, source:any, additionalInfo: FunctionAdditionalInfo):void {
@@ -65,6 +65,38 @@ export class ExpressionsImpl implements Expressions {
 
 	public addFunctionAlias (alias:string, reference:string):void {
 		this.model.addFunctionAlias(alias, reference)
+	}
+
+	public get version ():number {
+		return this.model.version
+	}
+
+	public removeFunction (name:string):boolean {
+		return this.model.removeFunction(name)
+	}
+
+	public removeFunctionAlias (alias:string):boolean {
+		return this.model.removeFunctionAlias(alias)
+	}
+
+	public removeOperator (name:string, operands?:number):boolean {
+		return this.model.removeOperator(name, operands)
+	}
+
+	public removeOperatorAlias (alias:string):boolean {
+		return this.model.removeOperatorAlias(alias)
+	}
+
+	public removeEnum (name:string):boolean {
+		return this.model.removeEnum(name)
+	}
+
+	public removeConstant (name:string):boolean {
+		return this.model.removeConstant(name)
+	}
+
+	public removeFormat (name:string):boolean {
+		return this.model.removeFormat(name)
 	}
 
 	public addLibrary (library:Library):void {
