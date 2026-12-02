@@ -17,6 +17,19 @@ export interface ModelService {
 	addFunction (sing:string, source:any, additionalInfo: FunctionAdditionalInfo):void
 	addOperatorAlias (alias:string, reference:string):void
 	addFunctionAlias (alias:string, reference:string):void
+	/** changes with every add and remove: what was compiled before a change compiles again */
+	get version(): number
+	/** removes a function (by its name, not an alias) and the aliases that refer to it: false when it isn't there */
+	removeFunction (name:string):boolean
+	/** removes an alias of a function; the function stays */
+	removeFunctionAlias (alias:string):boolean
+	/** removes an operator: the one of that number of operands, or all of them (and then its aliases) */
+	removeOperator (name:string, operands?:number):boolean
+	/** removes an alias of an operator; the operator stays */
+	removeOperatorAlias (alias:string):boolean
+	removeEnum (name:string):boolean
+	removeConstant (name:string):boolean
+	removeFormat (name:string):boolean
 	// addNamespace (namespace:string):void
 	addLibrary (library:Library):void
 	getConstantValue (name:string): any | undefined

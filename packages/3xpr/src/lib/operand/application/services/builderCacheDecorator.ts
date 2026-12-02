@@ -2,6 +2,7 @@
 import { Operand } from '../../../shared/domain'
 import { OperandBuilder, OperandSerializer } from '../../domain'
 import { ICache, IUtils } from 'h3lp'
+import { ModelService } from '../../../model/domain'
 import { OperandComplete } from '..'
 
 export class OperandBuilderCacheDecorator implements OperandBuilder {
@@ -9,7 +10,9 @@ export class OperandBuilderCacheDecorator implements OperandBuilder {
 	constructor (private readonly builder:OperandBuilder,
 		private readonly cache: ICache<string, string>,
 		private readonly serializer:OperandSerializer,
-		private readonly utils: IUtils) {
+		private readonly utils: IUtils,
+		/** its version is in the key: an expression compiled before a change of the model compiles again */
+		private readonly model?: ModelService) {
 		this.operandComplete = new OperandComplete(builder.evaluatorFactory)
 	}
 
@@ -18,7 +21,7 @@ export class OperandBuilderCacheDecorator implements OperandBuilder {
 	}
 
 	public build (expression: string): Operand {
-		const key = this.utils.hashCode(expression).toString()
+		const key = `${this.model?.version ?? 0}:${this.utils.hashCode(expression)}`
 		const value = this.cache.get(key)
 		if (value) {
 			const operand = this.serializer.deserialize(value)
