@@ -67,6 +67,10 @@ export class ExpressionsImpl implements Expressions {
 		this.model.addFunctionAlias(alias, reference)
 	}
 
+	public removeFunction (name:string):boolean {
+		return this.model.removeFunction(name)
+	}
+
 	public addLibrary (library:Library):void {
 		this.model.addLibrary(library)
 	}

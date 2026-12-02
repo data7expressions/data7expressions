@@ -17,6 +17,8 @@ export interface ModelService {
 	addFunction (sing:string, source:any, additionalInfo: FunctionAdditionalInfo):void
 	addOperatorAlias (alias:string, reference:string):void
 	addFunctionAlias (alias:string, reference:string):void
+	/** removes a function and its aliases: false when it isn't there */
+	removeFunction (name:string):boolean
 	// addNamespace (namespace:string):void
 	addLibrary (library:Library):void
 	getConstantValue (name:string): any | undefined

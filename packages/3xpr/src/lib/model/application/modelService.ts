@@ -98,6 +98,16 @@ export class ModelServiceImpl implements ModelService {
 		this._functionAlias[alias] = reference
 	}
 
+	public removeFunction (name:string):boolean {
+		const key = this._functions[name] !== undefined ? name : this._functionAlias[name]
+		if (key === undefined || this._functions[key] === undefined) return false
+		delete this._functions[key]
+		for (const [alias, reference] of Object.entries(this._functionAlias)) {
+			if (reference === key) delete this._functionAlias[alias]
+		}
+		return true
+	}
+
 	public addLibrary (library:Library):void {
 		library.load(this)
 	}

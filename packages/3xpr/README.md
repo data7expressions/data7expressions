@@ -114,6 +114,7 @@ To do this, use the following functions:
 - **AddFormat**: Adds a format to the library.
 - **AddOperator**: Adds an operator to the library.
 - **AddFunction**: Adds a function to the library.
+- **RemoveFunction**: Removes a function (and its aliases) added before; it can be added again.
 
 ### Example
 
