@@ -1,5 +1,12 @@
 # expressions-test-suite
 
+## 2.0.8
+
+### Patch Changes
+
+- Updated dependencies [d654cc5]
+  - 3xpr@5.6.0
+
 ## 2.0.7
 
 ### Patch Changes
