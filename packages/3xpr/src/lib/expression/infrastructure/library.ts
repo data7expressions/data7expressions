@@ -138,8 +138,16 @@ export class CoreLibrary implements Library {
 					return values.includes(source)
 				}
 			}, { description: 'In' })
-		model.addFunction('like(value:string,pattern:string):boolean',
-			(value:string, pattern:any):boolean => value && pattern ? value.includes(pattern) : false, { description: 'String contains pattern' })
+		model.addFunction('like(value:string,pattern:string,escape?:string):boolean',
+			(value:string, pattern:any):boolean => value && pattern ? value.includes(pattern) : false, { description: 'String contains pattern (escape: the character that makes the next % or _ literal, in a database)' })
+		// λORM: the rows of a read locked in its transaction (L6); here, the list
+		model.addFunction('lock(list: T[], mode:string, wait?:string):T[]', (list:any[]):any[] => list, { description: 'Locks the rows read (in a database): write or read; nowait or skipLocked' })
+		// λORM: the predicates of a subquery (EXISTS, ALL, ANY of SQL, L1); here, over a list
+		model.addFunction('exists(list:T[]):boolean', (list:any):boolean => Array.isArray(list) ? list.length > 0 : list !== null && list !== undefined, { description: 'Whether the list (a subquery) has an element' })
+		model.addFunction('all(list:T[]):T[]', (list:any[]):any[] => list, { description: 'Every element of a list (a subquery), for a comparison' })
+		model.addFunction('some(list:T[]):T[]', (list:any[]):any[] => list, { description: 'Some element of a list (a subquery), for a comparison' })
+		// when(condition, then, otherwise): CASE WHEN of SQL, as λORM declares it (syntax.d.ts); here, the value
+		model.addFunction('when(condition:boolean, then:T, otherwise:T):T', (condition:any, then:any, otherwise:any):any => condition ? then : otherwise, { description: 'then when the condition holds, else otherwise' })
 		model.addFunction('isNull(value:any):boolean', (value:any):boolean => this.helper.val.isNull(value), { description: 'Check if value is null' })
 		model.addFunction('isNotNull(value:any):boolean', (value:any):boolean => this.helper.val.isNotNull(value), { description: 'Check if value is not null' })
 		model.addFunction('isEmpty(value:string):boolean', (value:any):boolean => this.helper.val.isEmpty(value), { description: 'Check if value is empty' })
@@ -226,15 +234,15 @@ export class CoreLibrary implements Library {
 		model.addFunction('strCount(source: string, value: string):number', (source: string, value: string):number => source.split(value).length - 1, { description: 'Count' })
 		model.addFunction('lower(value: string):string', (value: string):string => value.toLowerCase(), { description: 'Lower case' })
 		model.addFunction('lpad(value: string, len: number, pad: string):string', (value: string, len: number, pad: string):string => value.padStart(len, pad), { description: 'Left pad' })
-		model.addFunction('ltrim(value: string):string', (value: string):string => value.trimStart(), { description: 'Left trim' })
+		model.addFunction('ltrim(value: string, chars?: string):string', (value: string, chars?: string):string => chars === undefined || chars === null ? value.trimStart() : this.trimChars(value, chars, 'ltrim'), { description: 'Left trim (of spaces, or of the given characters)' })
 		model.addFunction('indexOf(value:string, sub:string, start:number):number', (value:string, sub:string, start:number):number => value.indexOf(sub, start), { description: 'Index of' })
 		model.addFunction('join(values:string[],separator:string=","):string', (values:string[], separator = ','):string => values.join(separator), { description: 'Join' })
 		model.addFunction('replace(value: string, source: string, target: string):string', (value: string, source: string, target: string):string => this.helper.str.replace(value, source, target), { description: 'Replace' })
 		model.addFunction('rpad(value: string, len: number, pad: string):string', (value: string, len: number, pad: string):string => value.padEnd(len, pad), { description: 'Right pad' })
-		model.addFunction('rtrim(value: string):string', (value: string):string => value.trimEnd(), { description: 'Right trim' })
+		model.addFunction('rtrim(value: string, chars?: string):string', (value: string, chars?: string):string => chars === undefined || chars === null ? value.trimEnd() : this.trimChars(value, chars, 'rtrim'), { description: 'Right trim (of spaces, or of the given characters)' })
 		model.addFunction('substring(value: string, from: number, end: number):string', (value: string, from: number, end: number):string => value.substring(from, end), { description: 'Substring' })
 		model.addFunctionAlias('substr', 'substring')
-		model.addFunction('trim(value: string):string', (value: string):string => value.trim(), { description: 'Trim' })
+		model.addFunction('trim(value: string, chars?: string):string', (value: string, chars?: string):string => chars === undefined || chars === null ? value.trim() : this.trimChars(value, chars, 'trim'), { description: 'Trim (of spaces, or of the given characters)' })
 		model.addFunction('upper(value: string):string', (value: string):string => value.toUpperCase(), { description: 'Upper case' })
 		model.addFunction('concat(...values:any):string', (...values:any):string => this.helper.str.concat(values), { description: 'Concatenate' })
 		model.addFunctionAlias('concatenate', 'concat')
@@ -287,6 +295,12 @@ export class CoreLibrary implements Library {
 		model.addFunctionAlias('locate', 'inStr')
 		model.addFunctionAlias('charIndex', 'inStr')
 		model.addFunctionAlias('position', 'inStr')
+		// the LOCATE of JPQL and SQL: where sub is in value, from 1 (and from start, also from 1); 0 when it isn't (L17;
+		// locate is the alias of inStr: value first, from 0)
+		model.addFunction('positionOf(sub:string, value:string, start?:number):number', (sub:string, value:string, start = 1):number => {
+			const i = value.indexOf(String(sub), Math.max(start, 1) - 1)
+			return i < 0 ? 0 : i + 1
+		}, { description: 'Position of sub in value, from 1; 0 when it isn\'t there' })
 		model.addFunctionAlias('initCap', 'title')
 		model.addFunctionAlias('char', 'chr')
 		model.addFunction('repeat(value:string,n:integer):string', (value:string, n:number):string => value.repeat(Math.max(0, n)), { description: 'Repeat string N times' })
@@ -333,6 +347,41 @@ export class CoreLibrary implements Library {
 		model.addFunctionAlias('groupConcat', 'join')
 		model.addFunctionAlias('stringAgg', 'join')
 		model.addFunctionAlias('listAgg', 'join')
+	}
+
+	/** The ISO-8601 week of the year (the one of JPA and of the SQL dialects): from Monday, week 1 has the first Thursday */
+	private isoWeek (d: Date): number {
+		const weeks = (year: number): number => {
+			const p = (y: number): number => (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400)) % 7
+			return p(year) === 4 || p(year - 1) === 3 ? 53 : 52
+		}
+		const year = d.getFullYear()
+		const ordinal = Math.round((Date.UTC(year, d.getMonth(), d.getDate()) - Date.UTC(year, 0, 1)) / 86400000) + 1
+		const isoDay = (d.getDay() + 6) % 7 + 1
+		const week = Math.floor((ordinal - isoDay + 10) / 7)
+		if (week < 1) return weeks(year - 1)
+		return week > weeks(year) ? 1 : week
+	}
+
+	/** A part of a time HH:MM[:SS[.fff]] (0 hour, 1 minute, 2 second); of a dateTime, of its time; NaN when it isn't one */
+	private timePart (value: any, index: number): number {
+		if (typeof value !== 'string') return NaN
+		const time = value.split(/[T ]/).pop() as string
+		const parts = time.split(':')
+		if (parts.length < 2) return NaN
+		const digits = /^\d+/.exec(parts[index] ?? '0')
+		return digits ? parseInt(digits[0], 10) : NaN
+	}
+
+	/** A trim of the given characters: both sides, the start (ltrim) or the end (rtrim) */
+	private trimChars (value: string, chars: string, side: string): string {
+		const set = new Set(Array.from(String(chars)))
+		const items = Array.from(value)
+		let from = 0
+		let to = items.length
+		if (side !== 'rtrim') while (from < to && set.has(items[from])) from++
+		if (side !== 'ltrim') while (to > from && set.has(items[to - 1])) to--
+		return items.slice(from, to).join('')
 	}
 
 	private dateTimeFunctions (model: ModelService): void {
@@ -487,7 +536,7 @@ export class CoreLibrary implements Library {
 			case 'second': return d.getSeconds()
 			case 'millisecond': return d.getMilliseconds()
 			case 'weekday': return d.getDay()
-			case 'week': return Math.ceil(((d.getTime() - new Date(d.getFullYear(), 0, 1).getTime()) / 86400000 + new Date(d.getFullYear(), 0, 1).getDay() + 1) / 7)
+			case 'week': return this.isoWeek(d)
 			case 'quarter': return Math.floor(d.getMonth() / 3) + 1
 			default: return 0
 			}
@@ -520,11 +569,11 @@ export class CoreLibrary implements Library {
 		}, { description: 'Next occurrence of weekday (0=Sun,6=Sat)' })
 		model.addFunction('dayName(date:dateTime):string', (date:string):string => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(date).getDay()], { description: 'Name of weekday' })
 		model.addFunction('monthName(date:dateTime):string', (date:string):string => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][new Date(date).getMonth()], { description: 'Name of month' })
-		model.addFunction('week(date:dateTime):integer', (date:string):number => {
-			const d = new Date(date)
-			const start = new Date(d.getFullYear(), 0, 1)
-			return Math.ceil(((d.getTime() - start.getTime()) / 86400000 + start.getDay() + 1) / 7)
-		}, { description: 'Week number of year' })
+		model.addFunction('week(date:dateTime):integer', (date:string):number => this.isoWeek(new Date(date)), { description: 'ISO-8601 week of the year' })
+		// the parts of a time (HH:MM[:SS[.fff]]), not of a date: hour, minute and second take a dateTime
+		model.addFunction('hourOfTime(value: time):integer', (value:string):number => this.timePart(value, 0), { description: 'Hours of a time' })
+		model.addFunction('minuteOfTime(value: time):integer', (value:string):number => this.timePart(value, 1), { description: 'Minutes of a time' })
+		model.addFunction('secondOfTime(value: time):integer', (value:string):number => this.timePart(value, 2), { description: 'Seconds of a time' })
 		model.addFunction('quarter(date:dateTime):integer', (date:string):number => Math.floor(new Date(date).getMonth() / 3) + 1, { description: 'Quarter of year (1-4)' })
 		model.addFunction('dateTrunc(date:dateTime,precision:string):dateTime', (date:string, precision:string):string => {
 			const d = new Date(date)
